@@ -380,3 +380,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Fixed duplicated `#controlHint` markup (including a literal newline escape) and moved mobile hint into a full-width, low-profile strip below the two joystick zones; improved contrast/centering of the Move and Look · Fly labels.
 - Existing mobile dual-stick input handlers, discovery panel/counter, and planet interaction logic remain in place.
 - Not yet visually tested in the live browser or on Android. The added beams and character shell may need opacity/position tuning from the user's preview; verify the bottom hint no longer overlaps either joystick or labels.
+
+
+## Character camera and steering corrections (2026-12-30)
+- User requested four focused fixes while preserving all space visuals, planet textures, and the clean bottom UI bar.
+- Updated `index.html` in commit 6c207dac7e15948e78764f3cdcc2d5e835608be8:
+  - Removed both the flattened contact-shadow oval and the dark translucent character backing/rim shell; only the loaded character model remains visible in third-person.
+  - Replaced the old character hide/show control with a compact top-HUD `3rd Person` / `1st Person` pill. Third-person keeps the character visible and follows from slightly behind/above; first-person hides the character and smoothly moves the camera to eye level looking forward.
+  - Locked the character group's yaw to `Math.PI - cameraYaw` every frame so the character's back stays toward the trailing camera, regardless of movement direction or right-stick turns.
+  - Kept right-stick horizontal yaw as `cameraYaw -= lookX * 2.2 * dt`, so right/left stick input uses the requested inverted sign; vertical stick movement still controls flight height.
+- Existing planet/space visual code and bottom control bar were left unchanged. Changes are committed but not browser/device-tested; verify the toggle transition, back-facing orientation, and right-stick direction on the live GitHub Pages build.
