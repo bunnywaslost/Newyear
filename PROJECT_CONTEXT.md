@@ -584,3 +584,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Preserved the existing WASD/joystick direction mapping, third-person-only view, planet order, procedural planet shaders, discovery panel and celestial name tags.
 - Source checks confirm the scale constants, Moon orbit, zoom limits, movement-target collision and camera collision code are present. This is source verification only; no live browser/device test has been performed.
 - Next: user should refresh the GitHub Pages site after deployment and check scale, spacing, camera clearance and whether collision boundaries feel too restrictive or allow any clipping.
+
+
+## Loading-screen startup fix (2026-12-30)
+- User reported the site was stuck on the loading screen.
+- Root cause found in `index.html`: the asteroid belt and Sun corona referenced `ORBIT_SCALE` / `BODY_SCALE` before their `const` declarations. JavaScript's temporal dead zone threw a `ReferenceError` during module startup, preventing the animation loop and loading-screen dismissal from running.
+- Moved both scale constant declarations above the first use (before the celestial-body and asteroid-belt setup) and removed the later duplicate declaration. No visual values or scene behaviour were changed.
+- Source change committed to `main`; live browser execution has not been independently verified. Refresh the GitHub Pages site after deployment.
