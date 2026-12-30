@@ -74,6 +74,7 @@ for(let i=0;i<moteCount;i++){const a=Math.random()*Math.PI*2,r=14+Math.random()*
 const moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THREE.BufferAttribute(motePositions,3));
 const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xffd9a1,size:.58,transparent:true,opacity:.58,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(motes);
 
+const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;
 const bodies=[
 ['Mars','The brave one','Courage Star','A little reminder that courage is not the absence of fear. It is choosing to keep going, even when the path feels unfamiliar.',0xb65a48,2.8],
 ['Mercury','The messenger','Sunflower','A little sunshine for the brightest star in this universe. Keep blooming, Kasturi. See you!',0xb9a58c,2.25],
@@ -88,7 +89,7 @@ const bodies=[
 ['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,3.5]
 ];
 const asteroidBelt=new THREE.Group();scene.add(asteroidBelt);const asteroidGeo=new THREE.DodecahedronGeometry(1,0);const asteroidMat=new THREE.MeshStandardMaterial({color:0x8e7560,roughness:1,metalness:.05});const asteroidCount=210;const asteroids=new THREE.InstancedMesh(asteroidGeo,asteroidMat,asteroidCount);const asteroidDummy=new THREE.Object3D();for(let i=0;i<asteroidCount;i++){const a=Math.random()*Math.PI*2,band=i%2?(88+Math.random()*7)*ORBIT_SCALE:(143+Math.random()*7)*ORBIT_SCALE,scale=.18+Math.random()*.58;asteroidDummy.position.set(Math.cos(a)*band,(Math.random()-.5)*5,Math.sin(a)*band);asteroidDummy.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);asteroidDummy.scale.set(scale,scale*(.55+Math.random()*.7),scale);asteroidDummy.updateMatrix();asteroids.setMatrixAt(i,asteroidDummy.matrix)}asteroids.instanceMatrix.needsUpdate=true;asteroidBelt.add(asteroids);
-const objects=[];const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
+const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
 const orbitSpec={Mercury:[25,0,.0038],Venus:[40,1.1,.0031],Earth:[57,2.2,.0025],Mars:[74,3.4,.0021],Jupiter:[100,4.3,.00125],Saturn:[128,5.1,.00095],Uranus:[158,.5,.00072],Neptune:[188,2.8,.00058],Pluto:[220,4.9,.00042]};
 const orbitTilt={Mercury:.03,Venus:.06,Earth:.02,Mars:.09,Jupiter:.04,Saturn:.08,Uranus:.13,Neptune:.1,Pluto:.17};
 function makeOrbit(name,radius){radius*=ORBIT_SCALE;const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
