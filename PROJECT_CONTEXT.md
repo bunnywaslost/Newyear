@@ -437,3 +437,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - On failure it keeps the exact stage and error message visible instead of hiding it after the loading screen disappears. It also reports unhandled JavaScript errors/promises.
 - No camera, character scale, planet, texture, lighting, or controller behavior was intentionally changed in this diagnostic pass.
 - This is diagnostic instrumentation only; it does not establish that the model loads or renders. After GitHub Pages deploys, open the site and read the upper-left diagnostic panel. The exact message will distinguish an archive path/download failure from ZIP-entry mismatch, GLB parsing failure, or a successfully loaded model that is not appearing in the rendered scene.
+
+
+## Explicit first-/third-person view indicator (2026-12-30)
+- User asked for a clear indicator showing whether the camera is currently in first-person or third-person view.
+- Updated `index.html` in commit `c89977655a70b0447290ecb525e13eb4e4dbc861`:
+  - Added a persistent status label reading `Current view: Third Person` by default.
+  - The label updates immediately to `Current view: First Person` or `Current view: Third Person` whenever the camera toggle is pressed.
+  - Renamed the toggle control to `Switch View` so it is distinct from the current-view status, and retained accessible action labels.
+  - Positioned the status and switch control together at the upper-right, with mobile-specific spacing.
+- No camera movement, character visibility logic, planet visuals, diagnostics, or bottom controls were changed.
+- Source commit is complete; GitHub Pages deployment and actual mobile/desktop appearance still need user verification.
