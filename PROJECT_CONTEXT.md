@@ -392,3 +392,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Existing planet/space visual code and bottom control bar were left unchanged. Changes are committed but not browser/device-tested; verify the toggle transition, back-facing orientation, and right-stick direction on the live GitHub Pages build.
 
 - Follow-up in `index.html`, commit 1d6207834ee92defa7efbd340cc6bc4d5e8ad96a: camera orientation now also interpolates with quaternion slerp, so the first/third-person transition eases in both position and viewing direction rather than snapping its rotation.
+
+
+## Character visibility and joystick direction bug fixes (2026-12-30)
+- User requested three code-only corrections without changing visuals, UI, or planets.
+- Updated `index.html` in commit c1f67daf3f336676d510189a1a2eddbcdc9053d0:
+  - Camera mode now explicitly keeps the character parent group visible and toggles the loaded `characterModel.visible`: visible in third-person, hidden in first-person.
+  - Third-person camera trailing offset now derives from `kasturi.rotation.y`, keeping the camera behind the character's locked yaw and slightly above it. Character yaw remains locked to `Math.PI - cameraYaw` in every mode, with no movement-based face-turning.
+  - Inverted only the left joystick's vertical input (`moveY=-y`) so the requested forward/back direction is reversed without changing keyboard WASD controls.
+  - Reversed right-stick horizontal yaw to `cameraYaw += lookX * 2.2 * dt` so right input turns right and left input turns left.
+- No planet, texture, space-lighting, or UI styling changes were made. Source edits are committed but still require live browser/mobile verification.
