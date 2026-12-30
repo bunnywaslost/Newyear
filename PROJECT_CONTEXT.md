@@ -476,3 +476,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Current source already attempts this with `kasturi.rotation.y=Math.PI-cameraYaw` and a trailing third-person camera offset. Do not assume this is working just because the code comment says so; verify actual model loading and rendered orientation.
 - The on-page Character diagnostics panel is still present. Before changing model/camera visibility code, ask the user for the exact diagnostic text shown in the upper-left (especially whether it reports a failed stage or “MODEL LOADED”). This distinguishes an archive/GLB loading failure from a loaded-but-not-visible rendering/framing issue.
 - No code changes were made in response to this report. Latest `index.html` blob SHA at inspection: `9ebbef34c25f39956309dc11dd57b3d96cbc8656`. Latest context blob SHA before this note: `285fbec102dfc78a50a24da923a66f2af70b3a4b`.
+
+
+## Copyable character diagnostics (2026-12-30)
+- User asked to make the on-page character diagnostic text copyable before proceeding with the visibility investigation.
+- Updated `index.html` in commit `f80a2cf335426d3103a5f8aed1915bb251c4b67a`: added a small “Copy diagnostics” button beneath the diagnostic output. It copies the heading and full current diagnostic text to the clipboard, with a legacy textarea-copy fallback, and briefly changes its label to “Copied ✓” when successful.
+- This is a diagnostics usability change only. No character visibility, camera orientation, planet visuals, or movement direction mapping was changed.
+- User should wait for GitHub Pages deployment, tap “Copy diagnostics”, then paste the copied text into chat.
