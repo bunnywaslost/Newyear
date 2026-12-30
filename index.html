@@ -160,6 +160,8 @@ bodies.forEach(makePlanet);
 const kasturi=new THREE.Group();
 kasturi.name='Kasturi character';
 kasturi.position.set(0,-1.8,39);
+// Soft local fill keeps the imported PBR materials readable against the dark space scene.
+const characterFill=new THREE.HemisphereLight(0xffffff,0x8d9ab8,1.65);characterFill.position.set(0,2,0);kasturi.add(characterFill);
 kasturi.rotation.y=Math.PI; // Show the character's back toward the viewer.
 scene.add(kasturi);
 let characterMixer=null,characterModel=null;
@@ -202,8 +204,9 @@ async function loadKasturiCharacter(){
   const modelSize=modelBounds.getSize(new THREE.Vector3());
   const modelCenter=modelBounds.getCenter(new THREE.Vector3());
   if(!Number.isFinite(modelSize.y)||modelSize.y<0.01) throw new Error('Invalid/empty model bounds: '+JSON.stringify({x:modelSize.x,y:modelSize.y,z:modelSize.z}));
-  character.position.set(-modelCenter.x,-modelBounds.min.y,-modelCenter.z);
-  character.scale.setScalar(3.2/modelSize.y);
+  const characterScale=3.2/modelSize.y;
+  character.scale.setScalar(characterScale);
+  character.position.set(-modelCenter.x*characterScale,-modelBounds.min.y*characterScale,-modelCenter.z*characterScale);
   character.visible=!firstPerson;
   character.traverse(node=>{node.visible=!firstPerson;if(node.isMesh){node.frustumCulled=false;node.material&& (Array.isArray(node.material)?node.material: [node.material]).forEach(mat=>{mat.side=THREE.DoubleSide;mat.needsUpdate=true})}});
   characterModel=character;kasturi.add(character);
@@ -241,9 +244,9 @@ const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Left stick: move · Right: look / fly · Pinch: zoom':'WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
-let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.28,cameraDistance=9;
+let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.28,cameraDistance=7.5;
 const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=14,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
-function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.8,12,70);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
+function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.8,7.5,70);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
 function pointerDistance(){const p=[...activePointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
 const movePad=document.querySelector('#movePad'),moveStick=document.querySelector('#moveStick');
 function setStick(pad,stick,e,onChange){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;stick.style.left='calc(50% + '+sx+'px)';stick.style.top='calc(50% + '+sy+'px)';onChange(sx/43,-sy/43)}
