@@ -612,3 +612,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Repository listing confirms all ten files are present. No `Earth` voice recording is present yet; Earth remains planned as the user's own voice.
 - `assets/captions/` currently contains only `.gitkeep`; no caption data has been uploaded.
 - Audio playback and caption synchronization are not yet implemented in `index.html`. Next implementation decision: whether narration should start automatically when a planet's discovery panel opens, and whether captions should appear in sync.
+
+## Final Marathi-English planet dialogue captions (2026-12-30)
+- User supplied and explicitly approved the exact spoken dialogues for Mars, Mercury, Venus, Jupiter, Neptune, Saturn, Pluto, Moon, Sun, and Uranus. This is now the authoritative caption source; do not use the older English drafts in `AUDIO_SCRIPTS.md` as caption text.
+- Only dialogue sentences are included. Planet headings, voice names, style descriptions, and other metadata are excluded.
+- Created `assets/captions/planet-messages.json` in commit `31bffda7f5127641512d24fad4ae5c2a74526887`. Each dialogue is split into ordered caption beats, preserving the user's wording and sequence.
+- The JSON currently contains dialogue text only. Per-line start/end timestamps have deliberately not been guessed; accurate synchronization still requires timing each beat against its corresponding WAV recording.
+- The ten existing narration files remain `Mars.wav`, `Mercury.wav`, `Venus.wav`, `Jupiter.wav`, `Neptune.wav`, `Saturn.wav`, `Pluto.wav`, `Moon.wav`, `Sun.wav`, and `Uranus.wav`. Audio playback and caption display are not yet wired into `index.html`.
+- Next: inspect the current `index.html`, then implement narration playback and caption progression using the saved dialogue data. For precise line timing, inspect/listen to the WAV files and assign actual beat timings rather than treating character-count estimates as exact.
+
