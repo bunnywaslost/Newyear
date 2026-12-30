@@ -461,3 +461,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported that the movement direction problem also occurs in first-person, so the previous third-person-only input inversion was not a valid general fix.
 - Updated `index.html` in commit `1025f37985ed7d5c80382679f2e818dbb88665ae`: removed the conditional inversion of both movement axes. W/A/S/D and the left joystick now use the same camera-relative movement basis in first- and third-person modes.
 - This is a source-level correction only; no live browser or device test has been performed. User should test W forward, S backward, A left, D right in both views. If still reversed, obtain the exact observed direction for each key and inspect the camera yaw/facing relationship before changing signs again.
+
+
+## Global movement direction correction (2026-12-30)
+- User reported that after removing the third-person-only inversion, movement was still reversed in both first- and third-person.
+- Updated `index.html` in commit `92e9d590f2c15b04a96375da0b54beeca6006bf3`: negated the camera-relative world movement vector so all movement inputs travel in the opposite world direction in both camera modes. This applies to keyboard WASD and the shared left joystick input.
+- Source-level change only; not live-browser/device tested. Verify W forward, S backward, A left, D right in both views. If the result remains wrong, stop sign-flipping and inspect actual camera orientation and input values with a runtime diagnostic.
