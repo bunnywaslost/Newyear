@@ -284,7 +284,9 @@ function updateCharacter(dt){
   cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
   camera.position.lerp(eye,follow);
  }else{
-  const orbitTargetY=kasturi.position.y+1.6;\n   const horizontalDistance=cameraDistance*Math.cos(cameraPitch);\n   const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,kasturi.position.z+Math.cos(cameraYaw)*horizontalDistance);
+  const orbitTargetY=kasturi.position.y+1.6;
+   const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
+   const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,kasturi.position.z+Math.cos(cameraYaw)*horizontalDistance);
   cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.6,kasturi.position.z);
   camera.position.lerp(desired,follow);
  }
