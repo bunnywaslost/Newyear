@@ -424,3 +424,16 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Moves the default third-person follow distance from 22 to 9 world units and raises the camera target to the character's approximate mid-body height.
 - No planet textures, lighting, planetary positions, or UI styling were changed.
 - This is a more robust source-level framing pass, but it still has not been visually tested in a live browser/device. If the character remains absent after deployment, the next step is to expose an on-screen model-load/error and measured-bounds diagnostic, because the remaining likely issue would be archive/model loading rather than camera framing.
+
+## Persistent character loading diagnostics (2026-12-30)
+- User reported the Gemini-approved Kasturi model was still invisible after the previous camera and bounds adjustments. Stopped making further blind camera changes.
+- Updated `index.html` in commit `2cbc9ada03b4a6c91a1347fecfbf460e8e41d283` with a temporary persistent diagnostics panel at the upper-left of the live page.
+- The panel reports the character loading pipeline:
+  1. scene module startup and archive request;
+  2. ZIP HTTP response and downloaded byte count;
+  3. ZIP contents and expected GLB path validation;
+  4. extracted GLB byte count and parse stage;
+  5. mesh count, animation clip names, raw bounding dimensions, normalized height, and scene position on success.
+- On failure it keeps the exact stage and error message visible instead of hiding it after the loading screen disappears. It also reports unhandled JavaScript errors/promises.
+- No camera, character scale, planet, texture, lighting, or controller behavior was intentionally changed in this diagnostic pass.
+- This is diagnostic instrumentation only; it does not establish that the model loads or renders. After GitHub Pages deploys, open the site and read the upper-left diagnostic panel. The exact message will distinguish an archive path/download failure from ZIP-entry mismatch, GLB parsing failure, or a successfully loaded model that is not appearing in the rendered scene.
