@@ -511,3 +511,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Re-inspection found another malformed literal newline sequence in the expanded character-diagnostics code at line 215, outside a JavaScript string. The previous repair had fixed the camera-orbit block but missed this second syntax error.
 - Replaced the literal sequences with actual line breaks in `index.html`, commit `e6c337451e3bc8f52a4b3d1653b50e91684107b1`.
 - No movement mapping or camera behavior changed in this repair. User must hard-refresh after Pages deploys. Do not claim runtime success until user confirms.
+
+
+## Kasturi model visibility follow-up (2026-12-30)
+- User supplied runtime diagnostics confirming the GLB loads: 35 meshes (all reported visible), 35 materials, both expected animation clips, raw bounds 0.54 × 1.68 × 0.29, and world bounds 1.03 × 3.20 × 0.55. This rules out archive download and GLB parsing as the immediate failure.
+- Updated `index.html` in commit 227267274f75a2981d1f2774e7fdd90f17c6de4d:
+  - Corrected model normalization order by applying scale before the centering/floor offset, and scaling those offsets into the parent coordinate system.
+  - Added a soft local hemisphere fill light to the character group so imported PBR materials receive light even against the dark space background.
+  - Tightened default third-person camera distance from 9 to 7.5 units and adjusted the zoom minimum accordingly to give the 3.2-unit character more screen space.
+- Did not change WASD/joystick movement mapping, character yaw/back-facing logic, 360-degree camera pitch/yaw controls, planet visuals, or UI layout.
+- Source changes are committed but not browser-tested. Ask the user to refresh after GitHub Pages deployment and confirm whether the model is now visible in third-person. If still absent, add a temporary camera-space bounding-box/visibility probe rather than guessing further.
