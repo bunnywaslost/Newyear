@@ -497,3 +497,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit `608eb6e4cb62516636549e0aef3387c3b0066659` to use a spherical third-person orbit and widen pitch range to approximately -85° through +85°. Horizontal yaw remains continuous; camera can look nearly straight up and down without flipping through the poles.
 - First-person look direction now uses the same pitch angle, so looking up/down works there too.
 - No WASD/joystick movement mapping or character facing logic was changed. Not runtime-tested.
+
+
+## Loading screen syntax fix (2026-12-30)
+- User reported the site stuck at loading immediately after the expanded camera-orbit update.
+- Inspection found the three camera-orbit statements had been inserted as one line containing literal `\\n` sequences, causing a JavaScript syntax error and preventing the scene module from running.
+- Fixed by replacing those literal sequences with real line breaks in `index.html`, commit `db874a425834766ae4bb1864a6a22c8c7cb9a4a6`.
+- Camera orbit behavior remains as intended; no movement mapping changes. Needs refresh/runtime verification after Pages deploys.
