@@ -177,10 +177,28 @@ function sunGlowSprite(radius){
  const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vUv;void main(){float d=length(vUv-.5)*2.0;float a=exp(-d*d*5.8)*(1.0-smoothstep(.05,1.0,d))*.30;gl_FragColor=vec4(1.0,.39,.10,a);}'});
  const sprite=new THREE.Sprite(material);sprite.scale.set(radius*3.6,radius*3.6,1);return sprite;
 }
+
+function makePlanetNameTag(name,radius){
+ const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');
+ ctx.font='600 54px system-ui, sans-serif';const textWidth=Math.ceil(ctx.measureText(name).width);
+ canvas.width=textWidth+88;canvas.height=112;
+ ctx.font='600 54px system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+ const x=canvas.width/2,y=canvas.height/2;
+ ctx.fillStyle='rgba(5,9,24,.76)';ctx.beginPath();ctx.roundRect(4,5,canvas.width-8,canvas.height-10,30);ctx.fill();
+ ctx.strokeStyle='rgba(226,207,164,.48)';ctx.lineWidth=2;ctx.stroke();
+ ctx.fillStyle='#fff0cf';ctx.shadowColor='rgba(255,205,130,.42)';ctx.shadowBlur=12;ctx.fillText(name,x,y+1);
+ const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.minFilter=THREE.LinearFilter;
+ const material=new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:true,depthWrite:false,toneMapped:false});
+ const tag=new THREE.Sprite(material);const h=Math.max(1.55,Math.min(2.25,radius*.24));tag.scale.set(h*canvas.width/canvas.height,h,1);
+ tag.position.set(0,name==='Saturn'?radius*2.05:radius+Math.max(2.1,radius*.24),0);
+ tag.renderOrder=3;return tag;
+}
+
 function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
  const kind=['Mercury','Moon','Mars','Pluto'].includes(name)?0:name==='Earth'?1:['Jupiter','Saturn','Uranus','Neptune'].includes(name)?2:3;
  const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,128,96),mat);group.add(mesh);
+ group.add(makePlanetNameTag(name,r));
  if(name==='Sun'){group.add(sunGlowSprite(r));}
 
  if(name==='Saturn'){
