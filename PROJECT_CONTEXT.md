@@ -71,6 +71,18 @@ Suggested Gemini TTS voice mapping (not yet wired into the site):
 ## Earth finale — intended future experience
 Earth should remain locked until the other ten bodies have been visited. When unlocked, the finale should become cinematic: a falling/approach sequence toward Earth, a first-person landing/sitting moment on a mountain, a clear starry sky, and the user's own voice delivering a personal gratitude message. Captions should appear line by line in sync with the audio. This finale is a planned feature, not yet implemented.
 
+## 3D Kasturi character — new planned feature (2026-12-30)
+- User plans to provide Kasturi's photos in the repository's character asset folder as visual references.
+- Goal: create a miniature 3D character inspired by her appearance and let her explore the miniature solar system.
+- Camera/view modes requested, toggled by keyboard `V`:
+  1. Third-person: follow behind the character.
+  2. First-person: explore through the character's eyes; hide the character mesh.
+  3. Second-person: camera faces the character while showing her in the scene.
+- On mobile, provide an on-screen view-mode toggle because there is no physical V key.
+- Feasibility: yes, Three.js can support the character and camera modes. A likeness based on photos will require a suitable 3D model workflow and likely manual refinement; photos alone do not guarantee a photorealistic 3D likeness.
+- Created folder: `assets/character/` (contains `.gitkeep` placeholder). Add the reference photos there when ready.
+- Not implemented yet: character model, locomotion/animation, camera mode switching, mobile view toggle. Do not imply these features already work.
+
 ## Audio and asset conventions
 Create/use these paths:
 - Narration: `assets/audio/mars.mp3`, `mercury.mp3`, `venus.mp3`, `jupiter.mp3`, `neptune.mp3`, `saturn.mp3`, `pluto.mp3`, `moon.mp3`, `sun.mp3`, `uranus.mp3`, `earth-voice.mp3`
@@ -144,6 +156,7 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - After the planets look convincing, make interactions feel physical: smooth camera approach/retreat, subtle hover/selection response, planet-specific close-up framing, and satisfying return-to-orbit behaviour. Keep tap/click discovery clear and avoid breaking swipe/pinch controls.
 
 ## Recent decisions / conversation log
+- 2026-12-30: User proposed a miniature 3D Kasturi character based on photos, with first-, second-, and third-person camera views toggled by V. Agreed as feasible; mobile needs an on-screen toggle. Created `assets/character/` for reference photos. Character and controls are not yet implemented.
 - 2026-12-30: User set a new priority: make planets look realistic first, then make interactions feel physical and immersive. A first procedural texture pass was committed; visual verification and refinement remain pending.\n- 2026-12-30: User asked for left/right navigation plus zoom in/out. Current source now includes mobile pinch zoom and desktop wheel zoom, along with drag/click controls and keyboard movement/zoom.
 - 2026-12-30: User clarified the experience must be adapted for both desktop and mobile. Current source has pointer-based controls, responsive resize, mobile/desktop hint text, and desktop keyboard controls.
 - 2026-12-30: User requested that all project context and decisions be maintained in a separate file and updated after every project conversation. This file is that source of truth.
