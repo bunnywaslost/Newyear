@@ -540,3 +540,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Removed the generic solid-colour glow shell and separate broad atmosphere shells around planets. Saturn's physical ring system remains; Earth's thin cloud layer remains as a separate detail.
   - Animation loop updates the shader time uniforms. No movement mapping, camera controls, character integration, planet order/orbits, or discovery UI was intentionally changed.
 - Source changes are committed but have not been verified in a live browser or on the user's device. Inspect shader compilation, lighting orientation, planet colour variation, and mobile GPU performance after GitHub Pages deploys; tune only based on observed results.
+
+- Follow-up source review caught and corrected the radial sprite's reversed `smoothstep` edges (which are undefined in GLSL); fixed in commit ffe476ced6a580fc63c071f496dde2c8dd19da47. The final radial glow now uses a valid outward fade. This remains source-reviewed only, not browser/GPU tested.
