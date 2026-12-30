@@ -176,7 +176,17 @@ async function loadKasturiCharacter(){
   const gltf=await new Promise((resolve,reject)=>loader.parse(modelBytes,'',resolve,reject));
   const character=gltf.scene;
   character.name='Gemini-approved Kasturi GLB';
-  character.scale.setScalar(.9);characterModel=character;character.visible=!firstPerson;kasturi.add(character);
+  // Normalize the imported model around its feet so an unexpected GLB root offset cannot place it outside the camera view.
+  character.updateMatrixWorld(true);
+  const modelBounds=new THREE.Box3().setFromObject(character);
+  const modelSize=modelBounds.getSize(new THREE.Vector3());
+  const modelCenter=modelBounds.getCenter(new THREE.Vector3());
+  if(!Number.isFinite(modelSize.y)||modelSize.y<0.01) throw new Error('The Kasturi model has invalid or empty dimensions.');
+  character.position.set(-modelCenter.x,-modelBounds.min.y,-modelCenter.z);
+  character.scale.setScalar(3.2/modelSize.y);
+  character.visible=!firstPerson;
+  character.traverse(node=>{node.visible=!firstPerson;if(node.isMesh){node.frustumCulled=false;node.material&& (Array.isArray(node.material)?node.material: [node.material]).forEach(mat=>{mat.side=THREE.DoubleSide;mat.needsUpdate=true})}});
+  characterModel=character;kasturi.add(character);
   characterMixer=new THREE.AnimationMixer(character);
   const idle=gltf.animations.find(a=>a.name==='Idle_Float');const kneePose=gltf.animations.find(a=>a.name==='KneeRaise_Right');const initial=idle||kneePose;
   if(initial) characterMixer.clipAction(initial).reset().play();
@@ -205,7 +215,7 @@ const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Left stick: move · Right: look / fly · Pinch: zoom':'WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
-let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.38,cameraDistance=22;
+let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.28,cameraDistance=9;
 const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=14,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
 function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.8,12,70);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
 function pointerDistance(){const p=[...activePointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
@@ -249,8 +259,8 @@ function updateCharacter(dt){
   cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
   camera.position.lerp(eye,follow);
  }else{
-  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(kasturi.rotation.y)*cameraDistance,kasturi.position.y+cameraDistance*(.28+cameraPitch),kasturi.position.z-Math.cos(kasturi.rotation.y)*cameraDistance);
-  cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.05,kasturi.position.z);
+  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(kasturi.rotation.y)*cameraDistance,kasturi.position.y+cameraDistance*(.32+cameraPitch),kasturi.position.z-Math.cos(kasturi.rotation.y)*cameraDistance);
+  cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.6,kasturi.position.z);
   camera.position.lerp(desired,follow);
  }
  camera.quaternion.slerp(cameraAim.quaternion,follow);
