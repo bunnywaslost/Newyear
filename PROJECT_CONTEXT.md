@@ -295,3 +295,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Removed the redundant first declaration; the later pointer-control declaration remains the single source of these variables.
 - Fix committed to `main`: `347fa9725e9a9753b64ba2ee51224f602199643a`.
 - Next: wait for GitHub Pages deployment, then reload the live site. If it still hangs, inspect browser console/network failures (especially the character ZIP and CDN imports); the syntax fix is committed but live runtime is not yet verified.
+
+
+## Dual mobile joystick controls (2026-12-30)
+- User requested a second joystick so Kasturi can look/drag and ascend/descend.
+- Added a right-side virtual joystick to `index.html` in commit `f408da8b6a3cbb46c0f2e1eb93098c561c5e3c04`.
+- Left joystick continues to move Kasturi horizontally through the world. Right joystick horizontal movement rotates the follow-camera; vertical movement moves Kasturi up/down, clamped from the original hover height (-1.8) to +28 world units.
+- Retained canvas drag-to-look and pinch zoom. Mobile hint now describes left stick movement and right stick look/fly.
+- This is committed but not yet tested on the user's phone. Verify both joysticks respond independently and that simultaneous two-thumb input works; adjust joystick placement/size if either overlaps other UI.
