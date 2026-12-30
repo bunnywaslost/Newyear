@@ -621,3 +621,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The ten existing narration files remain `Mars.wav`, `Mercury.wav`, `Venus.wav`, `Jupiter.wav`, `Neptune.wav`, `Saturn.wav`, `Pluto.wav`, `Moon.wav`, `Sun.wav`, and `Uranus.wav`. Audio playback and caption display are not yet wired into `index.html`.
 - Next: inspect the current `index.html`, then implement narration playback and caption progression using the saved dialogue data. For precise line timing, inspect/listen to the WAV files and assign actual beat timings rather than treating character-count estimates as exact.
 
+## Planet narration playback and first-pass captions wired in (2026-12-30)
+- Updated `index.html` in commit `01f10eb7e23bc957e5fa7dbf579d6a9621f02e12`.
+- When one of the ten recorded planets is selected, the matching capitalized WAV file is loaded from `assets/audio/<Planet>.wav`, playback starts, and the matching dialogue line is displayed in the existing discovery panel.
+- Selecting another body or closing the panel stops the previous narration. The locked Earth panel does not start narration. Earth still has no personal voice recording.
+- Caption progression currently uses an estimated allocation based on each line's word count across the full audio duration. This is an initial approximation, not word-level or manually verified synchronization; pauses and speaking-rate variations can cause drift. Exact sync needs per-line timestamps checked against each recording.
+- The captions are sourced from `assets/captions/planet-messages.json`, containing only the exact user-provided dialogue lines.
+- Source commits are complete, but no live browser/audio playback test has been performed. After GitHub Pages deploys, test one short and one long narration on mobile and desktop; report missing audio, captions, or timing drift. Do not describe timing as exact until reviewed.
+
