@@ -323,3 +323,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Added layered additive corona shells around the Sun and a field of drifting warm light motes.
   - Animated shafts, corona and motes in the main render loop.
 - This uses lightweight shader-based fake volumetric shafts rather than expensive full-scene volumetric raymarching/post-processing, to reduce mobile GPU cost. It is committed but not yet visually or performance-tested on the user's Android device. Check that the beams are visible and not overpowering; tune opacity, reach, and mobile particle count based on the user's preview.
+
+
+## Global lighting and visibility correction (2026-12-30)
+- User reported the entire space scene and planets still looked dark after the procedural Sun-light pass.
+- Root causes found in `index.html`: exponential fog density `.009` was far too high for orbital distances reaching 220 world units, causing distant planets to fade almost completely into the dark fog; the original ambient fill was only `.48`, and the Sun point lights had limited effective reach.
+- Updated `index.html` in commit 8f24909dfc7cc895776dd563c49977fd40b94e7a: reduced fog density to `.0011`; increased ambient fill to `.72`; added a cool/neutral HemisphereLight at `1.15` and a broad warm DirectionalLight at `1.35` so planets remain readable across the whole system; extended the original warm point light range from 180 to 360 and slightly increased intensity.
+- This is a lighting/visibility correction, not a change to planet textures or their sizes. The live rendering and Android performance still need user verification after GitHub Pages deploys. If the planets become washed out or the Sun no longer feels like the brightest source, tune the fill/directional balance based on the preview.
