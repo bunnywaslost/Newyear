@@ -330,3 +330,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Root causes found in `index.html`: exponential fog density `.009` was far too high for orbital distances reaching 220 world units, causing distant planets to fade almost completely into the dark fog; the original ambient fill was only `.48`, and the Sun point lights had limited effective reach.
 - Updated `index.html` in commit 8f24909dfc7cc895776dd563c49977fd40b94e7a: reduced fog density to `.0011`; increased ambient fill to `.72`; added a cool/neutral HemisphereLight at `1.15` and a broad warm DirectionalLight at `1.35` so planets remain readable across the whole system; extended the original warm point light range from 180 to 360 and slightly increased intensity.
 - This is a lighting/visibility correction, not a change to planet textures or their sizes. The live rendering and Android performance still need user verification after GitHub Pages deploys. If the planets become washed out or the Sun no longer feels like the brightest source, tune the fill/directional balance based on the preview.
+
+
+## Intro heading removed (2026-12-30)
+- User asked to remove the large “Somewhere among the stars is a story.” text above the start of the experience.
+- Removed only that oversized H1 from the intro section in `index.html`, commit cd561808fe29274466da567ea41d2441f96d334a. The smaller kicker and explanatory subtitle remain.
