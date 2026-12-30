@@ -548,3 +548,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User requested a name tag above every planet.
 - Updated `index.html` in commit 6969214f25cf6cdfcc2e2f3ef1741e365e28b9a4: each celestial body (including Sun and Moon) receives a small floating billboard label above it, using a translucent dark pill and warm readable text. Saturn's tag is raised above its ring plane. Tags are children of each body's group, so they travel with the body and inherit its orbit/position. The change does not alter character controls, movement mapping, planet visuals/shaders, or discovery logic.
 - Source change committed; visual placement, overlap in the live scene, and mobile legibility have not been browser-tested yet. Check the deployed page and adjust tag height/scale if any names overlap nearby objects.
+
+
+## Audio production started (2026-12-30)
+- User confirmed the solar-system space is ready and wants to move on to creating the narration audio.
+- Retrieved prior decisions: ten celestial bodies use distinct Gemini TTS voices; Earth is reserved for the user's own recorded voice. Narration should be simple English, about 8–10 short lines per body, with a distinct personality and a spoken gift reveal/farewell. Each line is intended to be a separate caption beat.
+- Added `AUDIO_SCRIPTS.md` with first-draft scripts for Mars, Mercury, Venus, Jupiter, Neptune, Saturn, Pluto, Moon, Sun, and Uranus. Earth remains intentionally unwritten until the user supplies their personal message.
+- Suggested voices retained: Mars Fenrir, Mercury Puck, Venus Aoede, Jupiter Gacrux, Neptune Enceladus, Saturn Sadaltager, Pluto Achernar, Moon Sulafat, Sun Algieba, Uranus Zephyr. These are Gemini TTS voice names; availability may differ in Google Cloud Text-to-Speech.
+- Audio file paths remain `assets/audio/<body>.mp3`, with `assets/audio/earth-voice.mp3` for the user's recording; caption data planned for `assets/captions/planet-messages.json`. Ambient music remains separate.
+- No MP3s have been generated or integrated. The scripts are drafts and must be approved before final voice generation.
+- Commits: scripts `6c2c52ccb09eab233b9ca1c84a4bba23956db611`; this context update follows.
