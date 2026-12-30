@@ -490,3 +490,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit `2535eb4a2d2e434c6d64f939b3c2ee3b9032f067` to report visible mesh count, material count, world-space bounds, model visibility, and parent-group visibility in the copyable diagnostics panel.
 - This is diagnostic-only. No movement mapping, camera controls, character orientation, planet visuals, or model positioning was changed.
 - Next: user should refresh after GitHub Pages deploys, tap Copy diagnostics, and paste the expanded report. Use those runtime values to choose the smallest targeted visibility/framing fix.
+
+
+## Camera vertical orbit expanded (2026-12-30)
+- User requested unrestricted-looking 360° camera view because vertical up/down movement was limited.
+- Updated `index.html` in commit `608eb6e4cb62516636549e0aef3387c3b0066659` to use a spherical third-person orbit and widen pitch range to approximately -85° through +85°. Horizontal yaw remains continuous; camera can look nearly straight up and down without flipping through the poles.
+- First-person look direction now uses the same pitch angle, so looking up/down works there too.
+- No WASD/joystick movement mapping or character facing logic was changed. Not runtime-tested.
