@@ -26,24 +26,20 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:#050713;z-index:5;transition:opacity .8s}
 #loading.hide{opacity:0;pointer-events:none}
 .loadtext{text-align:center;color:#d8c69f;font:11px system-ui;letter-spacing:.25em;text-transform:uppercase}
-#characterDiag{position:fixed;left:12px;top:104px;z-index:8;max-width:min(310px,calc(100vw - 24px));padding:10px 12px;border:1px solid #f4d79a88;border-radius:10px;background:#070b18e8;color:#f5e5c4;box-shadow:0 6px 24px #0009;backdrop-filter:blur(10px);font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}#characterDiag strong{color:#ffe0a0;font:600 10px system-ui;letter-spacing:.12em;text-transform:uppercase}#characterDiag .ok{color:#9ef0b3}#characterDiag .bad{color:#ff9b9b}#copyCharacterDiag{margin-top:8px;border:1px solid #d7bd8080;border-radius:14px;padding:5px 9px;background:#d7bd8018;color:#f4d79a;font:9px system-ui;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}#copyCharacterDiag:active{transform:scale(.97)}
 .loader{width:110px;height:1px;background:#ffffff20;margin:18px auto;overflow:hidden}.loader:after{content:'';display:block;width:40%;height:100%;background:#e7d3a2;animation:load 1.4s ease-in-out infinite}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
-.view-status{position:fixed;right:18px;top:68px;z-index:5;padding:7px 11px;border:1px solid #d7bd8066;border-radius:18px;background:#080d1de8;color:#fff0d7;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 4px 18px #0006;pointer-events:none}.view-toggle{position:fixed;right:18px;top:105px;z-index:5;border:1px solid #d7bd8090;background:#0b1024e8;color:#f4d79a;border-radius:24px;padding:9px 13px;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 4px 18px #0006}.view-toggle:active{transform:scale(.97)}#movePad{position:fixed;left:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#moveStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#moveLabel{position:fixed;left:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}#lookPad{position:fixed;right:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#lookStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#lookLabel{position:fixed;right:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}@media(max-width:600px){.view-status{right:12px;top:70px;padding:7px 9px}.view-toggle{right:12px;top:106px;padding:9px 11px}#movePad,#moveLabel,#lookPad,#lookLabel{display:block}header{padding:17px}.hint{bottom:7px;left:10px;right:10px;text-align:center;font-size:9px;line-height:1.4;letter-spacing:.08em;padding:5px 8px;background:#080b18a8;border:1px solid #d7bd8033;border-radius:12px;backdrop-filter:blur(7px);white-space:nowrap}.panel{bottom:60px}}
+.view-status{position:fixed;right:18px;top:68px;z-index:5;padding:7px 11px;border:1px solid #d7bd8066;border-radius:18px;background:#080d1de8;color:#fff0d7;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 4px 18px #0006;pointer-events:none}#movePad{position:fixed;left:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#moveStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#moveLabel{position:fixed;left:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}#lookPad{position:fixed;right:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#lookStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#lookLabel{position:fixed;right:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}@media(max-width:600px){.view-status{right:12px;top:70px;padding:7px 9px}#movePad,#moveLabel,#lookPad,#lookLabel{display:block}header{padding:17px}.hint{bottom:7px;left:10px;right:10px;text-align:center;font-size:9px;line-height:1.4;letter-spacing:.08em;padding:5px 8px;background:#080b18a8;border:1px solid #d7bd8033;border-radius:12px;backdrop-filter:blur(7px);white-space:nowrap}.panel{bottom:60px}}
 </style>
 </head>
 <body>
 <div id="loading"><div class="loadtext">A little universe is waking up<div class="loader"></div><span style="font-size:9px;color:#8f98b6">MADE FOR KASTURI</span></div></div>
-<div id="characterDiag"><strong>Character diagnostics</strong><div id="characterDiagText">Waiting for the scene module to start…</div><button id="copyCharacterDiag" type="button">Copy diagnostics</button></div>
 <canvas id="space"></canvas><div class="vignette"></div>
 <header><div class="brand">A universe for Kasturi</div><div class="counter" id="counter">0 / 11 DISCOVERED</div></header>
-<div class="hint" id="controlHint">WASD: move · Drag: look · Scroll: zoom</div><div id="moveLabel">Move</div><div id="movePad" aria-label="Move Kasturi"><div id="moveStick"></div></div><div id="lookLabel">Look · Fly</div><div id="lookPad" aria-label="Look and ascend or descend Kasturi"><div id="lookStick"></div></div><div class="view-status" id="viewStatus" aria-live="polite">Current view: Third Person</div><button class="view-toggle" id="viewToggle" type="button" aria-label="Switch to first-person view">Switch View</button>
+<div class="hint" id="controlHint">WASD: move · Drag: look · Scroll: zoom</div><div id="moveLabel">Move</div><div id="movePad" aria-label="Move"><div id="moveStick"></div></div><div id="lookLabel">Look · Fly</div><div id="lookPad" aria-label="Look and ascend or descend"><div id="lookStick"></div></div><div class="view-status" id="viewStatus" aria-live="polite">Third-person view</div>
 <section class="panel" id="panel"><small id="planetType">A celestial visitor</small><h2 id="planetName">Mars</h2><p id="planetText">A message is waiting among the stars.</p><button id="closePanel">Return to the universe</button></section>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jszip":"https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"}}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import JSZip from 'jszip';
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.00055);
 const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,18,68);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
@@ -219,84 +215,13 @@ function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=
 }
 bodies.forEach(makePlanet);
 
-// Load the Gemini-approved rigged Kasturi model from the integration archive.
-const kasturi=new THREE.Group();
-kasturi.name='Kasturi character';
-kasturi.position.set(0,-1.8,39);
-// Soft local fill keeps the imported PBR materials readable against the dark space scene.
-const characterFill=new THREE.HemisphereLight(0xffffff,0x8d9ab8,1.65);characterFill.position.set(0,2,0);kasturi.add(characterFill);
-kasturi.rotation.y=Math.PI; // Show the character's back toward the viewer.
-scene.add(kasturi);
-let characterMixer=null,characterModel=null;
-const characterClock=new THREE.Clock();
-let characterLoaded=false;
-const characterDiag=document.querySelector('#characterDiagText');
-const copyCharacterDiag=document.querySelector('#copyCharacterDiag');
-copyCharacterDiag.addEventListener('click',async()=>{const value='Character diagnostics\\n'+characterDiag.innerText;try{await navigator.clipboard.writeText(value);copyCharacterDiag.textContent='Copied ✓';}catch(error){const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const copied=document.execCommand('copy');field.remove();copyCharacterDiag.textContent=copied?'Copied ✓':'Copy unavailable';}setTimeout(()=>copyCharacterDiag.textContent='Copy diagnostics',1800)});
-function setCharacterDiag(message,state=''){
- if(characterDiag){characterDiag.innerHTML='';const line=document.createElement('div');line.className=state;line.textContent=message;characterDiag.appendChild(line)}
-}
-setCharacterDiag('Scene module started. Requesting character archive…');
-window.addEventListener('error',event=>setCharacterDiag('JavaScript error: '+(event.message||'unknown error'),'bad'));
-window.addEventListener('unhandledrejection',event=>setCharacterDiag('Unhandled promise: '+String(event.reason?.message||event.reason||'unknown error'),'bad'));
-async function loadKasturiCharacter(){
- const loadingText=document.querySelector('.loadtext');
- let phase='Requesting archive';
- try{
-  setCharacterDiag('1/5  Requesting assets/character/integration_package.zip…');
-  const response=await fetch('assets/character/integration_package.zip');
-  if(!response.ok) throw new Error('Archive HTTP '+response.status+' '+response.statusText);
-  const archiveBytes=await response.arrayBuffer();
-  setCharacterDiag('2/5  Archive downloaded: '+archiveBytes.byteLength.toLocaleString()+' bytes. Reading ZIP…','ok');
-  phase='Opening ZIP archive';
-  const archive=await JSZip.loadAsync(archiveBytes);
-  const names=Object.keys(archive.files);
-  const modelFile=archive.file('site_integration/character.glb');
-  if(!modelFile) throw new Error('Expected site_integration/character.glb not found. ZIP entries: '+names.filter(n=>!archive.files[n].dir).slice(0,12).join(', '));
-  phase='Extracting GLB';
-  const modelBytes=await modelFile.async('arraybuffer');
-  setCharacterDiag('3/5  GLB extracted: '+modelBytes.byteLength.toLocaleString()+' bytes. Parsing 3D model…','ok');
-  phase='Parsing GLB';
-  const loader=new GLTFLoader();
-  const gltf=await new Promise((resolve,reject)=>loader.parse(modelBytes,'',resolve,reject));
-  const character=gltf.scene;
-  character.name='Gemini-approved Kasturi GLB';
-  phase='Measuring model';
-  character.updateMatrixWorld(true);
-  const modelBounds=new THREE.Box3().setFromObject(character);
-  const modelSize=modelBounds.getSize(new THREE.Vector3());
-  const modelCenter=modelBounds.getCenter(new THREE.Vector3());
-  if(!Number.isFinite(modelSize.y)||modelSize.y<0.01) throw new Error('Invalid/empty model bounds: '+JSON.stringify({x:modelSize.x,y:modelSize.y,z:modelSize.z}));
-  const characterScale=3.2/modelSize.y;
-  character.scale.setScalar(characterScale);
-  character.position.set(-modelCenter.x*characterScale,-modelBounds.min.y*characterScale,-modelCenter.z*characterScale);
-  character.visible=!firstPerson;
-  character.traverse(node=>{node.visible=!firstPerson;if(node.isMesh){node.frustumCulled=false;node.material&& (Array.isArray(node.material)?node.material: [node.material]).forEach(mat=>{mat.side=THREE.DoubleSide;mat.needsUpdate=true})}});
-  characterModel=character;kasturi.add(character);
-  characterMixer=new THREE.AnimationMixer(character);
-  const idle=gltf.animations.find(a=>a.name==='Idle_Float');const kneePose=gltf.animations.find(a=>a.name==='KneeRaise_Right');const initial=idle||kneePose;
-  if(initial) characterMixer.clipAction(initial).reset().play();
-  characterLoaded=true;
-  phase='Loaded';
-  const meshStats={total:0,visible:0,materials:0};character.traverse(o=>{if(o.isMesh){meshStats.total++;if(o.visible)meshStats.visible++;meshStats.materials+=Array.isArray(o.material)?o.material.length:(o.material?1:0)}});
-  const worldBounds=new THREE.Box3().setFromObject(kasturi);const worldSize=worldBounds.getSize(new THREE.Vector3());
-  setCharacterDiag('5/5  MODEL LOADED ✓\\nSource: site_integration/character.glb\\nGLB: '+modelBytes.byteLength.toLocaleString()+' bytes\\nMeshes: '+meshStats.total+' (visible: '+meshStats.visible+')\\nMaterials: '+meshStats.materials+'\\nAnimations: '+gltf.animations.map(a=>a.name).join(', ')+'\\nRaw bounds: '+modelSize.x.toFixed(2)+' × '+modelSize.y.toFixed(2)+' × '+modelSize.z.toFixed(2)+'\\nApplied height: 3.20 units\\nWorld bounds: '+worldSize.x.toFixed(2)+' × '+worldSize.y.toFixed(2)+' × '+worldSize.z.toFixed(2)+'\\nModel visible: '+character.visible+' | Parent visible: '+kasturi.visible+'\\nScene position: '+kasturi.position.x.toFixed(1)+', '+kasturi.position.y.toFixed(1)+', '+kasturi.position.z.toFixed(1),'ok');
-  loadingText.innerHTML='A little universe is waking up<div class="loader"></div><span style="font-size:9px;color:#8f98b6">MADE FOR KASTURI</span>';
-  setTimeout(()=>document.querySelector('#loading').classList.add('hide'),900);
- }catch(error){
-  const detail=(error&&error.message)?error.message:String(error);
-  console.error('Kasturi character failed during '+phase+':',error);
-  setCharacterDiag('FAILED during '+phase+'\n'+detail,'bad');
-  loadingText.innerHTML='The universe is waking up<div style="font-size:10px;letter-spacing:.08em;color:#ffb4b4;margin-top:12px">Character diagnostic is shown at top-left.</div>';
-  setTimeout(()=>document.querySelector('#loading').classList.add('hide'),2200);
- }
-}
-loadKasturiCharacter();
-let firstPerson=false;
-const viewToggle=document.querySelector('#viewToggle');
-const viewStatus=document.querySelector('#viewStatus');
-function setCameraView(next){firstPerson=next;kasturi.visible=true;if(characterModel){characterModel.visible=!firstPerson;characterModel.traverse(node=>{if(node.isMesh){node.visible=!firstPerson;node.frustumCulled=false}})}viewStatus.textContent='Current view: '+(firstPerson?'First Person':'Third Person');viewToggle.setAttribute('aria-label',firstPerson?'Switch to third-person view':'Switch to first-person view');}
-viewToggle.addEventListener('click',()=>setCameraView(!firstPerson));
+// Invisible exploration target: preserves third-person movement and camera-follow behaviour.
+const explorer=new THREE.Group();
+explorer.name='Third-person camera target';
+explorer.position.set(0,-1.8,39);
+scene.add(explorer);
+const frameClock=new THREE.Clock();
+document.querySelector('#viewStatus').textContent='Third-person view';
 
 const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*6.8,Math.sin(a)*.75,Math.sin(a)*6.8))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2))}addEventListener('resize',resize);
@@ -331,37 +256,27 @@ canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.cl
 canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,12,70);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-1.48,1.48);lookLastX=e.clientX;lookLastY=e.clientY});
 function endLook(e){const wasTap=!dragMoved&&Math.hypot(e.clientX-downX,e.clientY-downY)<8;activePointers.delete(e.pointerId);if(wasTap)pick(e);if(!activePointers.size){lookPointer=null;pinchStart=0}else if(activePointers.size===1){const p=[...activePointers.entries()][0];lookPointer=p[0];lookLastX=p[1].x;lookLastY=p[1].y;pinchStart=0}}
 canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?2:-2)},{passive:false});
-function updateCharacter(dt){
+function updateExplorer(dt){
  let ix=moveX,iy=moveY;if(heldKeys.has('a'))ix-=1;if(heldKeys.has('d'))ix+=1;if(heldKeys.has('w'))iy+=1;if(heldKeys.has('s'))iy-=1;
  // Movement is camera-relative in both views; keep W/forward and D/right aligned with the camera basis.
  const n=Math.hypot(ix,iy);if(n>1){ix/=n;iy/=n}
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
  cameraYaw+=lookX*2.2*dt;
- const verticalInput=flyY;kasturi.position.y=THREE.MathUtils.clamp(kasturi.position.y+verticalInput*7*dt,-1.8,28);
+ const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(kasturi.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
  const tx=-(rx*ix+fx*iy)*8.5,tz=-(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  kasturi.position.x=THREE.MathUtils.clamp(kasturi.position.x+moveVelocity.x*dt,-250,250);kasturi.position.z=THREE.MathUtils.clamp(kasturi.position.z+moveVelocity.y*dt,-250,250);
- // Keep her facing away from the trailing camera, independent of movement direction.
- kasturi.rotation.y=Math.PI-cameraYaw;
- if(characterModel){const speed=Math.hypot(moveVelocity.x,moveVelocity.y);characterModel.rotation.z=THREE.MathUtils.lerp(characterModel.rotation.z,THREE.MathUtils.clamp(-moveVelocity.x*.012,-.12,.12),1-Math.exp(-5*dt));characterModel.rotation.x=THREE.MathUtils.lerp(characterModel.rotation.x,THREE.MathUtils.clamp(speed*.008,0,.08),1-Math.exp(-5*dt))}
  const follow=1-Math.exp(-5.5*dt);
- if(firstPerson){
-  const eye=new THREE.Vector3(kasturi.position.x,kasturi.position.y+1.18,kasturi.position.z);
-  const forward=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch)).normalize();
-  cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
-  camera.position.lerp(eye,follow);
- }else{
-  const orbitTargetY=kasturi.position.y+1.6;
-   const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
-   const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,kasturi.position.z+Math.cos(cameraYaw)*horizontalDistance);
-  cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.6,kasturi.position.z);
-  camera.position.lerp(desired,follow);
- }
+ const orbitTargetY=explorer.position.y+1.6;
+ const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
+ const desired=new THREE.Vector3(explorer.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*horizontalDistance);
+ cameraAim.position.copy(desired);cameraAim.lookAt(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
+ camera.position.lerp(desired,follow);
  camera.quaternion.slerp(cameraAim.quaternion,follow);
 }
-let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(characterClock.getDelta(),.05);updateCharacter(dt);if(characterMixer)characterMixer.update(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.mesh.material.uniforms?.uTime)o.mesh.material.uniforms.uTime.value=t*.018;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
+let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(frameClock.getDelta(),.05);updateExplorer(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.mesh.material.uniforms?.uTime)o.mesh.material.uniforms.uTime.value=t*.018;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
-if(!characterLoaded)setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1800);
+setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1400);
 </script>
 </body></html>
