@@ -193,3 +193,19 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Important technical distinction: four 2D reference views and a colour/texture palette do not constitute a rigged 3D model. The desired package should ideally include a usable rigged `.glb`/ `.gltf` model, texture maps/materials, skeleton/armature, and any source files. If Claude cannot generate a true 3D model, it should clearly state that and provide an honest reference/texture package rather than pretending it is rigged.
 - Desired in-game character direction: Kasturi is the main protagonist and should be centred in the composition; continuous floating idle pose with right knee raised and left leg lowered; subtle independent hair movement and clothing secondary motion; restrained motion blur during movement. Must remain performant on mobile and desktop.
 - Do not delete original uploaded reference photos until the new package is inspected and confirmed usable. Do not replace the current character implementation until the model/package has been validated.
+
+## Claude character package uploaded and ZIP inventory checked (2026-12-30)
+- User uploaded `assets/character/character_package.zip` to the GitHub repository.
+- Confirmed repository file exists; ZIP size 5,309,627 bytes (about 5.06 MiB).
+- Inspected ZIP central directory: 17 entries including:
+  - `character_package/model/character.glb` (110,272 bytes uncompressed)
+  - `character_package/model/character_source_generator.py` (16,651 bytes)
+  - `character_package/model/skeleton.json` (2,982 bytes)
+  - `character_package/model/animations.json` (910 bytes)
+  - `character_package/palette/palette.json` (1,501 bytes)
+  - `character_package/palette/PALETTE.md` (1,258 bytes)
+  - Four reference images: front, left_profile, right_profile, back (about 1.4–1.5 MB each)
+  - `character_package/viewer/index.html` and `README.md`.
+- This is a promising package structure: it includes a GLB candidate, source generator, skeleton/animation metadata, palette, four reference views and a viewer.
+- Important limitation: current inspection confirmed the ZIP directory and entry sizes only. The archive's internal files have not yet been extracted or fully validated; do not claim the GLB is valid, rigged, or animated until it is actually opened/parsed and tested in Three.js.
+- Do not delete original reference photos or replace the current character implementation until GLB validation and in-browser testing are complete.
