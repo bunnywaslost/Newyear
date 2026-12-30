@@ -605,3 +605,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Reduced Moon's orbit speed around Earth to 10% as well.
 - This is a source change only; no live browser/runtime test has been performed. User feedback is needed to judge whether the new pace feels right.
 - `index.html` commit: `d30e740e11e388a6b1cda3d860e6e80bec715165`.
+
+
+## Planet narration uploads (2026-12-30)
+- User uploaded ten narration audio files to `assets/audio/`: `Mars.wav`, `Mercury.wav`, `Venus.wav`, `Jupiter.wav`, `Neptune.wav`, `Saturn.wav`, `Pluto.wav`, `Moon.wav`, `Sun.wav`, and `Uranus.wav`.
+- Repository listing confirms all ten files are present. No `Earth` voice recording is present yet; Earth remains planned as the user's own voice.
+- `assets/captions/` currently contains only `.gitkeep`; no caption data has been uploaded.
+- Audio playback and caption synchronization are not yet implemented in `index.html`. Next implementation decision: whether narration should start automatically when a planet's discovery panel opens, and whether captions should appear in sync.
