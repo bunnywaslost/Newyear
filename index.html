@@ -110,7 +110,7 @@ bodies.forEach(makePlanet);
 // Load the Gemini-approved rigged Kasturi model from the integration archive.
 const kasturi=new THREE.Group();
 kasturi.name='Kasturi character';
-kasturi.position.set(0,-1.8,15);
+kasturi.position.set(0,-1.8,39);
 kasturi.rotation.y=Math.PI; // Show the character's back toward the viewer.
 scene.add(kasturi);
 const characterShadow=new THREE.Mesh(
@@ -167,7 +167,7 @@ function show(o){selected=o;const [name,type,gift,msg]=o.data;const done=JSON.pa
 document.querySelector('#closePanel').onclick=()=>document.querySelector('#panel').classList.remove('show');
 const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
-hint.textContent=isTouchDevice?'Swipe to travel · Pinch to zoom · Tap a planet to discover it':'Click and drag to travel · Scroll to zoom · Click a planet to discover it';
+hint.textContent=isTouchDevice?'Swipe to travel · Pinch to zoom · Tap a planet to discover it':'WASD to move Kasturi · Arrow keys to travel · Scroll to zoom · Click a planet to discover it';
 const activePointers=new Map();let pinchStart=0,pinchFov= camera.fov;
 function zoomBy(delta){camera.fov=THREE.MathUtils.clamp(camera.fov+delta,28,82);camera.updateProjectionMatrix()}
 function pointerDistance(){const p=[...activePointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
@@ -176,7 +176,27 @@ canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))re
 function endPointer(e){const wasTap=activePointers.size===1&&Math.hypot(e.clientX-downX,e.clientY-downY)<8;activePointers.delete(e.pointerId);drag=false;if(activePointers.size===1){const remaining=[...activePointers.values()][0];lastX=remaining.x;lastY=remaining.y;drag=true}if(wasTap)pick(e);if(activePointers.size<2)pinchStart=0}
 canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?3:-3)},{passive:false});
-addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')cameraTarget.x=Math.max(-120,cameraTarget.x-4);else if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')cameraTarget.x=Math.min(120,cameraTarget.x+4);else if(e.key==='+'||e.key==='=')zoomBy(-3);else if(e.key==='-'||e.key==='_')zoomBy(3);camera.position.x=cameraTarget.x;camera.lookAt(cameraTarget)});
+const moveKeys=new Set(['w','a','s','d']);
+addEventListener('keydown',e=>{
+ const keyName=e.key.toLowerCase();
+ if(moveKeys.has(keyName)){
+  e.preventDefault();
+  if(!e.repeat)moveCharacter(keyName);
+ }else if(e.key==='ArrowLeft')cameraTarget.x=Math.max(-120,cameraTarget.x-4);
+ else if(e.key==='ArrowRight')cameraTarget.x=Math.min(120,cameraTarget.x+4);
+ else if(e.key==='+'||e.key==='=')zoomBy(-3);
+ else if(e.key==='-'||e.key==='_')zoomBy(3);
+ camera.position.x=cameraTarget.x;camera.lookAt(cameraTarget)
+});
+function moveCharacter(keyName){
+ const step=1.15;
+ if(keyName==='w')kasturi.position.z-=step;
+ if(keyName==='s')kasturi.position.z+=step;
+ if(keyName==='a')kasturi.position.x-=step;
+ if(keyName==='d')kasturi.position.x+=step;
+ kasturi.position.x=THREE.MathUtils.clamp(kasturi.position.x,-18,18);
+ kasturi.position.z=THREE.MathUtils.clamp(kasturi.position.z,20,52);
+}
 let t=0;function animate(){requestAnimationFrame(animate);t+=1;if(characterMixer)characterMixer.update(characterClock.getDelta());stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;let earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else if(o.data[0]==='Moon'){const earth=objects.find(p=>p.data[0]==='Earth');const a=t*.018;o.group.position.set(earthPos.x+Math.cos(a)*2.6,earthPos.y+Math.sin(a)*.45,earthPos.z+Math.sin(a)*2.6)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.008+(i%3)*.001});renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
 if(!characterLoaded)setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1800);
