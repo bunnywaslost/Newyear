@@ -521,3 +521,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Tightened default third-person camera distance from 9 to 7.5 units and adjusted the zoom minimum accordingly to give the 3.2-unit character more screen space.
 - Did not change WASD/joystick movement mapping, character yaw/back-facing logic, 360-degree camera pitch/yaw controls, planet visuals, or UI layout.
 - Source changes are committed but not browser-tested. Ask the user to refresh after GitHub Pages deployment and confirm whether the model is now visible in third-person. If still absent, add a temporary camera-space bounding-box/visibility probe rather than guessing further.
+
+
+## Character work paused by user (2026-12-30)
+- User decided to defer further character visibility work because Kasturi is still not visible despite the latest normalization, local fill-light, and camera-framing changes.
+- Do not make further character-related code changes unless the user explicitly resumes this work.
+- Preserve the current GLB integration, approved outfit/assets, WASD and joystick movement mapping, 360-degree camera controls, and third-person back-facing requirement. Do not make further blind visibility/camera/light changes.
+- Continue with other website priorities if the user requests them. Character visibility remains unresolved and must not be described as fixed.
