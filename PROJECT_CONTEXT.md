@@ -542,3 +542,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Source changes are committed but have not been verified in a live browser or on the user's device. Inspect shader compilation, lighting orientation, planet colour variation, and mobile GPU performance after GitHub Pages deploys; tune only based on observed results.
 
 - Follow-up source review caught and corrected the radial sprite's reversed `smoothstep` edges (which are undefined in GLSL); fixed in commit ffe476ced6a580fc63c071f496dde2c8dd19da47. The final radial glow now uses a valid outward fade. This remains source-reviewed only, not browser/GPU tested.
+
+
+## Celestial name tags (2026-12-30)
+- User requested a name tag above every planet.
+- Updated `index.html` in commit 6969214f25cf6cdfcc2e2f3ef1741e365e28b9a4: each celestial body (including Sun and Moon) receives a small floating billboard label above it, using a translucent dark pill and warm readable text. Saturn's tag is raised above its ring plane. Tags are children of each body's group, so they travel with the body and inherit its orbit/position. The change does not alter character controls, movement mapping, planet visuals/shaders, or discovery logic.
+- Source change committed; visual placement, overlap in the live scene, and mobile legibility have not been browser-tested yet. Check the deployed page and adjust tag height/scale if any names overlap nearby objects.
