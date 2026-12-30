@@ -112,7 +112,7 @@ function surfaceTexture(name,baseColor){
  if(name==='Mars'){ctx.fillStyle='rgba(75,24,18,.24)';for(let k=0;k<18;k++){ctx.beginPath();ctx.arc(rand(k+81)*w,rand(k+181)*h,8+rand(k+281)*35,0,Math.PI*2);ctx.fill()}ctx.fillStyle='rgba(235,220,195,.75)';ctx.fillRect(0,0,w,13);ctx.fillRect(0,h-13,w,13)}
  if(name==='Sun'){for(let k=0;k<1300;k++){ctx.fillStyle=rand(k+8)>.5?'rgba(255,244,160,.13)':'rgba(180,65,10,.10)';ctx.beginPath();ctx.arc(rand(k+108)*w,rand(k+208)*h,2+rand(k+308)*24,0,Math.PI*2);ctx.fill()}}
  if(['Earth','Jupiter','Saturn','Uranus','Neptune','Venus'].includes(name)){ctx.strokeStyle='rgba(255,255,255,.12)';for(let k=0;k<130;k++){const y=rand(k+701)*h;ctx.lineWidth=1+rand(k+801)*5;ctx.beginPath();ctx.moveTo(rand(k+901)*w,y);ctx.bezierCurveTo(rand(k+1001)*w,y-20,rand(k+1101)*w,y+20,rand(k+1201)*w,y+rand(k+1301)*30-15);ctx.stroke()}}
- const img=ctx.createImageData(w,h);for(let i=0;i<img.data.length;i+=4){const n=(Math.random()-.5)*12;img.data[i]=Math.max(0,Math.min(255,img.data[i]+n));img.data[i+1]=Math.max(0,Math.min(255,img.data[i+1]+n));img.data[i+2]=Math.max(0,Math.min(255,img.data[i+2]+n))}
+ const img=ctx.getImageData(0,0,w,h);for(let i=0;i<img.data.length;i+=4){const n=(Math.random()-.5)*12;img.data[i]=Math.max(0,Math.min(255,img.data[i]+n));img.data[i+1]=Math.max(0,Math.min(255,img.data[i+1]+n));img.data[i+2]=Math.max(0,Math.min(255,img.data[i+2]+n))}
  ctx.putImageData(img,0,0);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
 }
 function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
