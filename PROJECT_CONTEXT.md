@@ -248,3 +248,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The integration ZIP has been located but its contents have not yet been extracted or reviewed. Do not assume it is safe or ready to apply.
 - Next step: inspect the integration ZIP contents (especially file paths, JS modules, viewer/test page, README and any instructions), compare with current `index.html`, then integrate only the necessary pieces while preserving Gemini-approved character appearance and keeping a rollback.
 
+## First website integration commit for Gemini-approved Kasturi GLB (2026-12-30)
+- Updated `index.html` on `main` in commit `375a91fc3656ce5023d6df5b744b0cd343bbf06f`.
+- Removed the hand-built procedural Kasturi character block and its hand-coded arm/body bob animation.
+- Added Three.js r160 `GLTFLoader` import-map support and JSZip CDN module mapping.
+- Website now fetches `assets/character/integration_package.zip`, extracts `site_integration/character.glb` in-browser, parses it with GLTFLoader, adds it to the existing Kasturi group, and creates an AnimationMixer.
+- Starts `KneeRaise_Right` when present, otherwise `Idle_Float`; updates mixer with a Three.js clock delta.
+- Retains the character visibility toggle and contact shadow. Gemini-approved outfit is not recoloured or modified.
+- Important limitation: commit is made, but browser rendering/runtime success has NOT yet been confirmed. This approach depends on GitHub Pages serving the ZIP and the JSZip/Three.js CDNs. Must test live site on mobile and desktop, inspect console/network errors, and tune model scale/placement/lighting if needed. Do not claim integration fully verified until user confirms or browser test evidence is available.
+
