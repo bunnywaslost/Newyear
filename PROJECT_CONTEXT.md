@@ -228,3 +228,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Do not modify `index.html`, replace the existing character, or delete original photos until Claude identifies the integration blockers and the model is independently checked or the blockers are addressed.
 - Next step: ask Claude for exact reasons the model is not ready, including missing dependencies/assets, model scale/orientation/origin, animation names and rig compatibility, Three.js loader/import requirements, file paths, and any required conversion or setup. Request a minimal integration checklist and exact errors if any.
 
+## GLB integration decisions after Claude read-only audit (2026-12-30)
+- Claude reports current `index.html` uses a hand-built Three.js Kasturi character and does not load the GLB.
+- Reported integration blockers: no GLTFLoader/import-map addon mapping; existing procedural character and animation would conflict; existing group bob plus GLB Idle_Float would double-bob; no in-scene browser render test yet.
+- Claude reports GLB dimensions about 1.68 m tall, 0.54 m wide (arms out), 0.29 m deep; floor-centred origin, facing +Z. Reported clips: `Idle_Float` (4s loop) and `KneeRaise_Right` (4s loop). No external textures; flat PBR materials.
+- User's established direction is to make the GLB the main Kasturi character, replacing the hand-built prototype rather than displaying two characters.
+- Outfit direction should follow the approved user reference photos and prior brief: white outfit with red floral motifs (and green leaf details), dark wavy hair, red-and-white earrings and small bindi. Do not switch to teal/cream without user approval.
+- Integration is not yet authorized as completed. Before editing, inspect latest `index.html` and the actual extracted GLB package contents. Then integrate GLB with GLTFLoader, AnimationMixer, remove conflicting hand-coded character animation/bob, and test in scene/browser. Preserve rollback safety and original photos until successful verification.
+
