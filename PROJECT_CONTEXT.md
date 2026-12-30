@@ -335,3 +335,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Intro heading removed (2026-12-30)
 - User asked to remove the large “Somewhere among the stars is a story.” text above the start of the experience.
 - Removed only that oversized H1 from the intro section in `index.html`, commit cd561808fe29274466da567ea41d2441f96d334a. The smaller kicker and explanatory subtitle remain.
+
+
+## Stronger global lighting pass (2026-12-30)
+- User reported that the scene lighting still looked too low after the previous visibility correction.
+- Updated `index.html` in commit 5a8c2ee59290ae6ab9a3da8fc01d841e390cde64:
+  - Reduced exponential fog density from .0011 to .00055 so distant planets retain more contrast.
+  - Increased ambient illumination from .72 to 1.35 and hemisphere fill from 1.15 to 1.85.
+  - Increased broad directional fill from 1.35 to 2.35.
+  - Increased the original warm point light from intensity 5.5/range 360 to 8.5/range 520.
+  - Increased the Sun's animated point light from 8/range 360 to 12/range 520, with a higher animated baseline.
+  - Increased volumetric-style shaft opacity from .22 to .34 and made drifting motes more visible.
+- This is intentionally a substantial brightness increase. It may flatten some surface contrast or over-brighten nearby planets; the user must inspect the deployed site and report whether the scene is now bright enough or looks washed out. No actual browser/device visual test is available here.
