@@ -215,3 +215,16 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User cannot wait for the ChatGPT upload limit to reset tomorrow at 3 pm and asked to use Claude for the character ZIP verification instead.
 - Next step is to give the user a ready-to-send Claude instruction to inspect the already-uploaded `assets/character/character_package.zip` in the GitHub repository, validate the actual GLB/model contents, and report a truthful pass/fail with evidence. Do not claim Claude has been contacted or has completed work; the user must send the prompt in Claude.
 - Ask Claude to avoid modifying the live website or deleting original reference photos during verification. Once Claude reports results, use those results to decide whether the model is safe to integrate.
+
+## Claude verification of character GLB (2026-12-30, user-reported)
+- User asked Claude to inspect `assets/character/character_package.zip`.
+- Claude's reported answers, relayed by user:
+  - `character.glb` valid 3D model: Yes.
+  - Working skeleton and skin weights: Yes.
+  - Usable animations: Yes.
+  - Loads in Three.js: Yes.
+  - Ready to integrate into website: No.
+- The reason integration is not ready has not yet been provided. These checks are user-relayed Claude results, not independently verified by ChatGPT.
+- Do not modify `index.html`, replace the existing character, or delete original photos until Claude identifies the integration blockers and the model is independently checked or the blockers are addressed.
+- Next step: ask Claude for exact reasons the model is not ready, including missing dependencies/assets, model scale/orientation/origin, animation names and rig compatibility, Three.js loader/import requirements, file paths, and any required conversion or setup. Request a minimal integration checklist and exact errors if any.
+
