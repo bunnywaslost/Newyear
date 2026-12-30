@@ -128,7 +128,22 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 6. Build the locked Earth cinematic finale and synced captions.
 7. Add ambient music separately from voice narration.
 
+## Visual realism direction — new priority (2026-12-30)
+- User clarified that planet interactions should feel real, and the first priority is making the planets themselves look real.
+- Pause adding navigation features until planetary visuals are improved.
+- Visual target: recognisable planetary appearance with surface detail, correct broad colour identity, lighting, atmosphere, rings, shadows, and rotation; retain a navigable miniature solar system rather than true astronomical scale.
+- First implementation pass committed to `index.html` on 2026-12-30 (commit `1d1094b931e0e580dfe3ae1dc589220988be883e`):
+  - Replaced plain coloured sphere materials with procedurally generated CanvasTexture maps.
+  - Added rocky/crater detail for Mercury, Mars, Moon, and Pluto.
+  - Added ocean/land-like surface shapes and cloud detail for Earth.
+  - Added atmospheric/cloud streaks for Venus.
+  - Added banding and a storm feature for Jupiter; banded textures for Saturn, Uranus, and Neptune.
+  - Added mottled emissive surface texture for the Sun.
+  - Increased sphere geometry resolution from 48x48 to 96x64.
+- This is an initial procedural visual pass, not yet scientifically accurate or photo-realistic. The next step is to inspect the result on mobile and desktop, then improve materials/lighting/planet-specific details. Do not claim it is finished.
+- After the planets look convincing, make interactions feel physical: smooth camera approach/retreat, subtle hover/selection response, planet-specific close-up framing, and satisfying return-to-orbit behaviour. Keep tap/click discovery clear and avoid breaking swipe/pinch controls.
+
 ## Recent decisions / conversation log
-- 2026-12-30: User asked for left/right navigation plus zoom in/out. Current source now includes mobile pinch zoom and desktop wheel zoom, along with drag/click controls and keyboard movement/zoom.
+- 2026-12-30: User set a new priority: make planets look realistic first, then make interactions feel physical and immersive. A first procedural texture pass was committed; visual verification and refinement remain pending.\n- 2026-12-30: User asked for left/right navigation plus zoom in/out. Current source now includes mobile pinch zoom and desktop wheel zoom, along with drag/click controls and keyboard movement/zoom.
 - 2026-12-30: User clarified the experience must be adapted for both desktop and mobile. Current source has pointer-based controls, responsive resize, mobile/desktop hint text, and desktop keyboard controls.
 - 2026-12-30: User requested that all project context and decisions be maintained in a separate file and updated after every project conversation. This file is that source of truth.
