@@ -257,3 +257,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Retains the character visibility toggle and contact shadow. Gemini-approved outfit is not recoloured or modified.
 - Important limitation: commit is made, but browser rendering/runtime success has NOT yet been confirmed. This approach depends on GitHub Pages serving the ZIP and the JSZip/Three.js CDNs. Must test live site on mobile and desktop, inspect console/network errors, and tune model scale/placement/lighting if needed. Do not claim integration fully verified until user confirms or browser test evidence is available.
 
+
+
+## Character framing correction (2026-12-30)
+- User confirmed the integrated GLB appears on the live site, but reported that Kasturi is off-centre, facing the wrong way, and visually poor.
+- Updated `index.html` in commit ee81b257de9bb3cc1fdb6e473eb09eb6c3e1490c: moved the character group to the centre line at (0, -1.8, 15), rotated it by π around Y so the model's back faces the viewer (the model's reported forward direction is +Z), increased model scale from 1.05 to 3.0, and enlarged the contact shadow to match.
+- This is a framing/orientation correction only; it does not alter the Gemini-approved outfit or model geometry.
+- Await user verification on mobile. If she is centred and back-facing but still looks poor, inspect the model quality/pose/lighting separately rather than masking a bad model with more scale changes.
