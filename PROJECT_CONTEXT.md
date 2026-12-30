@@ -483,3 +483,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit `f80a2cf335426d3103a5f8aed1915bb251c4b67a`: added a small “Copy diagnostics” button beneath the diagnostic output. It copies the heading and full current diagnostic text to the clipboard, with a legacy textarea-copy fallback, and briefly changes its label to “Copied ✓” when successful.
 - This is a diagnostics usability change only. No character visibility, camera orientation, planet visuals, or movement direction mapping was changed.
 - User should wait for GitHub Pages deployment, tap “Copy diagnostics”, then paste the copied text into chat.
+
+
+## Character rendering diagnostics expanded (2026-12-30)
+- User confirmed the view indicator says Third Person, while the loaded character is still not visible.
+- Updated `index.html` in commit `2535eb4a2d2e434c6d64f939b3c2ee3b9032f067` to report visible mesh count, material count, world-space bounds, model visibility, and parent-group visibility in the copyable diagnostics panel.
+- This is diagnostic-only. No movement mapping, camera controls, character orientation, planet visuals, or model positioning was changed.
+- Next: user should refresh after GitHub Pages deploys, tap Copy diagnostics, and paste the expanded report. Use those runtime values to choose the smallest targeted visibility/framing fix.
