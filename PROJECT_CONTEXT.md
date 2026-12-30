@@ -287,3 +287,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - This is a first playable control pass, not a verified finished GTA-quality controller. The live GitHub Pages build still needs testing on Android and desktop. Check joystick, character facing, camera follow/orbit, floating idle, and planet selection. Do not claim tested until the user confirms.
 
 - Follow-up polish commit `7054f3cf99592a6975c088427d96204b85e1af7a`: moved the mobile character visibility button above the joystick to avoid overlap, and made pinch zoom calculate from the gesture's starting distance (preventing compounded zoom on every touchmove).
+
+
+## Loading screen fix (2026-12-30)
+- User reported the live site was stuck on the loading screen.
+- Inspection of the current `index.html` found a fatal JavaScript module parse error: `downX` and `downY` were declared twice with `let` in the same module scope. This prevents the entire module from executing, so the scene setup and loading-screen dismissal never run.
+- Removed the redundant first declaration; the later pointer-control declaration remains the single source of these variables.
+- Fix committed to `main`: `347fa9725e9a9753b64ba2ee51224f602199643a`.
+- Next: wait for GitHub Pages deployment, then reload the live site. If it still hangs, inspect browser console/network failures (especially the character ZIP and CDN imports); the syntax fix is committed but live runtime is not yet verified.
