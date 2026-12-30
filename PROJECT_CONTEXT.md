@@ -241,3 +241,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The Gemini-approved four-view character package is the visual source of truth for outfit colours and details.
 - GLB should replace the hand-built prototype once integration is verified; outfit must remain unchanged from Gemini's approved design.
 
+## Claude integration ZIP uploaded to GitHub (2026-12-30)
+- Located the new archive in the repository: `assets/character/integration_package.zip`.
+- GitHub directory listing confirms it exists on `main`, size 20,404 bytes; blob SHA `ead29305cc178f93c4f7d89158c286ada111704f`.
+- Original model archive remains at `assets/character/character_package.zip` (5,309,627 bytes).
+- The integration ZIP has been located but its contents have not yet been extracted or reviewed. Do not assume it is safe or ready to apply.
+- Next step: inspect the integration ZIP contents (especially file paths, JS modules, viewer/test page, README and any instructions), compare with current `index.html`, then integrate only the necessary pieces while preserving Gemini-approved character appearance and keeping a rollback.
+
