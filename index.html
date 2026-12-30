@@ -269,7 +269,7 @@ function updateCharacter(dt){
  cameraYaw+=lookX*2.2*dt;
  const verticalInput=flyY;kasturi.position.y=THREE.MathUtils.clamp(kasturi.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
- const tx=(rx*ix+fx*iy)*8.5,tz=(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
+ const tx=-(rx*ix+fx*iy)*8.5,tz=-(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  kasturi.position.x=THREE.MathUtils.clamp(kasturi.position.x+moveVelocity.x*dt,-250,250);kasturi.position.z=THREE.MathUtils.clamp(kasturi.position.z+moveVelocity.y*dt,-250,250);
  // Keep her facing away from the trailing camera, independent of movement direction.
