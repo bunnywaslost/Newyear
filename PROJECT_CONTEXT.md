@@ -558,3 +558,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Audio file paths remain `assets/audio/<body>.mp3`, with `assets/audio/earth-voice.mp3` for the user's recording; caption data planned for `assets/captions/planet-messages.json`. Ambient music remains separate.
 - No MP3s have been generated or integrated. The scripts are drafts and must be approved before final voice generation.
 - Commits: scripts `6c2c52ccb09eab233b9ca1c84a4bba23956db611`; this context update follows.
+
+
+## Character removal and third-person-only exploration (2026-12-30)
+- User decided to remove the 3D character from the project and accept this compromise for now.
+- Removed the GLTFLoader/JSZip imports, character ZIP fetch/extraction, model parsing, animation mixer, character diagnostics and first-person/third-person toggle.
+- Removed all 17 files from `assets/character/` (reference JPGs and both character ZIP packages). The folder retains only `.gitkeep`.
+- Preserved a lightweight invisible exploration target and the third-person follow camera. WASD, mobile movement joystick, right-stick camera yaw/vertical movement, drag-to-look, pinch/wheel zoom and planet selection remain in source.
+- The view is now fixed to third-person; there is no visible avatar. Camera follows the invisible movement target.
+- Updated `index.html` in commits `b3da7e65f898ce6e90b12c03db417aa2ac6b4be8` and `c0177a02e0c95b915e80d1feb056ea5658efa889`; character asset deletion finished in commit `8d755dcec38a7211901a20ce6d667ced7a2a42db`.
+- Verified from the latest repository source that character loader/model/first-person identifiers are absent and `assets/character/` contains only `.gitkeep`. This is source verification only; live browser behaviour has not been tested.
+- Next: user should refresh the GitHub Pages site after deployment and check that third-person exploration controls still work without an avatar.
