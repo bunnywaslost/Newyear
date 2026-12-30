@@ -347,3 +347,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Increased the Sun's animated point light from 8/range 360 to 12/range 520, with a higher animated baseline.
   - Increased volumetric-style shaft opacity from .22 to .34 and made drifting motes more visible.
 - This is intentionally a substantial brightness increase. It may flatten some surface contrast or over-brighten nearby planets; the user must inspect the deployed site and report whether the scene is now bright enough or looks washed out. No actual browser/device visual test is available here.
+
+
+## Planetary atmospheric glow pass (2026-12-30)
+- User requested that planets should glow through their atmospheres, not only receive stronger global scene lighting.
+- Updated `index.html` in commit a50ccdacc726bcf25288b3b5746eaae1837f6663:
+  - Strengthened the subtle outer aura shell around each body and switched it to additive blending.
+  - Expanded the atmospheric rim shader to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto and Moon, with per-body glow colours and individually tuned strengths.
+  - Increased the atmospheric shell radius and softened the rim falloff to create a brighter, more visible coloured halo around the planetary edge.
+  - Mercury, Pluto and Moon receive a restrained stylised edge aura; this is an artistic effect, not a claim that they have Earth-like thick atmospheres.
+- This has been committed but not visually tested in a browser or on the user's Android device. Ask the user to inspect the deployed page; if halos look like solid outlines or wash out surface detail, tune the shader strength and falloff.
