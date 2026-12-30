@@ -1,0 +1,134 @@
+# Kasturi New Year Website — Project Context
+
+Last updated: 2026-12-30
+Repository: https://github.com/bunnywaslost/Newyear
+Live preview: https://bunnywaslost.github.io/Newyear/
+Main file: `index.html`
+Branch: `main`
+
+## Purpose
+A personal, interactive New Year universe made for Kasturi. It should feel like a small, dreamlike but recognisable solar system: cinematic, spacious, emotionally meaningful, and much more polished than a generic landing page. Kasturi likes sunflowers.
+
+## Working arrangement
+- The user works mainly on an Android phone.
+- The user wants ChatGPT to edit the connected GitHub repository directly, not send code for manual copy/paste.
+- Make changes directly in `bunnywaslost/Newyear`, branch `main`.
+- After every future conversation about this project, update this file with new decisions, completed work, current state, and next steps. Do not update it for unrelated conversations.
+- Before updating an existing file, fetch its latest contents and current blob SHA. Then update sequentially; do not overwrite unseen changes.
+- GitHub Pages may take around 1–3 minutes to deploy a commit. Ask the user to refresh after deployment; do not claim an update is live before confirming.
+- Keep instructions mobile-first, concise, and one step/question at a time.
+
+## Agreed creative direction
+- Open with a loading screen: “A little universe is waking up” and “Made for Kasturi”.
+- Reveal a vast, dark open-space scene with subtle blue/violet/pink atmosphere, stars, and soft lighting.
+- The universe should be explorable rather than a static page.
+- Celestial bodies should be recognisable, with individual messages, distinct personalities, voice narration, captions, and a gift.
+- Keep the experience responsive on Android/mobile and desktop, and mindful of mobile performance.
+- User wants planets spread far apart, revolving/rotating, and slow enough that deliberate travel takes several swipes (rough target: 6–7 swipes between neighbouring planets; tune based on actual testing).
+- The user wants left/right navigation plus zoom in/out.
+
+## Celestial bodies and intended sequence
+The agreed discovery sequence is:
+1. Mars
+2. Mercury
+3. Venus
+4. Jupiter
+5. Neptune
+6. Saturn
+7. Pluto
+8. Earth
+9. Moon
+10. Sun
+11. Uranus
+
+Astronomy note: Pluto is a dwarf planet, Moon is a natural satellite, and Sun is a star; they are included as requested.
+
+## Personalities and gifts
+- Mars — courageous warrior; gift: Courage Star / little red star.
+- Mercury — playful, quick, cheerful; gift: Sunflower. Closing line: “Here's a sunflower for the brightest star in the universe. Keep blooming, Kasturi. See you!”
+- Venus — graceful, gentle, affectionate; gift: Rose.
+- Jupiter — deep, wise, reassuring/protective; gift: Starlight Shield.
+- Neptune — dreamy, mysterious, poetic; gift: Dream Pearl.
+- Saturn — mature, calm, thoughtful; gift: Ring of Time.
+- Pluto — quiet, mysterious, emotional underdog; gift: Little Star.
+- Moon — warm, comforting, caring; gift: Moonstone.
+- Sun — confident, warm, powerful/uplifting; gift: Golden Sunbeam.
+- Uranus — quirky, unexpected, cheerful; gift: Shooting Star.
+- Earth — emotional personal finale; intended narration in the user's own voice.
+
+Suggested Gemini TTS voice mapping (not yet wired into the site):
+- Mars: Fenrir
+- Mercury: Puck
+- Venus: Aoede
+- Jupiter: Gacrux
+- Neptune: Enceladus
+- Saturn: Sadaltager
+- Pluto: Achernar
+- Moon: Sulafat
+- Sun: Algieba
+- Uranus: Zephyr
+
+## Earth finale — intended future experience
+Earth should remain locked until the other ten bodies have been visited. When unlocked, the finale should become cinematic: a falling/approach sequence toward Earth, a first-person landing/sitting moment on a mountain, a clear starry sky, and the user's own voice delivering a personal gratitude message. Captions should appear line by line in sync with the audio. This finale is a planned feature, not yet implemented.
+
+## Audio and asset conventions
+Create/use these paths:
+- Narration: `assets/audio/mars.mp3`, `mercury.mp3`, `venus.mp3`, `jupiter.mp3`, `neptune.mp3`, `saturn.mp3`, `pluto.mp3`, `moon.mp3`, `sun.mp3`, `uranus.mp3`, `earth-voice.mp3`
+- Captions: `assets/captions/planet-messages.json`
+- Ambient music: `assets/music/` (keep music separate from narration)
+- Images: `assets/images/`
+- Models: `assets/models/`
+- Textures: `assets/textures/`
+
+These folders already exist in the repository with `.gitkeep` placeholders. Audio is not yet integrated; the site is being built before adding audio.
+
+## Current repository implementation (verified from index.html on 2026-12-30)
+- Single-page Three.js app in `index.html`, using Three.js r160 from jsDelivr.
+- Dark space scene, star particles, subtle nebula sphere, ambient and point lighting.
+- Coloured sphere bodies; Saturn has a ring, Sun has a light/halo, Earth has a wireframe cloud shell.
+- Celestial bodies have orbit paths and orbit/spin animation. Current orbit radii are spread from Mercury (10) to Pluto (115), with different speeds.
+- Moon has a visible small orbit path.
+- Tap/click a planet to show a panel with its type, gift, and message.
+- Discovery count is stored in localStorage under `kasturi-discovered`.
+- Earth displays a locked message until all ten other bodies have been discovered. The full cinematic finale is not implemented.
+- Current camera travel is horizontal/vertical drag-based, with target bounds. Current travel sensitivity is `0.012`.
+- Current mobile input: pointer/touch drag for left/right travel; two-pointer pinch adjusts camera field of view; tap selects a body.
+- Current desktop input: click-and-drag travel; mouse wheel zoom; click selects a body; keyboard arrows or A/D move, +/= zoom in, -/_ zoom out.
+- The hint text switches based on coarse pointer detection.
+- Responsive canvas sizing and pixel ratio capped at 1.7.
+
+## Known issues / items to verify
+1. **Moon positioning bug:** in the animation loop, Moon is processed before Earth in the `bodies` array. Its position uses `earthPos` before the current frame's Earth position has been calculated, so the Moon may orbit around stale/incorrect coordinates. Fix by calculating Earth's position before positioning Moon.
+2. **Camera/orbit alignment:** bodies orbit in the X-Z plane, while camera travel changes mainly X. Some bodies may drift in depth and be difficult to find. Test on actual phone and desktop; improve camera framing/tracking as needed.
+3. **Navigation feel:** the 6–7 swipe spacing goal has not been confirmed by user testing. Tune after feedback.
+4. **Zoom feel:** pinch and wheel zoom are present in current source, but verify on a real phone and desktop browser.
+5. **No narration playback/caption sync yet.**
+6. **No cinematic Earth finale yet.**
+7. Intro overlay remains visible during exploration; consider a tasteful fade/dismissal if it obstructs viewing.
+8. Visual quality is still an evolving prototype; do not describe it as finished or flawless.
+
+## Current control map
+### Mobile
+- One finger drag: travel left/right (and slight vertical adjustment).
+- Two-finger pinch: zoom in/out.
+- Tap a planet: open its message/gift panel.
+### Desktop
+- Click and drag: travel.
+- Mouse wheel: zoom.
+- Click a planet: open its message/gift panel.
+- Left/right arrows or A/D: travel.
+- + or =: zoom in; - or _: zoom out.
+
+## Immediate next development priorities
+1. Test the current controls on mobile and desktop; fix any gesture/zoom issues reported.
+2. Fix Moon orbit positioning.
+3. Improve navigation so all planets are easy to find and the wide orbital layout remains usable.
+4. Improve visual realism, atmosphere, planet materials, lighting, and motion without harming mobile performance.
+5. Add distinct voice playback and captions for each planet, using the agreed filenames.
+6. Build the locked Earth cinematic finale and synced captions.
+7. Add ambient music separately from voice narration.
+
+## Recent decisions / conversation log
+- 2026-12-30: User asked for left/right navigation plus zoom in/out. Current source now includes mobile pinch zoom and desktop wheel zoom, along with drag/click controls and keyboard movement/zoom.
+- 2026-12-30: User clarified the experience must be adapted for both desktop and mobile. Current source has pointer-based controls, responsive resize, mobile/desktop hint text, and desktop keyboard controls.
+- 2026-12-30: User requested that all project context and decisions be maintained in a separate file and updated after every project conversation. This file is that source of truth.
