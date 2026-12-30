@@ -402,3 +402,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Inverted only the left joystick's vertical input (`moveY=-y`) so the requested forward/back direction is reversed without changing keyboard WASD controls.
   - Reversed right-stick horizontal yaw to `cameraYaw += lookX * 2.2 * dt` so right input turns right and left input turns left.
 - No planet, texture, space-lighting, or UI styling changes were made. Source edits are committed but still require live browser/mobile verification.
+
+
+## Third-person character visibility and camera-side correction (2026-12-30)
+- User reported that Kasturi was still invisible in third-person after the previous visibility toggle fix.
+- Inspected the latest index.html source. Found a camera-side sign error: with the character yaw at π (back facing the viewer), the follow-camera Z offset placed the camera on the character's front side rather than behind her. This could make the model appear absent/occluded or show the wrong side.
+- Updated index.html in commit 3be3eeb8664cb2b3c90d2dd3b4b85a51eaa02bba:
+  - Reversed the Z component of the third-person trailing-camera offset so the camera sits behind the character's current yaw.
+  - Applied the current first/third-person visibility state immediately when the GLB finishes loading, preventing a late load from leaving the model visible in first-person.
+  - In the view toggle, explicitly applies visibility to the loaded model and its mesh nodes and disables frustum culling on those meshes to avoid an incorrect culling result.
+- No planet, lighting, texture, movement, or bottom-UI styling was changed.
+- This is a source-level fix only; it has not been visually verified in a live browser or on Android. After GitHub Pages deploys, test the 3rd Person button. If still invisible, inspect the browser console and model bounds/position rather than making further blind camera changes.
