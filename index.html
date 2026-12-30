@@ -68,8 +68,33 @@ const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2
 const orbitSpec={Mercury:[10,0,.006],Venus:[19,1.1,.0048],Earth:[29,2.2,.0038],Mars:[40,3.4,.0031],Jupiter:[55,4.3,.0018],Saturn:[70,5.1,.00135],Uranus:[85,0.5,.00095],Neptune:[100,2.8,.00072],Pluto:[115,4.9,.0005]};
 const orbitTilt={Mercury:.03,Venus:.06,Earth:.02,Mars:.09,Jupiter:.04,Saturn:.08,Uranus:.13,Neptune:.1,Pluto:.17};
 function makeOrbit(name,radius){const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
+function surfaceTexture(name,baseColor){
+ const w=1024,h=512,c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d');
+ const base=new THREE.Color(baseColor);ctx.fillStyle='#'+base.getHexString();ctx.fillRect(0,0,w,h);
+ const rand=(n)=>{let x=Math.sin(n*127.1+name.length*311.7)*43758.5453;return x-Math.floor(x)};
+ const rocky=['Mercury','Moon','Mars','Pluto'].includes(name);
+ if(name==='Earth'){
+  ctx.fillStyle='#174b39';
+  for(let k=0;k<17;k++){const x=rand(k+1)*w,y=rand(k+31)*h,rx=24+rand(k+51)*95,ry=13+rand(k+71)*48;ctx.beginPath();for(let j=0;j<18;j++){const a=j/18*Math.PI*2,rr=.72+rand(k*23+j)*.5,px=x+Math.cos(a)*rx*rr,py=y+Math.sin(a)*ry*rr;j?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.fill()}
+  ctx.fillStyle='rgba(190,205,160,.22)';for(let k=0;k<160;k++){ctx.beginPath();ctx.ellipse(rand(k+200)*w,rand(k+400)*h,2+rand(k+500)*15,1+rand(k+600)*5,rand(k+700)*3,0,Math.PI*2);ctx.fill()}
+ }else if(['Jupiter','Saturn','Uranus','Neptune'].includes(name)){
+  const bands=name==='Jupiter'?22:34;
+  for(let k=0;k<bands;k++){const y=k*h/bands,light=(k%2===0);ctx.fillStyle= name==='Jupiter'?(light?'rgba(244,215,177,.48)':'rgba(86,49,32,.36)'):name==='Saturn'?(light?'rgba(244,226,190,.35)':'rgba(111,83,58,.22)'):(light?'rgba(210,245,255,.22)':'rgba(12,48,92,.22)');ctx.fillRect(0,y,w,h/bands+2)}
+  if(name==='Jupiter'){ctx.fillStyle='#a64f36';ctx.beginPath();ctx.ellipse(690,285,95,39,-.12,0,Math.PI*2);ctx.fill();ctx.strokeStyle='rgba(255,220,180,.5)';ctx.lineWidth=7;ctx.stroke()}
+ }else if(rocky){
+  for(let k=0;k<950;k++){const x=rand(k+5)*w,y=rand(k+1005)*h,rad=1+rand(k+2005)*(name==='Moon'?13:8);ctx.fillStyle=rand(k+3005)>.5?'rgba(255,230,205,.12)':'rgba(20,10,8,.17)';ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fill();if(rad>5){ctx.strokeStyle='rgba(255,240,220,.16)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x-2,y-2,rad*.78,Math.PI*1.05,Math.PI*1.85);ctx.stroke()}}
+ }
+ if(name==='Venus'){for(let k=0;k<90;k++){ctx.strokeStyle='rgba(255,236,190,.10)';ctx.lineWidth=4+rand(k)*16;ctx.beginPath();ctx.ellipse(rand(k+9)*w,rand(k+99)*h,30+rand(k+199)*100,8+rand(k+299)*30,rand(k+399)*2,0,Math.PI*2);ctx.stroke()}}
+ if(name==='Mars'){ctx.fillStyle='rgba(75,24,18,.24)';for(let k=0;k<18;k++){ctx.beginPath();ctx.arc(rand(k+81)*w,rand(k+181)*h,8+rand(k+281)*35,0,Math.PI*2);ctx.fill()}ctx.fillStyle='rgba(235,220,195,.75)';ctx.fillRect(0,0,w,13);ctx.fillRect(0,h-13,w,13)}
+ if(name==='Sun'){for(let k=0;k<1300;k++){ctx.fillStyle=rand(k+8)>.5?'rgba(255,244,160,.13)':'rgba(180,65,10,.10)';ctx.beginPath();ctx.arc(rand(k+108)*w,rand(k+208)*h,2+rand(k+308)*24,0,Math.PI*2);ctx.fill()}}
+ if(['Earth','Jupiter','Saturn','Uranus','Neptune','Venus'].includes(name)){ctx.strokeStyle='rgba(255,255,255,.12)';for(let k=0;k<130;k++){const y=rand(k+701)*h;ctx.lineWidth=1+rand(k+801)*5;ctx.beginPath();ctx.moveTo(rand(k+901)*w,y);ctx.bezierCurveTo(rand(k+1001)*w,y-20,rand(k+1101)*w,y+20,rand(k+1201)*w,y+rand(k+1301)*30-15);ctx.stroke()}}
+ const img=ctx.createImageData(w,h);for(let i=0;i<img.data.length;i+=4){const n=(Math.random()-.5)*12;img.data[i]=Math.max(0,Math.min(255,img.data[i]+n));img.data[i+1]=Math.max(0,Math.min(255,img.data[i+1]+n));img.data[i+2]=Math.max(0,Math.min(255,img.data[i+2]+n))}
+ ctx.putImageData(img,0,0);const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
+}
 function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
- const mat=new THREE.MeshStandardMaterial({color,roughness:.82,metalness:.03});const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,48,48),mat);group.add(mesh);
+ const texture=surfaceTexture(name,color);
+ const mat=new THREE.MeshStandardMaterial({map:texture,color:0xffffff,roughness:name==='Sun'?.55:.92,metalness:0,emissive:name==='Sun'?new THREE.Color(0xff7a18):new THREE.Color(0x000000),emissiveMap:name==='Sun'?texture:null,emissiveIntensity:name==='Sun'?.75:0});
+ const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,96,64),mat);group.add(mesh);
  const glow=new THREE.Mesh(new THREE.SphereGeometry(r*1.12,32,32),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.09,side:THREE.BackSide}));group.add(glow);
  if(name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(r*1.35,r*2.05,80),new THREE.MeshBasicMaterial({color:0xdac79c,side:THREE.DoubleSide,transparent:true,opacity:.7}));ring.rotation.x=1.25;group.add(ring)}
  if(name==='Sun'){const halo=new THREE.PointLight(0xffb74f,3,55);group.add(halo);const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(r*1.35,32,32),new THREE.MeshBasicMaterial({color:0xffa52f,transparent:true,opacity:.12,side:THREE.BackSide}));group.add(sunGlow)}
