@@ -105,61 +105,86 @@ function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=
 
 bodies.forEach(makePlanet);
 
-// A hand-built voxel character inspired by the uploaded photo references.
-// Deliberately uses lightweight box meshes so it runs without an external model download.
-const kasturi=new THREE.Group();kasturi.name='Kasturi voxel character';scene.add(kasturi);
-const voxelMat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
-const skinMat=voxelMat(0xb97855),skinLight=voxelMat(0xd49370),hairMat=voxelMat(0x17131a),hairLight=voxelMat(0x30232a),hairDark=voxelMat(0x0d0b10),whiteMat=voxelMat(0xf0e9dc),whiteShade=voxelMat(0xd8d0c5),redMat=voxelMat(0xa92735),redLight=voxelMat(0xd64a4e),greenMat=voxelMat(0x344c36),eyeMat=voxelMat(0x21171a),goldMat=voxelMat(0xd7b66e),shoeMat=voxelMat(0x342b31);
-function voxel(parent,x,y,z,w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
-const characterScale=1.05;
-const model=new THREE.Group();kasturi.add(model);model.scale.setScalar(characterScale);
-// White floral kurta and lower outfit
-voxel(model,0,3.65,0,2.05,2.15,1.18,whiteMat);
-voxel(model,0,2.02,0,2.22,1.65,1.3,whiteMat);
-voxel(model,0,2.82,.015,2.18,.18,1.31,whiteShade);
-// Neck and head
-voxel(model,0,4.88,.02,.58,.55,.58,skinMat);
-voxel(model,0,5.72,.02,1.72,1.72,1.48,skinMat);
-voxel(model,0,6.58,-.02,1.82,.34,1.58,hairMat);
-// Long dark hair behind head and down the back
-voxel(model,0,4.72,-.62,1.92,2.85,.5,hairMat);
-voxel(model,-.78,5.12,-.28,.42,2.25,.72,hairMat);
-voxel(model,.78,5.1,-.28,.42,2.18,.72,hairMat);
-voxel(model,-.82,4.12,-.32,.38,.9,.72,hairLight);
-voxel(model,.83,4.05,-.3,.38,1.02,.72,hairDark);
-voxel(model,-.48,6.45,.48,.62,.3,.42,hairLight);
-voxel(model,.28,6.5,.42,.72,.28,.44,hairMat);
-voxel(model,-.9,5.95,.18,.28,.75,.46,hairDark);
-voxel(model,.9,5.9,.18,.28,.78,.46,hairLight);
-// Face: eyes, brows, nose, smile and bindi face toward +Z
-voxel(model,-.43,5.84,.785,.28,.11,.08,hairDark);
-voxel(model,.43,5.84,.785,.28,.11,.08,hairDark);
-voxel(model,-.42,5.62,.79,.16,.19,.09,eyeMat);
-voxel(model,.42,5.62,.79,.16,.19,.09,eyeMat);
-voxel(model,-.39,5.67,.842,.045,.055,.025,whiteMat);
-voxel(model,.45,5.67,.842,.045,.055,.025,whiteMat);
-voxel(model,0,5.45,.82,.16,.22,.16,skinLight);
-voxel(model,0,5.19,.79,.34,.07,.07,redLight);
-voxel(model,0,6.12,.79,.11,.11,.07,redMat);
-// Ears and small red/white earrings
-voxel(model,-.91,5.35,.05,.18,.36,.28,skinMat);voxel(model,.91,5.35,.05,.18,.36,.28,skinMat);
-for(const side of [-1,1]){voxel(model,side*.98,5.12,.19,.16,.22,.14,redMat);voxel(model,side*.98,4.94,.2,.09,.12,.1,goldMat);voxel(model,side*.98,4.82,.2,.13,.14,.12,whiteMat)}
-// Hair locks around the shoulders
-for(let i=0;i<5;i++){voxel(model,-.92+i*.08,4.42-i*.22,-.05,.22,.55,.34,i%2?hairLight:hairMat);voxel(model,.92-i*.06,4.38-i*.2,-.08,.22,.52,.34,i%2?hairDark:hairMat)}
-// Sleeves, arms and hands
-const leftArm=new THREE.Group();leftArm.position.set(-1.12,4.35,0);model.add(leftArm);
-voxel(leftArm,0,-.48,0,.62,1.05,.72,whiteMat);voxel(leftArm,0,-1.03,.04,.34,.34,.4,skinMat);
-const rightArm=new THREE.Group();rightArm.position.set(1.12,4.35,0);model.add(rightArm);
-voxel(rightArm,0,-.48,0,.62,1.05,.72,whiteMat);voxel(rightArm,0,-1.03,.04,.34,.34,.4,skinMat);
-// Legs and simple shoes visible below the kurta
-voxel(model,-.52,.72,.02,.52,.95,.58,whiteShade);voxel(model,.52,.72,.02,.52,.95,.58,whiteShade);
-voxel(model,-.52,.18,.16,.62,.3,.86,shoeMat);voxel(model,.52,.18,.16,.62,.3,.86,shoeMat);
-// Red flower embroidery: block petals with small green leaves on the front
-function flower(x,y,z,size=1){voxel(model,x,y+size*.12,z,.2*size,.34*size,.09,redMat);voxel(model,x-size*.15,y,z,.2*size,.2*size,.09,redLight);voxel(model,x+size*.15,y,z,.2*size,.2*size,.09,redLight);voxel(model,x,y-size*.14,z,.2*size,.22*size,.09,redMat);voxel(model,x+.2*size,y-.3*size,z,.16*size,.1*size,.08,greenMat);voxel(model,x-.2*size,y-.34*size,z,.16*size,.1*size,.08,greenMat)}
-flower(-.58,3.65,.61,1);flower(.58,3.35,.61,.85);flower(-.35,2.45,.68,.9);flower(.55,1.95,.68,1);flower(-.72,1.78,.68,.72);
-// Subtle voxel ground shadow
-const characterShadow=new THREE.Mesh(new THREE.CircleGeometry(1.45,24),new THREE.MeshBasicMaterial({color:0x02040b,transparent:true,opacity:.34,depthWrite:false}));characterShadow.rotation.x=-Math.PI/2;characterShadow.scale.set(1,.55,1);characterShadow.position.y=.035;kasturi.add(characterShadow);
+// A softer, more recognisable stylised 3D Kasturi, guided by the reference photos.
+const kasturi=new THREE.Group();kasturi.name='Kasturi character';scene.add(kasturi);
+const mat=(color,roughness=.88)=>new THREE.MeshStandardMaterial({color,roughness});
+const skin=mat(0xc98768),skinShade=mat(0xa96550),skinLight=mat(0xe0a080),hair=mat(0x171116),hairMid=mat(0x30212a),hairHi=mat(0x49303a),white=mat(0xf4eee5),whiteShadow=mat(0xd9d0c5),red=mat(0xb9273b),redHi=mat(0xe04b59),green=mat(0x465b3d),gold=mat(0xd9bd82),eye=mat(0x21151a),iris=mat(0x4a2b25),shoe=mat(0x352b31);
+const model=new THREE.Group();kasturi.add(model);model.scale.setScalar(1.05);
+function ell(parent,x,y,z,sx,sy,sz,m){const o=new THREE.Mesh(new THREE.SphereGeometry(1,20,16),m);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;parent.add(o);return o}
+function box(parent,x,y,z,w,h,d,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+function tube(parent,pts,r,m){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const o=new THREE.Mesh(new THREE.TubeGeometry(curve,28,r,8,false),m);o.castShadow=true;parent.add(o);return o}
+function petal(parent,x,y,z,sx,sy,sz,m,rz=0){const o=ell(parent,x,y,z,sx,sy,sz,m);o.rotation.z=rz;return o}
+// Softly shaped outfit, with a gently flared kurta silhouette.
+ell(model,0,3.45,0,1.02,1.28,.58,white);
+ell(model,0,2.18,0,1.02,1.12,.62,white);
+ell(model,0,2.65,.015,1.05,.12,.63,whiteShadow);
+ell(model,0,4.55,0,.34,.48,.34,skin);
+// Head and jaw: an oval silhouette instead of a square Minecraft head.
+ell(model,0,5.55,.02,.78,.98,.66,skin);
+ell(model,0,5.05,.17,.57,.48,.54,skin);
+ell(model,-.72,5.48,.02,.13,.22,.18,skin);ell(model,.72,5.48,.02,.13,.22,.18,skin);
+// Long, side-swept hair framing the face and flowing behind the shoulders.
+ell(model,-.08,6.12,-.18,.86,.62,.68,hair);
+ell(model,-.48,5.92,-.03,.43,.56,.63,hairMid);
+ell(model,.35,6.05,-.1,.54,.55,.65,hair);
+ell(model,0,4.65,-.55,.88,1.95,.35,hair);
+ell(model,-.72,4.85,-.08,.28,1.35,.35,hairMid);
+ell(model,.73,4.82,-.08,.27,1.32,.35,hair);
+tube(model,[[-.7,6.15,.18],[-.85,5.85,.27],[-.82,5.35,.24],[-.72,4.95,.18]],.13,hairMid);
+tube(model,[[.35,6.35,.28],[.62,6.12,.3],[.72,5.75,.24],[.68,5.3,.2]],.12,hairHi);
+for(let i=0;i<5;i++){
+ const x=-.72+i*.34;
+ tube(model,[[x,5.25,-.18],[x-.12,4.75,-.22],[x+.08,4.25,-.2],[x+(i%2?.12:-.12),3.95,-.18]],.075,i%2?hairMid:hair);
+}
+tube(model,[[-.68,6.15,.25],[-.38,6.52,.18],[.02,6.58,.12],[.42,6.43,.1]],.09,hairHi);
+// Face details: warm eyes, shaped brows, soft nose, smile and the tiny bindi.
+for(const s of [-1,1]){
+ ell(model,s*.32,5.67,.605,.22,.105,.055,skinShade);
+ ell(model,s*.31,5.64,.65,.145,.115,.055,white);
+ ell(model,s*.31,5.64,.695,.075,.092,.035,iris);
+ ell(model,s*.31,5.64,.72,.037,.065,.02,eye);
+ ell(model,s*.285,5.68,.739,.022,.025,.012,white);
+ tube(model,[[s*.49,5.86,.59],[s*.33,5.94,.64],[s*.18,5.9,.62]],.035,hairMid);
+}
+ell(model,0,5.47,.69,.09,.17,.105,skinLight);
+ell(model,0,5.18,.66,.16,.045,.035,skinShade);
+tube(model,[[-.18,5.2,.67],[-.08,5.13,.7],[.05,5.13,.7],[.18,5.2,.67]],.025,redHi);
+ell(model,0,6.02,.665,.045,.05,.025,red);
+ell(model,-.77,5.43,.02,.11,.18,.13,skin);ell(model,.77,5.43,.02,.11,.18,.13,skin);
+// Signature red-and-white earrings.
+for(const s of [-1,1]){
+ ell(model,s*.82,5.2,.12,.105,.13,.08,red);
+ ell(model,s*.82,5.2,.19,.065,.085,.035,white);
+ ell(model,s*.82,5.02,.17,.045,.07,.045,gold);
+ ell(model,s*.82,4.91,.17,.07,.08,.06,white);
+}
+// Neckline and delicate chain.
+tube(model,[[-.34,4.55,.39],[-.22,4.31,.49],[0,4.24,.52],[.22,4.31,.49],[.34,4.55,.39]],.018,gold);
+// Sleeves, arms and hands; relaxed, gently curved pose.
+const leftArm=new THREE.Group();leftArm.position.set(-.83,4.12,0);model.add(leftArm);
+ell(leftArm,-.18,-.43,0,.27,.65,.28,white);ell(leftArm,-.28,-.92,.05,.16,.23,.17,skin);
+const rightArm=new THREE.Group();rightArm.position.set(.83,4.12,0);model.add(rightArm);
+ell(rightArm,.18,-.43,0,.27,.65,.28,white);ell(rightArm,.28,-.92,.05,.16,.23,.17,skin);
+// Tapered lower outfit, feet and shoes.
+ell(model,-.38,.92,.02,.36,.88,.34,whiteShadow);ell(model,.38,.92,.02,.36,.88,.34,whiteShadow);
+ell(model,-.4,.18,.12,.34,.18,.46,shoe);ell(model,.4,.18,.12,.34,.18,.46,shoe);
+// Larger red flower embroidery with green leaves, placed like the reference kurta.
+function flower(x,y,z,s=1){
+ petal(model,x,y+.15*s,z,.13*s,.22*s,.045,redHi,0);
+ petal(model,x-.15*s,y+.02*s,z,.13*s,.19*s,.045,red,-.7);
+ petal(model,x+.15*s,y+.02*s,z,.13*s,.19*s,.045,red,.7);
+ petal(model,x,y-.13*s,z,.13*s,.19*s,.045,redHi,0);
+ ell(model,x,y,z+.055,.055*s,.055*s,.025,gold);
+ petal(model,x-.22*s,y-.27*s,z,.08*s,.16*s,.035,green,-.7);
+ petal(model,x+.23*s,y-.25*s,z,.08*s,.16*s,.035,green,.7);
+}
+flower(-.48,3.45,.56,1.0);flower(.48,3.2,.56,.95);flower(-.28,2.35,.61,.9);flower(.48,1.75,.6,1.05);flower(-.63,1.55,.58,.8);
+for(let i=0;i<4;i++){ell(model,-.78+i*.5,2.85+(i%2)*.22,.57,.035,.12,.025,green)}
+// Small contact shadow beneath her feet.
+const characterShadow=new THREE.Mesh(new THREE.CircleGeometry(1.2,32),new THREE.MeshBasicMaterial({color:0x02040b,transparent:true,opacity:.3,depthWrite:false}));
+characterShadow.rotation.x=-Math.PI/2;characterShadow.scale.set(1,.5,1);characterShadow.position.y=.035;kasturi.add(characterShadow);
 kasturi.position.set(-8,-3.7,25);kasturi.rotation.y=0;
+const leftLeg=new THREE.Group(),rightLeg=new THREE.Group();leftLeg.position.set(-.4,1.15,0);rightLeg.position.set(.4,1.15,0);model.add(leftLeg,rightLeg);
 document.querySelector('#characterToggle').addEventListener('click',()=>{kasturi.visible=!kasturi.visible;document.querySelector('#characterToggle').textContent=kasturi.visible?'Kasturi · Hide':'Kasturi · Show'});
 
 const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*2.6,Math.sin(a)*.45,Math.sin(a)*2.6))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
