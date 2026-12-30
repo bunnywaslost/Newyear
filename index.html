@@ -193,7 +193,7 @@ async function loadKasturiCharacter(){
 loadKasturiCharacter();
 let firstPerson=false;
 const viewToggle=document.querySelector('#viewToggle');
-function setCameraView(next){firstPerson=next;kasturi.visible=!firstPerson;viewToggle.textContent=firstPerson?'1st Person':'3rd Person';viewToggle.setAttribute('aria-label',firstPerson?'Switch to third-person view':'Switch to first-person view');}
+function setCameraView(next){firstPerson=next;kasturi.visible=true;if(characterModel)characterModel.visible=!firstPerson;viewToggle.textContent=firstPerson?'1st Person':'3rd Person';viewToggle.setAttribute('aria-label',firstPerson?'Switch to third-person view':'Switch to first-person view');}
 viewToggle.addEventListener('click',()=>setCameraView(!firstPerson));
 
 const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*6.8,Math.sin(a)*.75,Math.sin(a)*6.8))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
@@ -212,7 +212,7 @@ function pointerDistance(){const p=[...activePointers.values()];return p.length<
 const movePad=document.querySelector('#movePad'),moveStick=document.querySelector('#moveStick');
 function setStick(pad,stick,e,onChange){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;stick.style.left='calc(50% + '+sx+'px)';stick.style.top='calc(50% + '+sy+'px)';onChange(sx/43,-sy/43)}
 function resetStick(stick,onChange){stick.style.left='50%';stick.style.top='50%';onChange(0,0)}
-function updateMovePad(e){setStick(movePad,moveStick,e,(x,y)=>{moveX=x;moveY=y})}
+function updateMovePad(e){setStick(movePad,moveStick,e,(x,y)=>{moveX=x;moveY=-y})}
 function resetPad(){resetStick(moveStick,(x,y)=>{moveX=x;moveY=y})}
 movePad.addEventListener('pointerdown',e=>{e.preventDefault();movePad.setPointerCapture(e.pointerId);updateMovePad(e)});
 movePad.addEventListener('pointermove',e=>{if(movePad.hasPointerCapture(e.pointerId))updateMovePad(e)});
@@ -233,7 +233,7 @@ function updateCharacter(dt){
  let ix=moveX,iy=moveY;if(heldKeys.has('a'))ix-=1;if(heldKeys.has('d'))ix+=1;if(heldKeys.has('w'))iy+=1;if(heldKeys.has('s'))iy-=1;
  const n=Math.hypot(ix,iy);if(n>1){ix/=n;iy/=n}
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
- cameraYaw-=lookX*2.2*dt;
+ cameraYaw+=lookX*2.2*dt;
  const verticalInput=flyY;kasturi.position.y=THREE.MathUtils.clamp(kasturi.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
  const tx=(rx*ix+fx*iy)*8.5,tz=(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
@@ -249,7 +249,7 @@ function updateCharacter(dt){
   cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
   camera.position.lerp(eye,follow);
  }else{
-  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*cameraDistance,kasturi.position.y+cameraDistance*(.28+cameraPitch),kasturi.position.z+Math.cos(cameraYaw)*cameraDistance);
+  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(kasturi.rotation.y)*cameraDistance,kasturi.position.y+cameraDistance*(.28+cameraPitch),kasturi.position.z+Math.cos(kasturi.rotation.y)*cameraDistance);
   cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.05,kasturi.position.z);
   camera.position.lerp(desired,follow);
  }
