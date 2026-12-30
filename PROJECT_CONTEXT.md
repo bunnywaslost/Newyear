@@ -303,3 +303,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Left joystick continues to move Kasturi horizontally through the world. Right joystick horizontal movement rotates the follow-camera; vertical movement moves Kasturi up/down, clamped from the original hover height (-1.8) to +28 world units.
 - Retained canvas drag-to-look and pinch zoom. Mobile hint now describes left stick movement and right stick look/fly.
 - This is committed but not yet tested on the user's phone. Verify both joysticks respond independently and that simultaneous two-thumb input works; adjust joystick placement/size if either overlaps other UI.
+
+## Planet scale and realism upgrade (2026-12-30)
+- User chose gameplay-friendly planetary sizes with realistic-looking surfaces, and explicitly required Kasturi to appear smaller than every planet.
+- Updated `index.html` in commit `0371a3f21cd219383aad08460b2bbfc5b20b9c30`:
+  - Increased planet radii so even the smallest body (Pluto) is visibly larger than Kasturi; reduced the GLB character scale from 3.0 to 0.9 while preserving the approved model and outfit.
+  - Enlarged and spaced the orbital layout (Mercury 25, Venus 40, Earth 57, Mars 74, Jupiter 100, Saturn 128, Uranus 158, Neptune 188, Pluto 220 world units) and expanded free-roam bounds to ±250 so the player can reach the wider system.
+  - Added view-dependent atmospheric rim shaders for Earth, Venus, Mars and the gas/ice giants; added a rotating Earth cloud layer; improved Saturn's ring with layered translucent bands; strengthened rocky-surface bump detail and Sun glow.
+  - Increased planet sphere geometry and expanded the starfield/background for the larger playable area. Increased camera zoom range for close-up and wider views.
+  - Increased Moon's orbit radius around Earth to match the new scale.
+- This is a procedural visual upgrade, not photorealistic NASA texture mapping. It has not been visually or performance-tested on the user's Android phone or desktop yet. Ask the user to inspect the live build after GitHub Pages deploys; tune based on what actually renders. Do not claim real-world exact scale: sizes are deliberately exaggerated for gameplay while preserving a recognisable size hierarchy.
