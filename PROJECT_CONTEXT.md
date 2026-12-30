@@ -569,3 +569,18 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commits `b3da7e65f898ce6e90b12c03db417aa2ac6b4be8` and `c0177a02e0c95b915e80d1feb056ea5658efa889`; character asset deletion finished in commit `8d755dcec38a7211901a20ce6d667ced7a2a42db`.
 - Verified from the latest repository source that character loader/model/first-person identifiers are absent and `assets/character/` contains only `.gitkeep`. This is source verification only; live browser behaviour has not been tested.
 - Next: user should refresh the GitHub Pages site after deployment and check that third-person exploration controls still work without an avatar.
+
+
+## Enlarged solar system and celestial collision boundaries (2026-12-30)
+- User requested larger planets, greater distances between them, and collision protection so the third-person camera cannot pass through planets or the Sun.
+- Updated `index.html` in commit `03e5e8f80968004f083eed841f2298ec14b24505`:
+  - Increased all celestial body radii (including Sun and Moon) by 1.45x while preserving their procedural materials and relative size hierarchy.
+  - Increased planet orbital distances and orbit guides by 1.42x.
+  - Increased Moon's orbit around Earth from 6.8 to 9.9 units.
+  - Moved the invisible exploration spawn farther from the central area and expanded free-roam horizontal bounds to ±350.
+  - Increased the default third-person camera distance and zoom range (18–100) to suit the enlarged bodies.
+  - Added dynamic spherical collision boundaries for the invisible exploration target and camera around every body; Saturn's collision boundary includes its ring system. Boundaries follow each orbiting body's current group position.
+  - Expanded the asteroid belt radii and Sun corona to stay proportionate to the enlarged system.
+- Preserved the existing WASD/joystick direction mapping, third-person-only view, planet order, procedural planet shaders, discovery panel and celestial name tags.
+- Source checks confirm the scale constants, Moon orbit, zoom limits, movement-target collision and camera collision code are present. This is source verification only; no live browser/device test has been performed.
+- Next: user should refresh the GitHub Pages site after deployment and check scale, spacing, camera clearance and whether collision boundaries feel too restrictive or allow any clipping.
