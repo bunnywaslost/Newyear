@@ -390,3 +390,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Locked the character group's yaw to `Math.PI - cameraYaw` every frame so the character's back stays toward the trailing camera, regardless of movement direction or right-stick turns.
   - Kept right-stick horizontal yaw as `cameraYaw -= lookX * 2.2 * dt`, so right/left stick input uses the requested inverted sign; vertical stick movement still controls flight height.
 - Existing planet/space visual code and bottom control bar were left unchanged. Changes are committed but not browser/device-tested; verify the toggle transition, back-facing orientation, and right-stick direction on the live GitHub Pages build.
+
+- Follow-up in `index.html`, commit 1d6207834ee92defa7efbd340cc6bc4d5e8ad96a: camera orientation now also interpolates with quaternion slerp, so the first/third-person transition eases in both position and viewing direction rather than snapping its rotation.
