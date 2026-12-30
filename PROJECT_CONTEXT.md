@@ -591,3 +591,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Root cause found in `index.html`: the asteroid belt and Sun corona referenced `ORBIT_SCALE` / `BODY_SCALE` before their `const` declarations. JavaScript's temporal dead zone threw a `ReferenceError` during module startup, preventing the animation loop and loading-screen dismissal from running.
 - Moved both scale constant declarations above the first use (before the celestial-body and asteroid-belt setup) and removed the later duplicate declaration. No visual values or scene behaviour were changed.
 - Source change committed to `main`; live browser execution has not been independently verified. Refresh the GitHub Pages site after deployment.
+
+
+## Follow-up loading-screen fix (2026-12-30)
+- User reported the first loading fix did not resolve the issue. Reinspection showed the prior move was still too late: `BODY_SCALE` is referenced by the Sun corona setup before the `bodies` array, and `ORBIT_SCALE` by the asteroid belt. Both references remained before the declaration.
+- Moved `ORBIT_SCALE` and `BODY_SCALE` immediately after the Three.js module import, before any scene, corona, asteroid-belt, or planet setup. Removed the later declaration. Visual values remain unchanged.
+- The previous diagnosis was incomplete; this corrects the earliest references. Source commit made; browser runtime still not independently tested.
