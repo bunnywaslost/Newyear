@@ -45,7 +45,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import JSZip from 'jszip';
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.00055);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,18,68);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,18,68);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
 scene.add(new THREE.AmbientLight(0x9eabc9,.62));
 const skyFill=new THREE.HemisphereLight(0xc9dcff,0x3d2930,1.05);scene.add(skyFill);
@@ -246,11 +246,14 @@ function updateCharacter(dt){
  if(firstPerson){
   const eye=new THREE.Vector3(kasturi.position.x,kasturi.position.y+1.18,kasturi.position.z);
   const forward=new THREE.Vector3(Math.sin(cameraYaw),Math.sin(cameraPitch)*.35,-Math.cos(cameraYaw)).normalize();
-  camera.position.lerp(eye,follow);camera.lookAt(eye.clone().add(forward.multiplyScalar(12)));
+  cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
+  camera.position.lerp(eye,follow);
  }else{
   const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*cameraDistance,kasturi.position.y+cameraDistance*(.28+cameraPitch),kasturi.position.z+Math.cos(cameraYaw)*cameraDistance);
-  camera.position.lerp(desired,follow);camera.lookAt(kasturi.position.x,kasturi.position.y+1.05,kasturi.position.z);
+  cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.05,kasturi.position.z);
+  camera.position.lerp(desired,follow);
  }
+ camera.quaternion.slerp(cameraAim.quaternion,follow);
 }
 let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(characterClock.getDelta(),.05);updateCharacter(dt);if(characterMixer)characterMixer.update(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;corona.rotation.y+=.0009;corona.rotation.x=Math.sin(t*.002)*.0015;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
