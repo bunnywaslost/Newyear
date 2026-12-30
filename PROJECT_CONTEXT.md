@@ -264,3 +264,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit ee81b257de9bb3cc1fdb6e473eb09eb6c3e1490c: moved the character group to the centre line at (0, -1.8, 15), rotated it by π around Y so the model's back faces the viewer (the model's reported forward direction is +Z), increased model scale from 1.05 to 3.0, and enlarged the contact shadow to match.
 - This is a framing/orientation correction only; it does not alter the Gemini-approved outfit or model geometry.
 - Await user verification on mobile. If she is centred and back-facing but still looks poor, inspect the model quality/pose/lighting separately rather than masking a bad model with more scale changes.
+
+
+## Kasturi proximity and keyboard movement (2026-12-30)
+- User requested that Kasturi be brought closer to the screen and moved with WASD.
+- Updated `index.html` in commit 1da7819f23c3023646d2685564969fd05e417252: moved the character group forward from z=15 to z=39 (camera remains at z=68), keeping her centred and back-facing.
+- Added desktop W/A/S/D movement for Kasturi in the scene, with bounded movement (x -18..18, z 20..52) and 1.15 world-unit movement per key press/repeat. Arrow keys remain for camera travel; +/- remain zoom controls. Desktop hint now explains WASD movement.
+- This is a first-pass keyboard implementation; it has not yet been tested by the user on the live site. Physical keyboard is required; mobile touch movement controls are not added in this change.
