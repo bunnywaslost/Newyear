@@ -448,3 +448,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Positioned the status and switch control together at the upper-right, with mobile-specific spacing.
 - No camera movement, character visibility logic, planet visuals, diagnostics, or bottom controls were changed.
 - Source commit is complete; GitHub Pages deployment and actual mobile/desktop appearance still need user verification.
+
+
+## Third-person movement direction correction (2026-12-30)
+- User reported that keyboard movement was reversed in third-person: W moved backward and the other movement keys were also inverted.
+- Updated `index.html` in commit `5ff8ef4eff8e262da76bd589ffe573d14b3c866c`.
+- The movement input axes are now reversed only while third-person mode is active, aligning W/A/S/D (and the shared movement input used by the left joystick) with the character's visible facing direction. First-person movement logic is unchanged.
+- This is a source-level correction; the deployed result has not been tested on the user's device. Verify W forward, S backward, A left and D right in third-person, then switch to first-person and confirm its controls remain unchanged.
