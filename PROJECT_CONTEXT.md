@@ -528,3 +528,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Do not make further character-related code changes unless the user explicitly resumes this work.
 - Preserve the current GLB integration, approved outfit/assets, WASD and joystick movement mapping, 360-degree camera controls, and third-person back-facing requirement. Do not make further blind visibility/camera/light changes.
 - Continue with other website priorities if the user requests them. Character visibility remains unresolved and must not be described as fixed.
+
+
+## Procedural sun and planet shader overhaul (2026-12-30)
+- User requested removal of the introductory overlay and replacement of stamped/flat celestial textures and ring-like halos with procedural GLSL shading.
+- Updated `index.html` in commit f1cd232df59018f74a87a3054cc0408b4a041dad:
+  - Removed the “A small universe, just for you / Explore the universe…” intro overlay and its unused CSS, so it can no longer cover the Sun or planets.
+  - Replaced the old canvas-stamped surface texture generator with animated 3D simplex-noise ShaderMaterials for the Sun and planets.
+  - Sun shader now has animated granular convection, mottled flow, dark spot regions, and view-angle limb darkening. Replaced its layered spherical halo shells with one soft radial-falloff sprite glow.
+  - Planet shader now uses procedural 3D noise for rocky relief, Earth land/ocean regions, gas-giant swirling/banded structure, Venus cloud texture, directional light/shadow, and a subtle lit-edge Fresnel rim.
+  - Removed the generic solid-colour glow shell and separate broad atmosphere shells around planets. Saturn's physical ring system remains; Earth's thin cloud layer remains as a separate detail.
+  - Animation loop updates the shader time uniforms. No movement mapping, camera controls, character integration, planet order/orbits, or discovery UI was intentionally changed.
+- Source changes are committed but have not been verified in a live browser or on the user's device. Inspect shader compilation, lighting orientation, planet colour variation, and mobile GPU performance after GitHub Pages deploys; tune only based on observed results.
