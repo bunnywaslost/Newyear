@@ -174,7 +174,7 @@ void main(){
 }
 `;
 function sunGlowSprite(radius){
- const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vUv;void main(){float d=length(vUv-.5)*2.0;float a=exp(-d*d*5.8)*smoothstep(1.0,.05,d)*.30;gl_FragColor=vec4(1.0,.39,.10,a);}'});
+ const material=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vUv;void main(){float d=length(vUv-.5)*2.0;float a=exp(-d*d*5.8)*(1.0-smoothstep(.05,1.0,d))*.30;gl_FragColor=vec4(1.0,.39,.10,a);}'});
  const sprite=new THREE.Sprite(material);sprite.scale.set(radius*3.6,radius*3.6,1);return sprite;
 }
 function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
