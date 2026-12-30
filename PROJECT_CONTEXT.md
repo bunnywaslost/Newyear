@@ -455,3 +455,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit `5ff8ef4eff8e262da76bd589ffe573d14b3c866c`.
 - The movement input axes are now reversed only while third-person mode is active, aligning W/A/S/D (and the shared movement input used by the left joystick) with the character's visible facing direction. First-person movement logic is unchanged.
 - This is a source-level correction; the deployed result has not been tested on the user's device. Verify W forward, S backward, A left and D right in third-person, then switch to first-person and confirm its controls remain unchanged.
+
+
+## Camera-relative movement correction (2026-12-30)
+- User reported that the movement direction problem also occurs in first-person, so the previous third-person-only input inversion was not a valid general fix.
+- Updated `index.html` in commit `1025f37985ed7d5c80382679f2e818dbb88665ae`: removed the conditional inversion of both movement axes. W/A/S/D and the left joystick now use the same camera-relative movement basis in first- and third-person modes.
+- This is a source-level correction only; no live browser or device test has been performed. User should test W forward, S backward, A left, D right in both views. If still reversed, obtain the exact observed direction for each key and inspect the camera yaw/facing relationship before changing signs again.
