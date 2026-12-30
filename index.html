@@ -260,7 +260,7 @@ lookPad.addEventListener('pointerup',resetLookPad);lookPad.addEventListener('poi
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(moveKeys.has(k)){heldKeys.add(k);e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomBy(-2);else if(e.key==='-'||e.key==='_')zoomBy(2)});
 addEventListener('keyup',e=>heldKeys.delete(e.key.toLowerCase()));addEventListener('blur',()=>heldKeys.clear());
 canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){lookPointer=e.pointerId;lookLastX=e.clientX;lookLastY=e.clientY;downX=e.clientX;downY=e.clientY;dragMoved=false}else if(activePointers.size===2){lookPointer=null;pinchStart=pointerDistance();pinchFov=camera.fov;pinchDistanceBase=cameraDistance;pinchCameraBase=cameraDistance}});
-canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,12,70);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-.05,.95);lookLastX=e.clientX;lookLastY=e.clientY});
+canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,12,70);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-1.48,1.48);lookLastX=e.clientX;lookLastY=e.clientY});
 function endLook(e){const wasTap=!dragMoved&&Math.hypot(e.clientX-downX,e.clientY-downY)<8;activePointers.delete(e.pointerId);if(wasTap)pick(e);if(!activePointers.size){lookPointer=null;pinchStart=0}else if(activePointers.size===1){const p=[...activePointers.entries()][0];lookPointer=p[0];lookLastX=p[1].x;lookLastY=p[1].y;pinchStart=0}}
 canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?2:-2)},{passive:false});
 function updateCharacter(dt){
@@ -280,11 +280,11 @@ function updateCharacter(dt){
  const follow=1-Math.exp(-5.5*dt);
  if(firstPerson){
   const eye=new THREE.Vector3(kasturi.position.x,kasturi.position.y+1.18,kasturi.position.z);
-  const forward=new THREE.Vector3(Math.sin(cameraYaw),Math.sin(cameraPitch)*.35,-Math.cos(cameraYaw)).normalize();
+  const forward=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch)).normalize();
   cameraAim.position.copy(eye);cameraAim.lookAt(eye.clone().add(forward.multiplyScalar(12)));
   camera.position.lerp(eye,follow);
  }else{
-  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(kasturi.rotation.y)*cameraDistance,kasturi.position.y+cameraDistance*(.32+cameraPitch),kasturi.position.z-Math.cos(kasturi.rotation.y)*cameraDistance);
+  const orbitTargetY=kasturi.position.y+1.6;\n   const horizontalDistance=cameraDistance*Math.cos(cameraPitch);\n   const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,kasturi.position.z+Math.cos(cameraYaw)*horizontalDistance);
   cameraAim.position.copy(desired);cameraAim.lookAt(kasturi.position.x,kasturi.position.y+1.6,kasturi.position.z);
   camera.position.lerp(desired,follow);
  }
