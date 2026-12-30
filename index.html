@@ -66,7 +66,7 @@ const bodies=[
 ['Uranus','The unexpected','Shooting Star','Stay wonderfully, unapologetically yourself. The universe would be terribly boring if every star shone the same way.',0x78c6cb,1.35],
 ['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,1.5]
 ];
-const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null,drag=false,lastX=0,lastY=0,downX=0,downY=0;const travelSpeed=0.012;
+const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
 const orbitSpec={Mercury:[10,0,.006],Venus:[19,1.1,.0048],Earth:[29,2.2,.0038],Mars:[40,3.4,.0031],Jupiter:[55,4.3,.0018],Saturn:[70,5.1,.00135],Uranus:[85,0.5,.00095],Neptune:[100,2.8,.00072],Pluto:[115,4.9,.0005]};
 const orbitTilt={Mercury:.03,Venus:.06,Earth:.02,Mars:.09,Jupiter:.04,Saturn:.08,Uranus:.13,Neptune:.1,Pluto:.17};
 function makeOrbit(name,radius){const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
