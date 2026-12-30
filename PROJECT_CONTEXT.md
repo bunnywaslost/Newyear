@@ -597,3 +597,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported the first loading fix did not resolve the issue. Reinspection showed the prior move was still too late: `BODY_SCALE` is referenced by the Sun corona setup before the `bodies` array, and `ORBIT_SCALE` by the asteroid belt. Both references remained before the declaration.
 - Moved `ORBIT_SCALE` and `BODY_SCALE` immediately after the Three.js module import, before any scene, corona, asteroid-belt, or planet setup. Removed the later declaration. Visual values remain unchanged.
 - The previous diagnosis was incomplete; this corrects the earliest references. Source commit made; browser runtime still not independently tested.
+
+
+## Planet orbit speed reduction (2026-12-30)
+- User said the planets were moving too quickly and were difficult to catch/approach.
+- Reduced every planetary revolution speed to 10% of its previous value while keeping orbit radii, planet sizes, directions, and spin speeds unchanged.
+- Reduced Moon's orbit speed around Earth to 10% as well.
+- This is a source change only; no live browser/runtime test has been performed. User feedback is needed to judge whether the new pace feels right.
+- `index.html` commit: `d30e740e11e388a6b1cda3d860e6e80bec715165`.
