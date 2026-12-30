@@ -368,3 +368,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The nebula, star parallax, asteroids and atmospheric effects are procedural lightweight approximations; no full post-processing bloom pipeline or true ray-marched volumetrics were added. Three.js has no bloom pass currently, so bright stars/atmospheres use material glow and additive blending only where needed.
 - User's referenced image was not attached in the message visible to ChatGPT, so this pass follows the written brief rather than claiming a pixel-accurate match.
 - Not yet verified in a live browser or on the user's Android device. After GitHub Pages deploys, inspect planet surface visibility first (the canvas texture bug fix is important), then check golden nebula intensity, text legibility, mobile FPS, and both joysticks. Tune based on the actual preview; do not claim runtime/performance verification.
+
+
+## Planet texture, rim-light, rays and control-label polish (2026-12-30)
+- User said the golden lighting and nebula were improved and requested a further polish pass: multi-octave planetary texture detail, sharper lit-edge Fresnel rims, faint upper-right volumetric beams, clearer mobile control text, and a subtle character silhouette.
+- Updated `index.html` in commit `397077a59ebdeb18b058258419f6d6ab5da0c02c`:
+  - Gas/ice giant bands now use curved, warped paths rather than flat rectangular stripes; added deterministic multi-octave canvas noise and soft turbulent streak detail to planet textures. Jupiter's storm is now a soft radial-gradient feature.
+  - Adjusted the planetary atmospheric shader toward a tighter Fresnel edge with a directional-lit contribution, so the rim is more concentrated on the lit side rather than a uniform bright outline.
+  - Added five low-opacity, angled amber shader beams from an upper-right distant source, animated subtly.
+  - Added a dark translucent character backing shell with a warm Fresnel edge to help Kasturi separate from the nebula. This is a silhouette aid, not a change to the GLB/outfit.
+  - Fixed duplicated `#controlHint` markup (including a literal newline escape) and moved mobile hint into a full-width, low-profile strip below the two joystick zones; improved contrast/centering of the Move and Look · Fly labels.
+- Existing mobile dual-stick input handlers, discovery panel/counter, and planet interaction logic remain in place.
+- Not yet visually tested in the live browser or on Android. The added beams and character shell may need opacity/position tuning from the user's preview; verify the bottom hint no longer overlaps either joystick or labels.
