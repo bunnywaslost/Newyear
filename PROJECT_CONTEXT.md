@@ -313,3 +313,4 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Increased planet sphere geometry and expanded the starfield/background for the larger playable area. Increased camera zoom range for close-up and wider views.
   - Increased Moon's orbit radius around Earth to match the new scale.
 - This is a procedural visual upgrade, not photorealistic NASA texture mapping. It has not been visually or performance-tested on the user's Android phone or desktop yet. Ask the user to inspect the live build after GitHub Pages deploys; tune based on what actually renders. Do not claim real-world exact scale: sizes are deliberately exaggerated for gameplay while preserving a recognisable size hierarchy.
+- Follow-up fix in `index.html`, commit `520b2f361327f782b070b636522a241f2132f5d4`: corrected update order so the Moon follows Earth's current orbital position instead of using a stale position, and moved the Moon's orbit guide with Earth.
