@@ -357,3 +357,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Increased the atmospheric shell radius and softened the rim falloff to create a brighter, more visible coloured halo around the planetary edge.
   - Mercury, Pluto and Moon receive a restrained stylised edge aura; this is an artistic effect, not a claim that they have Earth-like thick atmospheres.
 - This has been committed but not visually tested in a browser or on the user's Android device. Ask the user to inspect the deployed page; if halos look like solid outlines or wash out surface detail, tune the shader strength and falloff.
+
+
+## Golden cinematic space visual upgrade (2026-12-30)
+- User supplied a detailed visual-upgrade brief and asked to preserve the existing UI text (including “A UNIVERSE FOR KASTURI” and discovery counter) and mobile dual-stick controls.
+- Updated `index.html` in two commits:
+  - `9d42e265879b475755461d0da11c90e863cab5a9`: added a procedural amber/golden nebula shader backdrop; three parallax star layers; a warm right-side golden directional key with cooler soft fill; 210 instanced asteroids in two distant belts; improved Saturn's ring treatment with three translucent radial-gradient bands; more visible text contrast/shadows for the brand, counter, kicker, subtitle and control hint; procedural bump mapping on all planets; DPR cap raised to max 2 (initial render and resize).
+  - `5470e8faf982183d08bd4877806ae033df37888b`: fixed a texture-generation bug. The previous code created a blank ImageData buffer and wrote it over the already-painted planet canvas, effectively replacing surface artwork with near-black noise. It now reads the existing canvas pixels before applying subtle grain, so continents, bands and crater detail can actually remain visible.
+- Existing UI markup, discovery counter logic, planet-selection panel, and left/right mobile joysticks were not intentionally removed or redesigned.
+- The nebula, star parallax, asteroids and atmospheric effects are procedural lightweight approximations; no full post-processing bloom pipeline or true ray-marched volumetrics were added. Three.js has no bloom pass currently, so bright stars/atmospheres use material glow and additive blending only where needed.
+- User's referenced image was not attached in the message visible to ChatGPT, so this pass follows the written brief rather than claiming a pixel-accurate match.
+- Not yet verified in a live browser or on the user's Android device. After GitHub Pages deploys, inspect planet surface visibility first (the canvas texture bug fix is important), then check golden nebula intensity, text legibility, mobile FPS, and both joysticks. Tune based on the actual preview; do not claim runtime/performance verification.
