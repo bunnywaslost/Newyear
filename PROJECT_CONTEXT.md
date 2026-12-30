@@ -236,3 +236,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Outfit direction should follow the approved user reference photos and prior brief: white outfit with red floral motifs (and green leaf details), dark wavy hair, red-and-white earrings and small bindi. Do not switch to teal/cream without user approval.
 - Integration is not yet authorized as completed. Before editing, inspect latest `index.html` and the actual extracted GLB package contents. Then integrate GLB with GLTFLoader, AnimationMixer, remove conflicting hand-coded character animation/bob, and test in scene/browser. Preserve rollback safety and original photos until successful verification.
 
+## Outfit correction from user (2026-12-30)
+- User explicitly corrected the outfit decision: keep the outfit exactly as Gemini provided in the approved character design. Do NOT impose the earlier white outfit with red floral motifs, and do NOT recolour or redesign the outfit.
+- The Gemini-approved four-view character package is the visual source of truth for outfit colours and details.
+- GLB should replace the hand-built prototype once integration is verified; outfit must remain unchanged from Gemini's approved design.
+
