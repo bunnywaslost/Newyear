@@ -26,6 +26,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 #loading{position:fixed;inset:0;display:grid;place-items:center;background:#050713;z-index:5;transition:opacity .8s}
 #loading.hide{opacity:0;pointer-events:none}
 .loadtext{text-align:center;color:#d8c69f;font:11px system-ui;letter-spacing:.25em;text-transform:uppercase}
+#characterDiag{position:fixed;left:12px;top:104px;z-index:8;max-width:min(310px,calc(100vw - 24px));padding:10px 12px;border:1px solid #f4d79a88;border-radius:10px;background:#070b18e8;color:#f5e5c4;box-shadow:0 6px 24px #0009;backdrop-filter:blur(10px);font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}#characterDiag strong{color:#ffe0a0;font:600 10px system-ui;letter-spacing:.12em;text-transform:uppercase}#characterDiag .ok{color:#9ef0b3}#characterDiag .bad{color:#ff9b9b}
 .loader{width:110px;height:1px;background:#ffffff20;margin:18px auto;overflow:hidden}.loader:after{content:'';display:block;width:40%;height:100%;background:#e7d3a2;animation:load 1.4s ease-in-out infinite}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
 .view-toggle{position:fixed;right:18px;top:68px;z-index:5;border:1px solid #d7bd8090;background:#0b1024e8;color:#f4d79a;border-radius:24px;padding:9px 13px;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);box-shadow:0 4px 18px #0006}.view-toggle:active{transform:scale(.97)}#movePad{position:fixed;left:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#moveStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#moveLabel{position:fixed;left:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}#lookPad{position:fixed;right:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#lookStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#lookLabel{position:fixed;right:22px;bottom:164px;width:126px;text-align:center;z-index:4;color:#fff0d7;font:10px system-ui;font-weight:600;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 2px 8px #000,0 0 10px #000;display:none}@media(max-width:600px){.view-toggle{right:12px;top:70px;padding:9px 11px}#movePad,#moveLabel,#lookPad,#lookLabel{display:block}header{padding:17px}.intro{top:14%}.hint{bottom:7px;left:10px;right:10px;text-align:center;font-size:9px;line-height:1.4;letter-spacing:.08em;padding:5px 8px;background:#080b18a8;border:1px solid #d7bd8033;border-radius:12px;backdrop-filter:blur(7px);white-space:nowrap}.panel{bottom:60px}}
@@ -33,6 +34,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 </head>
 <body>
 <div id="loading"><div class="loadtext">A little universe is waking up<div class="loader"></div><span style="font-size:9px;color:#8f98b6">MADE FOR KASTURI</span></div></div>
+<div id="characterDiag"><strong>Character diagnostics</strong><div id="characterDiagText">Waiting for the scene module to start…</div></div>
 <canvas id="space"></canvas><div class="vignette"></div>
 <header><div class="brand">A universe for Kasturi</div><div class="counter" id="counter">0 / 11 DISCOVERED</div></header>
 <section class="intro"><div class="kicker">A small universe, just for you</div><div class="sub">Explore the universe. Every little world has something<br>to tell you, and something to leave with you.</div></section>
@@ -163,25 +165,41 @@ scene.add(kasturi);
 let characterMixer=null,characterModel=null;
 const characterClock=new THREE.Clock();
 let characterLoaded=false;
+const characterDiag=document.querySelector('#characterDiagText');
+function setCharacterDiag(message,state=''){
+ if(characterDiag){characterDiag.innerHTML='';const line=document.createElement('div');line.className=state;line.textContent=message;characterDiag.appendChild(line)}
+}
+setCharacterDiag('Scene module started. Requesting character archive…');
+window.addEventListener('error',event=>setCharacterDiag('JavaScript error: '+(event.message||'unknown error'),'bad'));
+window.addEventListener('unhandledrejection',event=>setCharacterDiag('Unhandled promise: '+String(event.reason?.message||event.reason||'unknown error'),'bad'));
 async function loadKasturiCharacter(){
  const loadingText=document.querySelector('.loadtext');
+ let phase='Requesting archive';
  try{
+  setCharacterDiag('1/5  Requesting assets/character/integration_package.zip…');
   const response=await fetch('assets/character/integration_package.zip');
-  if(!response.ok) throw new Error('Could not download the character integration archive ('+response.status+').');
-  const archive=await JSZip.loadAsync(await response.arrayBuffer());
+  if(!response.ok) throw new Error('Archive HTTP '+response.status+' '+response.statusText);
+  const archiveBytes=await response.arrayBuffer();
+  setCharacterDiag('2/5  Archive downloaded: '+archiveBytes.byteLength.toLocaleString()+' bytes. Reading ZIP…','ok');
+  phase='Opening ZIP archive';
+  const archive=await JSZip.loadAsync(archiveBytes);
+  const names=Object.keys(archive.files);
   const modelFile=archive.file('site_integration/character.glb');
-  if(!modelFile) throw new Error('The integration archive does not contain site_integration/character.glb.');
+  if(!modelFile) throw new Error('Expected site_integration/character.glb not found. ZIP entries: '+names.filter(n=>!archive.files[n].dir).slice(0,12).join(', '));
+  phase='Extracting GLB';
   const modelBytes=await modelFile.async('arraybuffer');
+  setCharacterDiag('3/5  GLB extracted: '+modelBytes.byteLength.toLocaleString()+' bytes. Parsing 3D model…','ok');
+  phase='Parsing GLB';
   const loader=new GLTFLoader();
   const gltf=await new Promise((resolve,reject)=>loader.parse(modelBytes,'',resolve,reject));
   const character=gltf.scene;
   character.name='Gemini-approved Kasturi GLB';
-  // Normalize the imported model around its feet so an unexpected GLB root offset cannot place it outside the camera view.
+  phase='Measuring model';
   character.updateMatrixWorld(true);
   const modelBounds=new THREE.Box3().setFromObject(character);
   const modelSize=modelBounds.getSize(new THREE.Vector3());
   const modelCenter=modelBounds.getCenter(new THREE.Vector3());
-  if(!Number.isFinite(modelSize.y)||modelSize.y<0.01) throw new Error('The Kasturi model has invalid or empty dimensions.');
+  if(!Number.isFinite(modelSize.y)||modelSize.y<0.01) throw new Error('Invalid/empty model bounds: '+JSON.stringify({x:modelSize.x,y:modelSize.y,z:modelSize.z}));
   character.position.set(-modelCenter.x,-modelBounds.min.y,-modelCenter.z);
   character.scale.setScalar(3.2/modelSize.y);
   character.visible=!firstPerson;
@@ -190,13 +208,16 @@ async function loadKasturiCharacter(){
   characterMixer=new THREE.AnimationMixer(character);
   const idle=gltf.animations.find(a=>a.name==='Idle_Float');const kneePose=gltf.animations.find(a=>a.name==='KneeRaise_Right');const initial=idle||kneePose;
   if(initial) characterMixer.clipAction(initial).reset().play();
-  else console.warn('Kasturi GLB loaded, but no recognised animation clips were found.');
   characterLoaded=true;
+  phase='Loaded';
+  setCharacterDiag('5/5  MODEL LOADED ✓\nSource: site_integration/character.glb\nGLB: '+modelBytes.byteLength.toLocaleString()+' bytes\nMeshes: '+(()=>{let n=0;character.traverse(o=>{if(o.isMesh)n++});return n})()+'\nAnimations: '+gltf.animations.map(a=>a.name).join(', ')+'\nRaw bounds: '+modelSize.x.toFixed(2)+' × '+modelSize.y.toFixed(2)+' × '+modelSize.z.toFixed(2)+'\nApplied height: 3.20 units\nScene position: '+kasturi.position.x.toFixed(1)+', '+kasturi.position.y.toFixed(1)+', '+kasturi.position.z.toFixed(1),'ok');
   loadingText.innerHTML='A little universe is waking up<div class="loader"></div><span style="font-size:9px;color:#8f98b6">MADE FOR KASTURI</span>';
   setTimeout(()=>document.querySelector('#loading').classList.add('hide'),900);
  }catch(error){
-  console.error('Kasturi character failed to load:',error);
-  loadingText.innerHTML='The universe is waking up<div style="font-size:10px;letter-spacing:.08em;color:#aeb5cf;margin-top:12px">The character could not load. Please refresh in a moment.</div>';
+  const detail=(error&&error.message)?error.message:String(error);
+  console.error('Kasturi character failed during '+phase+':',error);
+  setCharacterDiag('FAILED during '+phase+'\n'+detail,'bad');
+  loadingText.innerHTML='The universe is waking up<div style="font-size:10px;letter-spacing:.08em;color:#ffb4b4;margin-top:12px">Character diagnostic is shown at top-left.</div>';
   setTimeout(()=>document.querySelector('#loading').classList.add('hide'),2200);
  }
 }
