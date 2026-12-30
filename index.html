@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050713">
+<title>A Universe for Kasturi</title>
+<style>
+:root{color-scheme:dark;--gold:#f4d79a;--muted:#a9b0ca}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050713;color:#fff;font-family:Georgia,'Times New Roman',serif}
+#space{position:fixed;inset:0;display:block}
+.vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(2,4,14,.35) 100%)}
+header{position:fixed;top:0;left:0;right:0;padding:22px 24px;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.brand{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#d9c69f}.counter{font:11px system-ui;color:#aeb5cf;letter-spacing:.12em}
+.intro{position:fixed;left:50%;top:16%;transform:translateX(-50%);width:min(90%,560px);text-align:center;pointer-events:none}
+.kicker{font:10px system-ui;letter-spacing:.36em;text-transform:uppercase;color:#d6bd8a}
+h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0 12px;text-shadow:0 0 35px #8e9dff35}
+.sub{font:13px/1.7 system-ui;color:#b5bdd4;letter-spacing:.03em}
+.hint{position:fixed;bottom:26px;left:0;right:0;text-align:center;font:10px system-ui;letter-spacing:.18em;text-transform:uppercase;color:#c0c5d8a8;pointer-events:none}
+.panel{position:fixed;left:50%;bottom:68px;transform:translate(-50%,20px);width:min(88%,390px);padding:20px 22px 18px;border:1px solid #d9c58b45;border-radius:18px;background:linear-gradient(145deg,#11172bdc,#090d1cdb);backdrop-filter:blur(16px);box-shadow:0 15px 60px #0008;text-align:center;opacity:0;pointer-events:none;transition:.35s}
+.panel.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.panel small{font:10px system-ui;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
+.panel h2{font-size:29px;font-weight:400;margin:8px 0}
+.panel p{font:13px/1.65 system-ui;color:#c1c8dc;margin:0 0 14px}
+.panel button{border:1px solid #d7bd80;background:#d7bd8015;color:#f4d79a;border-radius:30px;padding:10px 18px;font:10px system-ui;letter-spacing:.16em;text-transform:uppercase}
+#loading{position:fixed;inset:0;display:grid;place-items:center;background:#050713;z-index:5;transition:opacity .8s}
+#loading.hide{opacity:0;pointer-events:none}
+.loadtext{text-align:center;color:#d8c69f;font:11px system-ui;letter-spacing:.25em;text-transform:uppercase}
+.loader{width:110px;height:1px;background:#ffffff20;margin:18px auto;overflow:hidden}.loader:after{content:'';display:block;width:40%;height:100%;background:#e7d3a2;animation:load 1.4s ease-in-out infinite}
+@keyframes load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
+@media(max-width:600px){header{padding:17px}.intro{top:14%}.hint{bottom:22px}.panel{bottom:60px}}
+</style>
+</head>
+<body>
+<div id="loading"><div class="loadtext">A little universe is waking up<div class="loader"></div><span style="font-size:9px;color:#8f98b6">MADE FOR KASTURI</span></div></div>
+<canvas id="space"></canvas><div class="vignette"></div>
+<header><div class="brand">A universe for Kasturi</div><div class="counter" id="counter">0 / 11 DISCOVERED</div></header>
+<section class="intro"><div class="kicker">A small universe, just for you</div><h1>Somewhere among<br>the stars is a story.</h1><div class="sub">Explore the universe. Every little world has something<br>to tell you, and something to leave with you.</div></section>
+<div class="hint">Drag to look around · Tap a glowing world to discover it</div>
+<section class="panel" id="panel"><small id="planetType">A celestial visitor</small><h2 id="planetName">Mars</h2><p id="planetText">A message is waiting among the stars.</p><button id="closePanel">Return to the universe</button></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const canvas=document.querySelector('#space');
+const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.009);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,2.5,23);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+scene.add(new THREE.AmbientLight(0x9aa8d8,.72));
+const key=new THREE.PointLight(0xffd7a0,3,100);key.position.set(-8,5,12);scene.add(key);
+const starGeo=new THREE.BufferGeometry(),starCount=2400,positions=new Float32Array(starCount*3);
+for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*180;positions[i*3+1]=(Math.random()-.5)*100;positions[i*3+2]=(Math.random()-.5)*130-25}
+starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcbd8ff,size:.12,transparent:true,opacity:.8}));scene.add(stars);
+const nebula=new THREE.Mesh(new THREE.SphereGeometry(75,32,24),new THREE.MeshBasicMaterial({color:0x171a45,side:THREE.BackSide,transparent:true,opacity:.2}));scene.add(nebula);
+const bodies=[
+['Mars','The brave one','Courage Star','A little reminder that courage is not the absence of fear. It is choosing to keep going, even when the path feels unfamiliar.',0xb65a48,2.1,-10,1.8],
+['Mercury','The messenger','Sunflower','A little sunshine for the brightest star in this universe. Keep blooming, Kasturi. See you!',0xb9a58c,1.25,-5,-1.3],
+['Venus','The gentle heart','Rose','May you always see the beauty you bring into the world. You deserve softness, kindness, and all the lovely things.',0xd9a477,1.8,0,2.3],
+['Jupiter','The guardian','Starlight Shield','You are stronger than the doubts that visit you. Let this little light remind you that you are capable of wonderful things.',0xc99b72,3.1,6,-1.4],
+['Neptune','The dreamer','Dream Pearl','Keep your dreams close. The universe is wide, and there are still beautiful things waiting beyond what you can see.',0x456fba,2.5,12,1.5],
+['Saturn','The keeper of time','Ring of Time','Some moments become precious simply because they happened. May you collect a thousand more moments worth keeping.',0xc8ae7b,2.65,18,-1.8],
+['Pluto','The quiet star','Little Star','Never believe that being small makes you any less important. Even the farthest little light has its place in the universe.',0x9c8b91,1.15,24,2.2],
+['Moon','The comfort','Moonstone','On the days that feel too loud, may you find a quiet place to breathe. You deserve peace, always.',0xc4c8d8,1.45,30,-1.4],
+['Sun','The brightest','Golden Sunbeam','You have a warmth that makes ordinary days feel a little brighter. Never forget the light you carry.',0xffbd55,2.8,36,1.7],
+['Uranus','The unexpected','Shooting Star','Stay wonderfully, unapologetically yourself. The universe would be terribly boring if every star shone the same way.',0x78c6cb,2.05,42,-1.5],
+['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,2.7,48,1.8]
+];
+const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null,drag=false,lastX=0,lastY=0,rotY=0,rotX=0,downX=0,downY=0;
+function makePlanet(data,i){const [name,type,gift,msg,color,r,x,y]=data;const group=new THREE.Group();group.position.set(x,y,0);
+ const mat=new THREE.MeshStandardMaterial({color,roughness:.82,metalness:.03});const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,48,48),mat);group.add(mesh);
+ const glow=new THREE.Mesh(new THREE.SphereGeometry(r*1.12,32,32),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.09,side:THREE.BackSide}));group.add(glow);
+ if(name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(r*1.35,r*2.05,80),new THREE.MeshBasicMaterial({color:0xdac79c,side:THREE.DoubleSide,transparent:true,opacity:.7}));ring.rotation.x=1.25;group.add(ring)}
+ if(name==='Sun'){const halo=new THREE.PointLight(0xffb74f,2.2,30);group.add(halo)}
+ if(name==='Earth'){const cloud=new THREE.Mesh(new THREE.SphereGeometry(r*1.025,32,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,wireframe:true}));group.add(cloud)}
+ scene.add(group);objects.push({group,mesh,data,i,baseY:y});
+}
+bodies.forEach(makePlanet);
+const orbitLines=[];for(let j=0;j<3;j++){const pts=[];for(let k=0;k<=160;k++){const a=k/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*(17+j*8),Math.sin(a)*(7+j*3),-22-j*3))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x7776b9,transparent:true,opacity:.12}));scene.add(line);orbitLines.push(line)}
+function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}addEventListener('resize',resize);
+function pick(e){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));if(hits.length){const obj=objects.find(o=>o.mesh===hits[0].object);show(obj)}}
+function show(o){selected=o;const [name,type,gift,msg]=o.data;document.querySelector('#planetType').textContent=type+' · Gift: '+gift;document.querySelector('#planetName').textContent=name;document.querySelector('#planetText').textContent=msg;document.querySelector('#panel').classList.add('show');const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');if(!done.includes(name)){done.push(name);localStorage.setItem('kasturi-discovered',JSON.stringify(done))}document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED'}
+document.querySelector('#closePanel').onclick=()=>document.querySelector('#panel').classList.remove('show');
+canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.003;rotX+=(e.clientY-lastY)*.002;rotX=Math.max(-.35,Math.min(.35,rotX));lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointerup',e=>{drag=false;if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)pick(e)});
+let t=0;function animate(){requestAnimationFrame(animate);t+=.006;stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.15)*.025;scene.rotation.y+=(rotY-scene.rotation.y)*.035;scene.rotation.x+=(rotX-scene.rotation.x)*.035;objects.forEach((o,i)=>{o.group.position.y=o.baseY+Math.sin(t*1.2+i)*.12;o.mesh.rotation.y+=.0015+(i%3)*.0004});renderer.render(scene,camera)}animate();
+const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
+setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1300);
+</script>
+</body></html>
