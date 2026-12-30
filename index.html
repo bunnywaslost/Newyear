@@ -28,7 +28,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 .loadtext{text-align:center;color:#d8c69f;font:11px system-ui;letter-spacing:.25em;text-transform:uppercase}
 .loader{width:110px;height:1px;background:#ffffff20;margin:18px auto;overflow:hidden}.loader:after{content:'';display:block;width:40%;height:100%;background:#e7d3a2;animation:load 1.4s ease-in-out infinite}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
-@media(max-width:600px){header{padding:17px}.intro{top:14%}.hint{bottom:22px}.panel{bottom:60px}}
+.character-toggle{position:fixed;left:18px;bottom:66px;z-index:3;border:1px solid #d7bd8066;background:#0b1024d9;color:#f4d79a;border-radius:24px;padding:10px 14px;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px)}.character-toggle:active{transform:scale(.97)}@media(max-width:600px){.character-toggle{left:12px;bottom:16px;padding:9px 12px}}@media(max-width:600px){header{padding:17px}.intro{top:14%}.hint{bottom:22px}.panel{bottom:60px}}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 <canvas id="space"></canvas><div class="vignette"></div>
 <header><div class="brand">A universe for Kasturi</div><div class="counter" id="counter">0 / 11 DISCOVERED</div></header>
 <section class="intro"><div class="kicker">A small universe, just for you</div><h1>Somewhere among<br>the stars is a story.</h1><div class="sub">Explore the universe. Every little world has something<br>to tell you, and something to leave with you.</div></section>
-<div class="hint" id="controlHint">Swipe to travel · Pinch to zoom · Tap a planet to discover it</div>
+<div class="hint" id="controlHint">Swipe to travel · Pinch to zoom · Tap a planet to discover it</div>\n<button class="character-toggle" id="characterToggle" type="button">Kasturi · Hide</button>
 <section class="panel" id="panel"><small id="planetType">A celestial visitor</small><h2 id="planetName">Mars</h2><p id="planetText">A message is waiting among the stars.</p><button id="closePanel">Return to the universe</button></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
@@ -102,7 +102,66 @@ function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=
  scene.add(group);const spec=orbitSpec[name];objects.push({group,mesh,data,i,radius:spec?spec[0]:0,phase:spec?spec[1]:0,speed:spec?spec[2]:0,tilt:orbitTilt[name]||0});
  if(spec)makeOrbit(name,spec[0]);
 }
+
 bodies.forEach(makePlanet);
+
+// A hand-built voxel character inspired by the uploaded photo references.
+// Deliberately uses lightweight box meshes so it runs without an external model download.
+const kasturi=new THREE.Group();kasturi.name='Kasturi voxel character';scene.add(kasturi);
+const voxelMat=(color,roughness=.9)=>new THREE.MeshStandardMaterial({color,roughness});
+const skinMat=voxelMat(0xb97855),skinLight=voxelMat(0xd49370),hairMat=voxelMat(0x17131a),hairLight=voxelMat(0x30232a),hairDark=voxelMat(0x0d0b10),whiteMat=voxelMat(0xf0e9dc),whiteShade=voxelMat(0xd8d0c5),redMat=voxelMat(0xa92735),redLight=voxelMat(0xd64a4e),greenMat=voxelMat(0x344c36),eyeMat=voxelMat(0x21171a),goldMat=voxelMat(0xd7b66e),shoeMat=voxelMat(0x342b31);
+function voxel(parent,x,y,z,w,h,d,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+const characterScale=1.05;
+const model=new THREE.Group();kasturi.add(model);model.scale.setScalar(characterScale);
+// White floral kurta and lower outfit
+voxel(model,0,3.65,0,2.05,2.15,1.18,whiteMat);
+voxel(model,0,2.02,0,2.22,1.65,1.3,whiteMat);
+voxel(model,0,2.82,.015,2.18,.18,1.31,whiteShade);
+// Neck and head
+voxel(model,0,4.88,.02,.58,.55,.58,skinMat);
+voxel(model,0,5.72,.02,1.72,1.72,1.48,skinMat);
+voxel(model,0,6.58,-.02,1.82,.34,1.58,hairMat);
+// Long dark hair behind head and down the back
+voxel(model,0,4.72,-.62,1.92,2.85,.5,hairMat);
+voxel(model,-.78,5.12,-.28,.42,2.25,.72,hairMat);
+voxel(model,.78,5.1,-.28,.42,2.18,.72,hairMat);
+voxel(model,-.82,4.12,-.32,.38,.9,.72,hairLight);
+voxel(model,.83,4.05,-.3,.38,1.02,.72,hairDark);
+voxel(model,-.48,6.45,.48,.62,.3,.42,hairLight);
+voxel(model,.28,6.5,.42,.72,.28,.44,hairMat);
+voxel(model,-.9,5.95,.18,.28,.75,.46,hairDark);
+voxel(model,.9,5.9,.18,.28,.78,.46,hairLight);
+// Face: eyes, brows, nose, smile and bindi face toward +Z
+voxel(model,-.43,5.84,.785,.28,.11,.08,hairDark);
+voxel(model,.43,5.84,.785,.28,.11,.08,hairDark);
+voxel(model,-.42,5.62,.79,.16,.19,.09,eyeMat);
+voxel(model,.42,5.62,.79,.16,.19,.09,eyeMat);
+voxel(model,-.39,5.67,.842,.045,.055,.025,whiteMat);
+voxel(model,.45,5.67,.842,.045,.055,.025,whiteMat);
+voxel(model,0,5.45,.82,.16,.22,.16,skinLight);
+voxel(model,0,5.19,.79,.34,.07,.07,redLight);
+voxel(model,0,6.12,.79,.11,.11,.07,redMat);
+// Ears and small red/white earrings
+voxel(model,-.91,5.35,.05,.18,.36,.28,skinMat);voxel(model,.91,5.35,.05,.18,.36,.28,skinMat);
+for(const side of [-1,1]){voxel(model,side*.98,5.12,.19,.16,.22,.14,redMat);voxel(model,side*.98,4.94,.2,.09,.12,.1,goldMat);voxel(model,side*.98,4.82,.2,.13,.14,.12,whiteMat)}
+// Hair locks around the shoulders
+for(let i=0;i<5;i++){voxel(model,-.92+i*.08,4.42-i*.22,-.05,.22,.55,.34,i%2?hairLight:hairMat);voxel(model,.92-i*.06,4.38-i*.2,-.08,.22,.52,.34,i%2?hairDark:hairMat)}
+// Sleeves, arms and hands
+const leftArm=new THREE.Group();leftArm.position.set(-1.12,4.35,0);model.add(leftArm);
+voxel(leftArm,0,-.48,0,.62,1.05,.72,whiteMat);voxel(leftArm,0,-1.03,.04,.34,.34,.4,skinMat);
+const rightArm=new THREE.Group();rightArm.position.set(1.12,4.35,0);model.add(rightArm);
+voxel(rightArm,0,-.48,0,.62,1.05,.72,whiteMat);voxel(rightArm,0,-1.03,.04,.34,.34,.4,skinMat);
+// Legs and simple shoes visible below the kurta
+voxel(model,-.52,.72,.02,.52,.95,.58,whiteShade);voxel(model,.52,.72,.02,.52,.95,.58,whiteShade);
+voxel(model,-.52,.18,.16,.62,.3,.86,shoeMat);voxel(model,.52,.18,.16,.62,.3,.86,shoeMat);
+// Red flower embroidery: block petals with small green leaves on the front
+function flower(x,y,z,size=1){voxel(model,x,y+size*.12,z,.2*size,.34*size,.09,redMat);voxel(model,x-size*.15,y,z,.2*size,.2*size,.09,redLight);voxel(model,x+size*.15,y,z,.2*size,.2*size,.09,redLight);voxel(model,x,y-size*.14,z,.2*size,.22*size,.09,redMat);voxel(model,x+.2*size,y-.3*size,z,.16*size,.1*size,.08,greenMat);voxel(model,x-.2*size,y-.34*size,z,.16*size,.1*size,.08,greenMat)}
+flower(-.58,3.65,.61,1);flower(.58,3.35,.61,.85);flower(-.35,2.45,.68,.9);flower(.55,1.95,.68,1);flower(-.72,1.78,.68,.72);
+// Subtle voxel ground shadow
+const characterShadow=new THREE.Mesh(new THREE.CircleGeometry(1.45,24),new THREE.MeshBasicMaterial({color:0x02040b,transparent:true,opacity:.34,depthWrite:false}));characterShadow.rotation.x=-Math.PI/2;characterShadow.scale.set(1,.55,1);characterShadow.position.y=.035;kasturi.add(characterShadow);
+kasturi.position.set(-8,-3.7,25);kasturi.rotation.y=0;
+document.querySelector('#characterToggle').addEventListener('click',()=>{kasturi.visible=!kasturi.visible;document.querySelector('#characterToggle').textContent=kasturi.visible?'Kasturi · Hide':'Kasturi · Show'});
+
 const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*2.6,Math.sin(a)*.45,Math.sin(a)*2.6))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}addEventListener('resize',resize);
 function pick(e){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));if(hits.length){const obj=objects.find(o=>o.mesh===hits[0].object);show(obj)}}
@@ -120,7 +179,7 @@ function endPointer(e){const wasTap=activePointers.size===1&&Math.hypot(e.client
 canvas.addEventListener('pointerup',endPointer);canvas.addEventListener('pointercancel',endPointer);
 canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?3:-3)},{passive:false});
 addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')cameraTarget.x=Math.max(-120,cameraTarget.x-4);else if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')cameraTarget.x=Math.min(120,cameraTarget.x+4);else if(e.key==='+'||e.key==='=')zoomBy(-3);else if(e.key==='-'||e.key==='_')zoomBy(3);camera.position.x=cameraTarget.x;camera.lookAt(cameraTarget)});
-let t=0;function animate(){requestAnimationFrame(animate);t+=1;stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;let earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else if(o.data[0]==='Moon'){const earth=objects.find(p=>p.data[0]==='Earth');const a=t*.018;o.group.position.set(earthPos.x+Math.cos(a)*2.6,earthPos.y+Math.sin(a)*.45,earthPos.z+Math.sin(a)*2.6)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.008+(i%3)*.001});renderer.render(scene,camera)}animate();
+let t=0;function animate(){requestAnimationFrame(animate);t+=1;leftArm.rotation.x=Math.sin(t*.035)*.08;rightArm.rotation.x=-Math.sin(t*.035)*.08;model.position.y=Math.sin(t*.025)*.035;stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;let earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else if(o.data[0]==='Moon'){const earth=objects.find(p=>p.data[0]==='Earth');const a=t*.018;o.group.position.set(earthPos.x+Math.cos(a)*2.6,earthPos.y+Math.sin(a)*.45,earthPos.z+Math.sin(a)*2.6)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.008+(i%3)*.001});renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
 setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1300);
 </script>
