@@ -467,3 +467,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported that after removing the third-person-only inversion, movement was still reversed in both first- and third-person.
 - Updated `index.html` in commit `92e9d590f2c15b04a96375da0b54beeca6006bf3`: negated the camera-relative world movement vector so all movement inputs travel in the opposite world direction in both camera modes. This applies to keyboard WASD and the shared left joystick input.
 - Source-level change only; not live-browser/device tested. Verify W forward, S backward, A left, D right in both views. If the result remains wrong, stop sign-flipping and inspect actual camera orientation and input values with a runtime diagnostic.
+
+
+## Character visibility and required third-person orientation (2026-12-30)
+- User reports that Kasturi is still not visible in the deployed website after the latest movement-vector change.
+- User explicitly instructed: do not alter or experiment with the movement direction mapping now. Preserve the current WASD/joystick direction mapping exactly until the user asks to revisit it.
+- Third-person orientation requirement is explicit: Kasturi's BACK must face the screen/viewer; her front must face away from the screen. First-person should continue to hide the character model.
+- Current source already attempts this with `kasturi.rotation.y=Math.PI-cameraYaw` and a trailing third-person camera offset. Do not assume this is working just because the code comment says so; verify actual model loading and rendered orientation.
+- The on-page Character diagnostics panel is still present. Before changing model/camera visibility code, ask the user for the exact diagnostic text shown in the upper-left (especially whether it reports a failed stage or “MODEL LOADED”). This distinguishes an archive/GLB loading failure from a loaded-but-not-visible rendering/framing issue.
+- No code changes were made in response to this report. Latest `index.html` blob SHA at inspection: `9ebbef34c25f39956309dc11dd57b3d96cbc8656`. Latest context blob SHA before this note: `285fbec102dfc78a50a24da923a66f2af70b3a4b`.
