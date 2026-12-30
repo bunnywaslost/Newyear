@@ -263,8 +263,7 @@ function endLook(e){const wasTap=!dragMoved&&Math.hypot(e.clientX-downX,e.client
 canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?2:-2)},{passive:false});
 function updateCharacter(dt){
  let ix=moveX,iy=moveY;if(heldKeys.has('a'))ix-=1;if(heldKeys.has('d'))ix+=1;if(heldKeys.has('w'))iy+=1;if(heldKeys.has('s'))iy-=1;
- // In third-person the character faces opposite the camera's forward vector; reverse the local input axes so controls follow the character's visible facing direction.
- if(!firstPerson){ix=-ix;iy=-iy}
+ // Movement is camera-relative in both views; keep W/forward and D/right aligned with the camera basis.
  const n=Math.hypot(ix,iy);if(n>1){ix/=n;iy/=n}
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
  cameraYaw+=lookX*2.2*dt;
