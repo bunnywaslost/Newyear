@@ -413,3 +413,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - In the view toggle, explicitly applies visibility to the loaded model and its mesh nodes and disables frustum culling on those meshes to avoid an incorrect culling result.
 - No planet, lighting, texture, movement, or bottom-UI styling was changed.
 - This is a source-level fix only; it has not been visually verified in a live browser or on Android. After GitHub Pages deploys, test the 3rd Person button. If still invisible, inspect the browser console and model bounds/position rather than making further blind camera changes.
+
+## Stronger third-person model framing and visibility pass (2026-12-30)
+- User reported that the prior third-person visibility/camera correction did not make Kasturi visible.
+- Re-inspected the latest index.html. The previous code assumed the imported GLB's root origin and model bounds were perfectly aligned, and used a 22-unit default follow distance. That could leave a small or offset model hard to see even when its visible flag was true.
+- Updated index.html in commit 943cfab2864e54ee1d3afc1e2d39c00a18c5e743:
+  - Computes the loaded GLB's bounding box and dimensions, rejects an empty/invalid model, recentres it horizontally, and places its lowest point at the local floor.
+  - Normalizes the character to 3.2 world units tall, still smaller than the smallest planet diameter in the gameplay scale.
+  - Explicitly sets visibility on every imported node and mesh, disables mesh frustum culling, and uses double-sided materials to avoid disappearing due to incorrect face winding.
+  - Moves the default third-person follow distance from 22 to 9 world units and raises the camera target to the character's approximate mid-body height.
+- No planet textures, lighting, planetary positions, or UI styling were changed.
+- This is a more robust source-level framing pass, but it still has not been visually tested in a live browser/device. If the character remains absent after deployment, the next step is to expose an on-screen model-load/error and measured-bounds diagnostic, because the remaining likely issue would be archive/model loading rather than camera framing.
