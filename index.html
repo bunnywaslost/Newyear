@@ -43,46 +43,49 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 import * as THREE from 'three';
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.009);
-const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,2.5,23);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);
+const camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,.1,500);camera.position.set(0,18,68);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
-scene.add(new THREE.AmbientLight(0x9aa8d8,.72));
-const key=new THREE.PointLight(0xffd7a0,3,100);key.position.set(-8,5,12);scene.add(key);
+scene.add(new THREE.AmbientLight(0x9aa8d8,.48));
+const key=new THREE.PointLight(0xffd7a0,5,180);key.position.set(0,0,0);scene.add(key);
 const starGeo=new THREE.BufferGeometry(),starCount=2400,positions=new Float32Array(starCount*3);
 for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*180;positions[i*3+1]=(Math.random()-.5)*100;positions[i*3+2]=(Math.random()-.5)*130-25}
 starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcbd8ff,size:.12,transparent:true,opacity:.8}));scene.add(stars);
 const nebula=new THREE.Mesh(new THREE.SphereGeometry(75,32,24),new THREE.MeshBasicMaterial({color:0x171a45,side:THREE.BackSide,transparent:true,opacity:.2}));scene.add(nebula);
 const bodies=[
-['Mars','The brave one','Courage Star','A little reminder that courage is not the absence of fear. It is choosing to keep going, even when the path feels unfamiliar.',0xb65a48,2.1,-10,1.8],
-['Mercury','The messenger','Sunflower','A little sunshine for the brightest star in this universe. Keep blooming, Kasturi. See you!',0xb9a58c,1.25,-5,-1.3],
-['Venus','The gentle heart','Rose','May you always see the beauty you bring into the world. You deserve softness, kindness, and all the lovely things.',0xd9a477,1.8,0,2.3],
-['Jupiter','The guardian','Starlight Shield','You are stronger than the doubts that visit you. Let this little light remind you that you are capable of wonderful things.',0xc99b72,3.1,6,-1.4],
-['Neptune','The dreamer','Dream Pearl','Keep your dreams close. The universe is wide, and there are still beautiful things waiting beyond what you can see.',0x456fba,2.5,12,1.5],
-['Saturn','The keeper of time','Ring of Time','Some moments become precious simply because they happened. May you collect a thousand more moments worth keeping.',0xc8ae7b,2.65,18,-1.8],
-['Pluto','The quiet star','Little Star','Never believe that being small makes you any less important. Even the farthest little light has its place in the universe.',0x9c8b91,1.15,24,2.2],
-['Moon','The comfort','Moonstone','On the days that feel too loud, may you find a quiet place to breathe. You deserve peace, always.',0xc4c8d8,1.45,30,-1.4],
-['Sun','The brightest','Golden Sunbeam','You have a warmth that makes ordinary days feel a little brighter. Never forget the light you carry.',0xffbd55,2.8,36,1.7],
-['Uranus','The unexpected','Shooting Star','Stay wonderfully, unapologetically yourself. The universe would be terribly boring if every star shone the same way.',0x78c6cb,2.05,42,-1.5],
-['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,2.7,48,1.8]
+['Mars','The brave one','Courage Star','A little reminder that courage is not the absence of fear. It is choosing to keep going, even when the path feels unfamiliar.',0xb65a48,1.35],
+['Mercury','The messenger','Sunflower','A little sunshine for the brightest star in this universe. Keep blooming, Kasturi. See you!',0xb9a58c,.75],
+['Venus','The gentle heart','Rose','May you always see the beauty you bring into the world. You deserve softness, kindness, and all the lovely things.',0xd9a477,1.05],
+['Jupiter','The guardian','Starlight Shield','You are stronger than the doubts that visit you. Let this little light remind you that you are capable of wonderful things.',0xc99b72,2.35],
+['Neptune','The dreamer','Dream Pearl','Keep your dreams close. The universe is wide, and there are still beautiful things waiting beyond what you can see.',0x456fba,1.75],
+['Saturn','The keeper of time','Ring of Time','Some moments become precious simply because they happened. May you collect a thousand more moments worth keeping.',0xc8ae7b,1.9],
+['Pluto','The quiet star','Little Star','Never believe that being small makes you any less important. Even the farthest little light has its place in the universe.',0x9c8b91,.65],
+['Moon','The comfort','Moonstone','On the days that feel too loud, may you find a quiet place to breathe. You deserve peace, always.',0xc4c8d8,.48],
+['Sun','The brightest','Golden Sunbeam','You have a warmth that makes ordinary days feel a little brighter. Never forget the light you carry.',0xffbd55,2.5],
+['Uranus','The unexpected','Shooting Star','Stay wonderfully, unapologetically yourself. The universe would be terribly boring if every star shone the same way.',0x78c6cb,1.35],
+['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,1.5]
 ];
-const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null,drag=false,lastX=0,lastY=0,downX=0,downY=0;const travelSpeed=0.035;
-function makePlanet(data,i){const [name,type,gift,msg,color,r,x,y]=data;const group=new THREE.Group();group.position.set(x,y,0);
+const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null,drag=false,lastX=0,lastY=0,downX=0,downY=0;const travelSpeed=0.045;
+const orbitSpec={Mercury:[6,0,.025],Venus:[8,1.1,.018],Earth:[10,2.2,.014],Mars:[12.5,3.4,.011],Jupiter:[18,4.3,.006],Saturn:[23,5.1,.0045],Uranus:[27,0.5,.003],Neptune:[31,2.8,.0025],Pluto:[35,4.9,.0018]};
+const orbitTilt={Mercury:.03,Venus:.06,Earth:.02,Mars:.09,Jupiter:.04,Saturn:.08,Uranus:.13,Neptune:.1,Pluto:.17};
+function makeOrbit(name,radius){const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
+function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
  const mat=new THREE.MeshStandardMaterial({color,roughness:.82,metalness:.03});const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,48,48),mat);group.add(mesh);
  const glow=new THREE.Mesh(new THREE.SphereGeometry(r*1.12,32,32),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.09,side:THREE.BackSide}));group.add(glow);
  if(name==='Saturn'){const ring=new THREE.Mesh(new THREE.RingGeometry(r*1.35,r*2.05,80),new THREE.MeshBasicMaterial({color:0xdac79c,side:THREE.DoubleSide,transparent:true,opacity:.7}));ring.rotation.x=1.25;group.add(ring)}
- if(name==='Sun'){const halo=new THREE.PointLight(0xffb74f,2.2,30);group.add(halo)}
+ if(name==='Sun'){const halo=new THREE.PointLight(0xffb74f,3,55);group.add(halo);const sunGlow=new THREE.Mesh(new THREE.SphereGeometry(r*1.35,32,32),new THREE.MeshBasicMaterial({color:0xffa52f,transparent:true,opacity:.12,side:THREE.BackSide}));group.add(sunGlow)}
  if(name==='Earth'){const cloud=new THREE.Mesh(new THREE.SphereGeometry(r*1.025,32,32),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.1,wireframe:true}));group.add(cloud)}
- scene.add(group);objects.push({group,mesh,data,i,baseY:y});
+ scene.add(group);const spec=orbitSpec[name];objects.push({group,mesh,data,i,radius:spec?spec[0]:0,phase:spec?spec[1]:0,speed:spec?spec[2]:0,tilt:orbitTilt[name]||0});
+ if(spec)makeOrbit(name,spec[0]);
 }
 bodies.forEach(makePlanet);
-const orbitLines=[];for(let j=0;j<3;j++){const pts=[];for(let k=0;k<=160;k++){const a=k/160*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*(17+j*8),Math.sin(a)*(7+j*3),-22-j*3))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x7776b9,transparent:true,opacity:.12}));scene.add(line);orbitLines.push(line)}
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.7))}addEventListener('resize',resize);
 function pick(e){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));if(hits.length){const obj=objects.find(o=>o.mesh===hits[0].object);show(obj)}}
 function show(o){selected=o;const [name,type,gift,msg]=o.data;const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');const panelText=document.querySelector('#planetText');document.querySelector('#planetType').textContent=type+' · Gift: '+gift;document.querySelector('#planetName').textContent=name;if(name==='Earth'&&done.filter(n=>n!=='Earth').length<10){panelText.textContent='Earth is still waiting for you. Visit all the other ten worlds first, then come home for the final message.'}else{panelText.textContent=msg;if(!done.includes(name)){done.push(name);localStorage.setItem('kasturi-discovered',JSON.stringify(done))}}document.querySelector('#panel').classList.add('show');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED'}
 document.querySelector('#closePanel').onclick=()=>document.querySelector('#panel').classList.remove('show');
 canvas.addEventListener('pointerdown',e=>{drag=true;lastX=e.clientX;lastY=e.clientY;downX=e.clientX;downY=e.clientY;canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;cameraTarget.x=Math.max(-2,Math.min(52,cameraTarget.x-dx*travelSpeed));cameraTarget.y=Math.max(-5,Math.min(5,cameraTarget.y+dy*travelSpeed));camera.position.x=cameraTarget.x;camera.position.y=2.5+cameraTarget.y;camera.lookAt(cameraTarget);lastX=e.clientX;lastY=e.clientY});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;cameraTarget.x=Math.max(-38,Math.min(38,cameraTarget.x-dx*travelSpeed));cameraTarget.y=Math.max(-8,Math.min(8,cameraTarget.y+dy*travelSpeed));camera.position.x=cameraTarget.x;camera.position.y=18+cameraTarget.y;camera.lookAt(cameraTarget);lastX=e.clientX;lastY=e.clientY});
 canvas.addEventListener('pointerup',e=>{drag=false;if(Math.hypot(e.clientX-downX,e.clientY-downY)<8)pick(e)});
-let t=0;function animate(){requestAnimationFrame(animate);t+=.006;stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.15)*.025;objects.forEach((o,i)=>{o.group.position.y=o.baseY+Math.sin(t*1.2+i)*.12;o.mesh.rotation.y+=.0015+(i%3)*.0004});renderer.render(scene,camera)}animate();
+let t=0;function animate(){requestAnimationFrame(animate);t+=1;stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;let earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else if(o.data[0]==='Moon'){const earth=objects.find(p=>p.data[0]==='Earth');const a=t*.018;o.group.position.set(earthPos.x+Math.cos(a)*2.6,earthPos.y+Math.sin(a)*.45,earthPos.z+Math.sin(a)*2.6)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.008+(i%3)*.001});renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
 setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1300);
 </script>
