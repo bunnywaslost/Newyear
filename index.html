@@ -28,7 +28,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 .loadtext{text-align:center;color:#d8c69f;font:11px system-ui;letter-spacing:.25em;text-transform:uppercase}
 .loader{width:110px;height:1px;background:#ffffff20;margin:18px auto;overflow:hidden}.loader:after{content:'';display:block;width:40%;height:100%;background:#e7d3a2;animation:load 1.4s ease-in-out infinite}
 @keyframes load{from{transform:translateX(-110%)}to{transform:translateX(280%)}}
-.character-toggle{position:fixed;left:18px;bottom:66px;z-index:3;border:1px solid #d7bd8066;background:#0b1024d9;color:#f4d79a;border-radius:24px;padding:10px 14px;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px)}.character-toggle:active{transform:scale(.97)}#movePad{position:fixed;left:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#moveStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#moveLabel{position:fixed;left:22px;bottom:164px;z-index:4;color:#d8c69f88;font:9px system-ui;letter-spacing:.18em;text-transform:uppercase;display:none}@media(max-width:600px){.character-toggle{left:12px;top:72px;bottom:auto;padding:9px 12px}#movePad,#moveLabel{display:block}header{padding:17px}.intro{top:14%}.hint{bottom:18px;left:150px;right:10px;text-align:right;font-size:9px}.panel{bottom:60px}}
+.character-toggle{position:fixed;left:18px;bottom:66px;z-index:3;border:1px solid #d7bd8066;background:#0b1024d9;color:#f4d79a;border-radius:24px;padding:10px 14px;font:10px system-ui;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px)}.character-toggle:active{transform:scale(.97)}#movePad{position:fixed;left:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#moveStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#moveLabel{position:fixed;left:22px;bottom:164px;z-index:4;color:#d8c69f88;font:9px system-ui;letter-spacing:.18em;text-transform:uppercase;display:none}#lookPad{position:fixed;right:22px;bottom:30px;width:126px;height:126px;border:1px solid #d7bd8055;border-radius:50%;background:#11172b66;backdrop-filter:blur(8px);z-index:4;touch-action:none;display:none}#lookStick{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border-radius:50%;background:#d7bd8040;border:1px solid #f4d79a99;pointer-events:none}#lookLabel{position:fixed;right:22px;bottom:164px;z-index:4;color:#d8c69f88;font:9px system-ui;letter-spacing:.18em;text-transform:uppercase;display:none}@media(max-width:600px){.character-toggle{left:12px;top:72px;bottom:auto;padding:9px 12px}#movePad,#moveLabel,#lookPad,#lookLabel{display:block}header{padding:17px}.intro{top:14%}.hint{bottom:18px;left:150px;right:150px;text-align:center;font-size:8px}.panel{bottom:60px}}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ h1{font-weight:400;font-size:clamp(32px,7vw,66px);line-height:1.05;margin:15px 0
 <canvas id="space"></canvas><div class="vignette"></div>
 <header><div class="brand">A universe for Kasturi</div><div class="counter" id="counter">0 / 11 DISCOVERED</div></header>
 <section class="intro"><div class="kicker">A small universe, just for you</div><h1>Somewhere among<br>the stars is a story.</h1><div class="sub">Explore the universe. Every little world has something<br>to tell you, and something to leave with you.</div></section>
-<div class="hint" id="controlHint">Swipe to travel · Pinch to zoom · Tap a planet to discover it</div>\n<div class="hint" id="controlHint">WASD to move · Drag to look · Scroll to zoom</div><div id="moveLabel">Move Kasturi</div><div id="movePad" aria-label="Move Kasturi"><div id="moveStick"></div></div><button class="character-toggle" id="characterToggle" type="button">Kasturi · Hide</button>
+<div class="hint" id="controlHint">Swipe to travel · Pinch to zoom · Tap a planet to discover it</div>\n<div class="hint" id="controlHint">WASD to move · Drag to look · Scroll to zoom</div><div id="moveLabel">Move</div><div id="movePad" aria-label="Move Kasturi"><div id="moveStick"></div></div><div id="lookLabel">Look · Fly</div><div id="lookPad" aria-label="Look and ascend or descend Kasturi"><div id="lookStick"></div></div><button class="character-toggle" id="characterToggle" type="button">Kasturi · Hide</button>
 <section class="panel" id="panel"><small id="planetType">A celestial visitor</small><h2 id="planetName">Mars</h2><p id="planetText">A message is waiting among the stars.</p><button id="closePanel">Return to the universe</button></section>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/","jszip":"https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm"}}</script>
 <script type="module">
@@ -164,18 +164,26 @@ function show(o){selected=o;const [name,type,gift,msg]=o.data;const done=JSON.pa
 document.querySelector('#closePanel').onclick=()=>document.querySelector('#panel').classList.remove('show');
 const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
-hint.textContent=isTouchDevice?'Joystick to move · Drag to look · Pinch to zoom':'WASD to move · Drag mouse to look · Scroll to zoom';
+hint.textContent=isTouchDevice?'Left stick: move · Right: look / fly · Pinch: zoom':'WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
 let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.38,cameraDistance=14;
 const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=14,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
 function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.45,7,26);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
 function pointerDistance(){const p=[...activePointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
 const movePad=document.querySelector('#movePad'),moveStick=document.querySelector('#moveStick');
-function updateMovePad(e){const r=movePad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;moveStick.style.left='calc(50% + '+sx+'px)';moveStick.style.top='calc(50% + '+sy+'px)';moveX=sx/43;moveY=-sy/43}
-function resetPad(){moveX=0;moveY=0;moveStick.style.left='50%';moveStick.style.top='50%'}
+function setStick(pad,stick,e,onChange){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;stick.style.left='calc(50% + '+sx+'px)';stick.style.top='calc(50% + '+sy+'px)';onChange(sx/43,-sy/43)}
+function resetStick(stick,onChange){stick.style.left='50%';stick.style.top='50%';onChange(0,0)}
+function updateMovePad(e){setStick(movePad,moveStick,e,(x,y)=>{moveX=x;moveY=y})}
+function resetPad(){resetStick(moveStick,(x,y)=>{moveX=x;moveY=y})}
 movePad.addEventListener('pointerdown',e=>{e.preventDefault();movePad.setPointerCapture(e.pointerId);updateMovePad(e)});
 movePad.addEventListener('pointermove',e=>{if(movePad.hasPointerCapture(e.pointerId))updateMovePad(e)});
 movePad.addEventListener('pointerup',resetPad);movePad.addEventListener('pointercancel',resetPad);
+const lookPad=document.querySelector('#lookPad'),lookStick=document.querySelector('#lookStick');let lookX=0,flyY=0;
+function updateLookPad(e){setStick(lookPad,lookStick,e,(x,y)=>{lookX=x;flyY=y})}
+function resetLookPad(){resetStick(lookStick,(x,y)=>{lookX=0;flyY=0})}
+lookPad.addEventListener('pointerdown',e=>{e.preventDefault();lookPad.setPointerCapture(e.pointerId);updateLookPad(e)});
+lookPad.addEventListener('pointermove',e=>{if(lookPad.hasPointerCapture(e.pointerId))updateLookPad(e)});
+lookPad.addEventListener('pointerup',resetLookPad);lookPad.addEventListener('pointercancel',resetLookPad);
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(moveKeys.has(k)){heldKeys.add(k);e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomBy(-2);else if(e.key==='-'||e.key==='_')zoomBy(2)});
 addEventListener('keyup',e=>heldKeys.delete(e.key.toLowerCase()));addEventListener('blur',()=>heldKeys.clear());
 canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){lookPointer=e.pointerId;lookLastX=e.clientX;lookLastY=e.clientY;downX=e.clientX;downY=e.clientY;dragMoved=false}else if(activePointers.size===2){lookPointer=null;pinchStart=pointerDistance();pinchFov=camera.fov;pinchDistanceBase=cameraDistance;pinchCameraBase=cameraDistance}});
@@ -185,6 +193,8 @@ canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercan
 function updateCharacter(dt){
  let ix=moveX,iy=moveY;if(heldKeys.has('a'))ix-=1;if(heldKeys.has('d'))ix+=1;if(heldKeys.has('w'))iy+=1;if(heldKeys.has('s'))iy-=1;
  const n=Math.hypot(ix,iy);if(n>1){ix/=n;iy/=n}
+ cameraYaw-=lookX*2.2*dt;
+ const verticalInput=flyY;kasturi.position.y=THREE.MathUtils.clamp(kasturi.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
  const tx=(rx*ix+fx*iy)*8.5,tz=(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
