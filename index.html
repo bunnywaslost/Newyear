@@ -68,7 +68,7 @@ const distantBeams=new THREE.Group();scene.add(distantBeams);
 const distantBeamMaterial=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uTime:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec2 vUv;uniform float uTime;void main(){float diagonal=abs(vUv.x-(.48+.12*(vUv.y-.5)));float core=pow(max(0.0,1.0-diagonal*2.0),4.0);float fade=smoothstep(0.0,.16,vUv.y)*(1.0-smoothstep(.76,1.0,vUv.y));float drift=.8+.2*sin(vUv.y*18.0+uTime*.7+vUv.x*8.0);float alpha=core*fade*drift*.075;gl_FragColor=vec4(1.0,.68,.34,alpha);}'});
 for(let i=0;i<5;i++){const beam=new THREE.Mesh(new THREE.PlaneGeometry(42+ i*7,180+i*18),distantBeamMaterial);beam.position.set(72+i*5,62-i*7,-82-i*9);beam.lookAt(0,0,0);beam.rotateZ((i-2)*.035);distantBeams.add(beam)}
 const corona=new THREE.Group();scene.add(corona);
-for(let i=0;i<3;i++){const shell=new THREE.Mesh(new THREE.SphereGeometry(9.25+i*.72,40,32),new THREE.MeshBasicMaterial({color:i===0?0xffd58a:0xff9e50,transparent:true,opacity:.055-i*.012,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));corona.add(shell)}
+for(let i=0;i<3;i++){const shell=new THREE.Mesh(new THREE.SphereGeometry((9.25+i*.72)*BODY_SCALE,40,32),new THREE.MeshBasicMaterial({color:i===0?0xffd58a:0xff9e50,transparent:true,opacity:.055-i*.012,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));corona.add(shell)}
 const moteCount=420,motePositions=new Float32Array(moteCount*3),moteSpeeds=new Float32Array(moteCount);
 for(let i=0;i<moteCount;i++){const a=Math.random()*Math.PI*2,r=14+Math.random()*190;motePositions[i*3]=Math.cos(a)*r;motePositions[i*3+1]=(Math.random()-.5)*70;motePositions[i*3+2]=Math.sin(a)*r;moteSpeeds[i]=.015+Math.random()*.035}
 const moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THREE.BufferAttribute(motePositions,3));
@@ -87,11 +87,11 @@ const bodies=[
 ['Uranus','The unexpected','Shooting Star','Stay wonderfully, unapologetically yourself. The universe would be terribly boring if every star shone the same way.',0x78c6cb,4.5],
 ['Earth','Home','A little piece of home','Of all the places in this enormous universe, I am grateful that our paths crossed here. This is where the real story begins.',0x3985a5,3.5]
 ];
-const asteroidBelt=new THREE.Group();scene.add(asteroidBelt);const asteroidGeo=new THREE.DodecahedronGeometry(1,0);const asteroidMat=new THREE.MeshStandardMaterial({color:0x8e7560,roughness:1,metalness:.05});const asteroidCount=210;const asteroids=new THREE.InstancedMesh(asteroidGeo,asteroidMat,asteroidCount);const asteroidDummy=new THREE.Object3D();for(let i=0;i<asteroidCount;i++){const a=Math.random()*Math.PI*2,band=i%2?88+Math.random()*7:143+Math.random()*7,scale=.18+Math.random()*.58;asteroidDummy.position.set(Math.cos(a)*band,(Math.random()-.5)*5,Math.sin(a)*band);asteroidDummy.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);asteroidDummy.scale.set(scale,scale*(.55+Math.random()*.7),scale);asteroidDummy.updateMatrix();asteroids.setMatrixAt(i,asteroidDummy.matrix)}asteroids.instanceMatrix.needsUpdate=true;asteroidBelt.add(asteroids);
-const objects=[];const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
+const asteroidBelt=new THREE.Group();scene.add(asteroidBelt);const asteroidGeo=new THREE.DodecahedronGeometry(1,0);const asteroidMat=new THREE.MeshStandardMaterial({color:0x8e7560,roughness:1,metalness:.05});const asteroidCount=210;const asteroids=new THREE.InstancedMesh(asteroidGeo,asteroidMat,asteroidCount);const asteroidDummy=new THREE.Object3D();for(let i=0;i<asteroidCount;i++){const a=Math.random()*Math.PI*2,band=i%2?(88+Math.random()*7)*ORBIT_SCALE:(143+Math.random()*7)*ORBIT_SCALE,scale=.18+Math.random()*.58;asteroidDummy.position.set(Math.cos(a)*band,(Math.random()-.5)*5,Math.sin(a)*band);asteroidDummy.rotation.set(Math.random()*Math.PI,Math.random()*Math.PI,Math.random()*Math.PI);asteroidDummy.scale.set(scale,scale*(.55+Math.random()*.7),scale);asteroidDummy.updateMatrix();asteroids.setMatrixAt(i,asteroidDummy.matrix)}asteroids.instanceMatrix.needsUpdate=true;asteroidBelt.add(asteroids);
+const objects=[];const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let selected=null;
 const orbitSpec={Mercury:[25,0,.0038],Venus:[40,1.1,.0031],Earth:[57,2.2,.0025],Mars:[74,3.4,.0021],Jupiter:[100,4.3,.00125],Saturn:[128,5.1,.00095],Uranus:[158,.5,.00072],Neptune:[188,2.8,.00058],Pluto:[220,4.9,.00042]};
 const orbitTilt={Mercury:.03,Venus:.06,Earth:.02,Mars:.09,Jupiter:.04,Saturn:.08,Uranus:.13,Neptune:.1,Pluto:.17};
-function makeOrbit(name,radius){const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
+function makeOrbit(name,radius){radius*=ORBIT_SCALE;const pts=[];for(let k=0;k<=220;k++){const a=k/220*Math.PI*2;pts.push(new THREE.Vector3(Math.cos(a)*radius,Math.sin(a)*radius*Math.sin(orbitTilt[name]||.04),Math.sin(a)*radius))}const line=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x8585b8,transparent:true,opacity:.22}));scene.add(line)}
 
 const simplexGLSL=`
 vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}
@@ -190,7 +190,7 @@ function makePlanetNameTag(name,radius){
  tag.renderOrder=3;return tag;
 }
 
-function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=new THREE.Group();
+function makePlanet(data,i){const [name,type,gift,msg,color,baseRadius]=data;const r=baseRadius*BODY_SCALE;const group=new THREE.Group();
  const kind=['Mercury','Moon','Mars','Pluto'].includes(name)?0:name==='Earth'?1:['Jupiter','Saturn','Uranus','Neptune'].includes(name)?2:3;
  const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,128,96),mat);group.add(mesh);
@@ -210,7 +210,7 @@ function makePlanet(data,i){const [name,type,gift,msg,color,r]=data;const group=
   const cloudTex=new THREE.CanvasTexture(cc);cloudTex.colorSpace=THREE.SRGBColorSpace;
   const cloud=new THREE.Mesh(new THREE.SphereGeometry(r*1.018,96,64),new THREE.MeshStandardMaterial({map:cloudTex,transparent:true,opacity:.30,depthWrite:false,roughness:1}));group.add(cloud);group.userData.cloudLayer=cloud;
  }
- scene.add(group);const spec=orbitSpec[name];objects.push({group,mesh,data,i,radius:spec?spec[0]:0,phase:spec?spec[1]:0,speed:spec?spec[2]:0,tilt:orbitTilt[name]||0});
+ scene.add(group);const spec=orbitSpec[name];objects.push({group,mesh,data,i,radius:spec?spec[0]*ORBIT_SCALE:0,bodyRadius:r,collisionRadius:name==='Saturn'?r*2.48:r,phase:spec?spec[1]:0,speed:spec?spec[2]:0,tilt:orbitTilt[name]||0});
  if(spec)makeOrbit(name,spec[0]);
 }
 bodies.forEach(makePlanet);
@@ -218,12 +218,12 @@ bodies.forEach(makePlanet);
 // Invisible exploration target: preserves third-person movement and camera-follow behaviour.
 const explorer=new THREE.Group();
 explorer.name='Third-person camera target';
-explorer.position.set(0,-1.8,39);
+explorer.position.set(0,-1.8,55);
 scene.add(explorer);
 const frameClock=new THREE.Clock();
 document.querySelector('#viewStatus').textContent='Third-person view';
 
-const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*6.8,Math.sin(a)*.75,Math.sin(a)*6.8))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
+const MOON_ORBIT_RADIUS=9.9;const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*MOON_ORBIT_RADIUS,Math.sin(a)*1.1,Math.sin(a)*MOON_ORBIT_RADIUS))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2))}addEventListener('resize',resize);
 function pick(e){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(objects.map(o=>o.mesh));if(hits.length){const obj=objects.find(o=>o.mesh===hits[0].object);show(obj)}}
 function show(o){selected=o;const [name,type,gift,msg]=o.data;const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');const panelText=document.querySelector('#planetText');document.querySelector('#planetType').textContent=type+' · Gift: '+gift;document.querySelector('#planetName').textContent=name;if(name==='Earth'&&done.filter(n=>n!=='Earth').length<10){panelText.textContent='Earth is still waiting for you. Visit all the other ten worlds first, then come home for the final message.'}else{panelText.textContent=msg;if(!done.includes(name)){done.push(name);localStorage.setItem('kasturi-discovered',JSON.stringify(done))}}document.querySelector('#panel').classList.add('show');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED'}
@@ -232,9 +232,9 @@ const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Left stick: move · Right: look / fly · Pinch: zoom':'WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
-let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.28,cameraDistance=7.5;
-const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=14,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
-function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.8,7.5,70);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
+let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.28,cameraDistance=20;
+const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=20,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
+function zoomBy(delta){cameraDistance=THREE.MathUtils.clamp(cameraDistance+delta*.8,18,100);camera.fov=THREE.MathUtils.clamp(camera.fov+delta*.35,34,76);camera.updateProjectionMatrix()}
 function pointerDistance(){const p=[...activePointers.values()];return p.length<2?0:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)}
 const movePad=document.querySelector('#movePad'),moveStick=document.querySelector('#moveStick');
 function setStick(pad,stick,e,onChange){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;stick.style.left='calc(50% + '+sx+'px)';stick.style.top='calc(50% + '+sy+'px)';onChange(sx/43,-sy/43)}
@@ -253,9 +253,18 @@ lookPad.addEventListener('pointerup',resetLookPad);lookPad.addEventListener('poi
 addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(moveKeys.has(k)){heldKeys.add(k);e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomBy(-2);else if(e.key==='-'||e.key==='_')zoomBy(2)});
 addEventListener('keyup',e=>heldKeys.delete(e.key.toLowerCase()));addEventListener('blur',()=>heldKeys.clear());
 canvas.addEventListener('pointerdown',e=>{activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){lookPointer=e.pointerId;lookLastX=e.clientX;lookLastY=e.clientY;downX=e.clientX;downY=e.clientY;dragMoved=false}else if(activePointers.size===2){lookPointer=null;pinchStart=pointerDistance();pinchFov=camera.fov;pinchDistanceBase=cameraDistance;pinchCameraBase=cameraDistance}});
-canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,12,70);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-1.48,1.48);lookLastX=e.clientX;lookLastY=e.clientY});
+canvas.addEventListener('pointermove',e=>{if(!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,18,100);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-1.48,1.48);lookLastX=e.clientX;lookLastY=e.clientY});
 function endLook(e){const wasTap=!dragMoved&&Math.hypot(e.clientX-downX,e.clientY-downY)<8;activePointers.delete(e.pointerId);if(wasTap)pick(e);if(!activePointers.size){lookPointer=null;pinchStart=0}else if(activePointers.size===1){const p=[...activePointers.entries()][0];lookPointer=p[0];lookLastX=p[1].x;lookLastY=p[1].y;pinchStart=0}}
 canvas.addEventListener('pointerup',endLook);canvas.addEventListener('pointercancel',endLook);canvas.addEventListener('wheel',e=>{e.preventDefault();zoomBy(e.deltaY>0?2:-2)},{passive:false});
+function keepOutsideCelestialBodies(point){
+ const clearance=2.8;
+ for(const body of objects){
+  const minDistance=(body.collisionRadius||body.bodyRadius||0)+clearance;
+  const offset=point.clone().sub(body.group.position);const distance=offset.length();
+  if(distance<minDistance){if(distance<.0001)offset.set(0,0,1);offset.normalize();point.copy(body.group.position).addScaledVector(offset,minDistance)}
+ }
+ return point;
+}
 function updateExplorer(dt){
  let ix=moveX,iy=moveY;if(heldKeys.has('a'))ix-=1;if(heldKeys.has('d'))ix+=1;if(heldKeys.has('w'))iy+=1;if(heldKeys.has('s'))iy-=1;
  // Movement stays camera-relative in the fixed third-person view.
@@ -266,16 +275,18 @@ function updateExplorer(dt){
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
  const tx=-(rx*ix+fx*iy)*8.5,tz=-(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
- explorer.position.x=THREE.MathUtils.clamp(explorer.position.x+moveVelocity.x*dt,-250,250);explorer.position.z=THREE.MathUtils.clamp(explorer.position.z+moveVelocity.y*dt,-250,250);
+ const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
  const follow=1-Math.exp(-5.5*dt);
  const orbitTargetY=explorer.position.y+1.6;
  const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
  const desired=new THREE.Vector3(explorer.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*horizontalDistance);
  cameraAim.position.copy(desired);cameraAim.lookAt(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
  camera.position.lerp(desired,follow);
+ keepOutsideCelestialBodies(camera.position);
+ cameraAim.position.copy(camera.position);cameraAim.lookAt(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
  camera.quaternion.slerp(cameraAim.quaternion,follow);
 }
-let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(frameClock.getDelta(),.05);updateExplorer(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.mesh.material.uniforms?.uTime)o.mesh.material.uniforms.uTime.value=t*.018;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
+let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(frameClock.getDelta(),.05);updateExplorer(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.mesh.material.uniforms?.uTime)o.mesh.material.uniforms.uTime.value=t*.018;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*MOON_ORBIT_RADIUS,earthPos.y+Math.sin(a)*1.1,earthPos.z+Math.sin(a)*MOON_ORBIT_RADIUS);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
 setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1400);
 </script>
