@@ -53,6 +53,23 @@ const starGeo=new THREE.BufferGeometry(),starCount=3200,positions=new Float32Arr
 for(let i=0;i<starCount;i++){positions[i*3]=(Math.random()-.5)*560;positions[i*3+1]=(Math.random()-.5)*240;positions[i*3+2]=(Math.random()-.5)*560-25}
 starGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xcbd8ff,size:.12,transparent:true,opacity:.8}));scene.add(stars);
 const nebula=new THREE.Mesh(new THREE.SphereGeometry(290,48,32),new THREE.MeshBasicMaterial({color:0x171a45,side:THREE.BackSide,transparent:true,opacity:.2}));scene.add(nebula);
+// Procedural light field: animated sun corona, soft volumetric shafts and sparse drifting light motes.
+const sunLight=new THREE.PointLight(0xffc879,8,360,1.35);sunLight.position.set(0,0,0);scene.add(sunLight);
+const shaftUniforms={uTime:{value:0},uColor:{value:new THREE.Color(0xffc477)},uOpacity:{value:.22}};
+const shaftMaterial=new THREE.ShaderMaterial({
+ uniforms:shaftUniforms,transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,
+ vertexShader:'varying vec2 vUv; void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'uniform float uTime;uniform vec3 uColor;uniform float uOpacity;varying vec2 vUv;void main(){float edge=abs(vUv.x-.5)*2.0;float radial=pow(max(0.0,1.0-edge),2.6);float along=smoothstep(0.0,.12,vUv.y)*(1.0-smoothstep(.55,1.0,vUv.y));float pulse=.78+.22*sin(uTime*1.15+vUv.y*8.0+vUv.x*13.0);float wisps=.78+.22*sin(vUv.y*34.0+uTime*1.8+vUv.x*9.0);float alpha=radial*along*pulse*wisps*uOpacity;gl_FragColor=vec4(uColor,alpha);}'
+});
+const lightShafts=new THREE.Group();scene.add(lightShafts);
+for(let i=0;i<9;i++){const beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,7.5,82,24,1,true),shaftMaterial);const angle=i*Math.PI*2/9;beam.rotation.x=Math.PI/2;beam.rotation.z=angle*.12;beam.position.set(Math.cos(angle)*1.4,Math.sin(angle)*1.4,41);beam.scale.set(.72+((i%3)*.22),1,.72+((i%4)*.18));lightShafts.add(beam)}
+const corona=new THREE.Group();scene.add(corona);
+for(let i=0;i<3;i++){const shell=new THREE.Mesh(new THREE.SphereGeometry(9.25+i*.72,40,32),new THREE.MeshBasicMaterial({color:i===0?0xffd58a:0xff9e50,transparent:true,opacity:.055-i*.012,side:THREE.BackSide,blending:THREE.AdditiveBlending,depthWrite:false}));corona.add(shell)}
+const moteCount=420,motePositions=new Float32Array(moteCount*3),moteSpeeds=new Float32Array(moteCount);
+for(let i=0;i<moteCount;i++){const a=Math.random()*Math.PI*2,r=14+Math.random()*190;motePositions[i*3]=Math.cos(a)*r;motePositions[i*3+1]=(Math.random()-.5)*70;motePositions[i*3+2]=Math.sin(a)*r;moteSpeeds[i]=.015+Math.random()*.035}
+const moteGeo=new THREE.BufferGeometry();moteGeo.setAttribute('position',new THREE.BufferAttribute(motePositions,3));
+const motes=new THREE.Points(moteGeo,new THREE.PointsMaterial({color:0xffd9a1,size:.42,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false}));scene.add(motes);
+
 const bodies=[
 ['Mars','The brave one','Courage Star','A little reminder that courage is not the absence of fear. It is choosing to keep going, even when the path feels unfamiliar.',0xb65a48,2.8],
 ['Mercury','The messenger','Sunflower','A little sunshine for the brightest star in this universe. Keep blooming, Kasturi. See you!',0xb9a58c,2.25],
@@ -219,7 +236,7 @@ function updateCharacter(dt){
  const desired=new THREE.Vector3(kasturi.position.x-Math.sin(cameraYaw)*cameraDistance,kasturi.position.y+cameraDistance*(.28+cameraPitch),kasturi.position.z+Math.cos(cameraYaw)*cameraDistance);
  camera.position.lerp(desired,1-Math.exp(-5.5*dt));camera.lookAt(kasturi.position.x,kasturi.position.y+1.05,kasturi.position.z);
 }
-let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(characterClock.getDelta(),.05);updateCharacter(dt);if(characterMixer)characterMixer.update(dt);stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
+let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(characterClock.getDelta(),.05);updateCharacter(dt);if(characterMixer)characterMixer.update(dt);stars.rotation.y+=.00012;stars.rotation.x=Math.sin(t*.0015)*.025;shaftUniforms.uTime.value=t*.016;sunLight.intensity=7.5+Math.sin(t*.018)*.55+Math.sin(t*.047)*.18;lightShafts.rotation.z=Math.sin(t*.0018)*.025;corona.rotation.y+=.0009;corona.rotation.x=Math.sin(t*.002)*.0015;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.data[0]==='Moon')return;if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){const a=t*.018;moon.group.position.set(earthPos.x+Math.cos(a)*6.8,earthPos.y+Math.sin(a)*.75,earthPos.z+Math.sin(a)*6.8);moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
 if(!characterLoaded)setTimeout(()=>document.querySelector('#loading').classList.add('hide'),1800);
 </script>
