@@ -169,3 +169,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added a mobile/desktop `Kasturi · Hide/Show` button to toggle character visibility.
 - This is the first visual prototype only. It has not yet been tested on the live mobile/desktop site. Walking locomotion, world exploration, first-/second-/third-person camera modes, and the V-key/mobile view switch are still pending.
 - Next: user should inspect the live preview and report whether the character's size, position, and appearance are right; then refine proportions/details and add movement/camera modes.
+
+## Kasturi character likeness refinement (2026-12-30)
+- User rejected the first voxel character as not resembling Kasturi and asked for a more beautiful, recognisable likeness.
+- Re-inspected the two reference photos in the repository. Visible design cues: softly rounded face, expressive dark eyes, side-swept long wavy black hair, small bindi, red-and-white earrings, gentle smile, and white outfit with bold red floral motifs and green leaves.
+- Replaced the hard square block-face with a softer stylised 3D design while retaining a voxel-inspired/game-character feel: oval face/jaw, shaped eyes and brows, subtle nose and smile, layered swept hair and flowing locks, signature earrings, necklace, and more prominent floral embroidery.
+- Updated `index.html` in commit `05c4ff340dd843380d5df5a412f2a92a7ecf6d9c`.
+- This is still a manually modelled stylised approximation, not a precise scan or guaranteed likeness. User must inspect the live preview and give feedback; don't claim resemblance is solved until confirmed.
+- Next: allow GitHub Pages 1–3 minutes to deploy, then ask user to refresh https://bunnywaslost.github.io/Newyear/ and assess the face/hair/outfit. Refine based on their feedback before implementing walking or camera modes.
