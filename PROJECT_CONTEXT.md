@@ -209,3 +209,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - This is a promising package structure: it includes a GLB candidate, source generator, skeleton/animation metadata, palette, four reference views and a viewer.
 - Important limitation: current inspection confirmed the ZIP directory and entry sizes only. The archive's internal files have not yet been extracted or fully validated; do not claim the GLB is valid, rigged, or animated until it is actually opened/parsed and tested in Three.js.
 - Do not delete original reference photos or replace the current character implementation until GLB validation and in-browser testing are complete.
+
+
+## Urgent verification handoff to Claude (2026-12-30)
+- User cannot wait for the ChatGPT upload limit to reset tomorrow at 3 pm and asked to use Claude for the character ZIP verification instead.
+- Next step is to give the user a ready-to-send Claude instruction to inspect the already-uploaded `assets/character/character_package.zip` in the GitHub repository, validate the actual GLB/model contents, and report a truthful pass/fail with evidence. Do not claim Claude has been contacted or has completed work; the user must send the prompt in Claude.
+- Ask Claude to avoid modifying the live website or deleting original reference photos during verification. Once Claude reports results, use those results to decide whether the model is safe to integrate.
