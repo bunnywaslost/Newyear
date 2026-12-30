@@ -504,3 +504,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Inspection found the three camera-orbit statements had been inserted as one line containing literal `\\n` sequences, causing a JavaScript syntax error and preventing the scene module from running.
 - Fixed by replacing those literal sequences with real line breaks in `index.html`, commit `db874a425834766ae4bb1864a6a22c8c7cb9a4a6`.
 - Camera orbit behavior remains as intended; no movement mapping changes. Needs refresh/runtime verification after Pages deploys.
+
+
+## Second loading failure diagnosis and repair (2026-12-30)
+- User reported the website was still stuck at loading after the first syntax repair.
+- Re-inspection found another malformed literal newline sequence in the expanded character-diagnostics code at line 215, outside a JavaScript string. The previous repair had fixed the camera-orbit block but missed this second syntax error.
+- Replaced the literal sequences with actual line breaks in `index.html`, commit `e6c337451e3bc8f52a4b3d1653b50e91684107b1`.
+- No movement mapping or camera behavior changed in this repair. User must hard-refresh after Pages deploys. Do not claim runtime success until user confirms.
