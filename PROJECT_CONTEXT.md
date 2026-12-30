@@ -314,3 +314,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Increased Moon's orbit radius around Earth to match the new scale.
 - This is a procedural visual upgrade, not photorealistic NASA texture mapping. It has not been visually or performance-tested on the user's Android phone or desktop yet. Ask the user to inspect the live build after GitHub Pages deploys; tune based on what actually renders. Do not claim real-world exact scale: sizes are deliberately exaggerated for gameplay while preserving a recognisable size hierarchy.
 - Follow-up fix in `index.html`, commit `520b2f361327f782b070b636522a241f2132f5d4`: corrected update order so the Moon follows Earth's current orbital position instead of using a stale position, and moved the Moon's orbit guide with Earth.
+
+## Procedural and volumetric lighting pass (2026-12-30)
+- User requested procedural light and volumetric lights for the solar-system scene.
+- Added a lightweight procedural lighting pass to `index.html`, commit `ca9f984907a852e05b85fd10e9c6a0b731dfa20e`:
+  - Added a stronger warm point light at the Sun with subtle animated intensity variation.
+  - Added nine translucent shader-driven light shafts extending from the Sun, with animated pulsing/wisp modulation.
+  - Added layered additive corona shells around the Sun and a field of drifting warm light motes.
+  - Animated shafts, corona and motes in the main render loop.
+- This uses lightweight shader-based fake volumetric shafts rather than expensive full-scene volumetric raymarching/post-processing, to reduce mobile GPU cost. It is committed but not yet visually or performance-tested on the user's Android device. Check that the beams are visible and not overpowering; tune opacity, reach, and mobile particle count based on the user's preview.
