@@ -271,3 +271,17 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` in commit 1da7819f23c3023646d2685564969fd05e417252: moved the character group forward from z=15 to z=39 (camera remains at z=68), keeping her centred and back-facing.
 - Added desktop W/A/S/D movement for Kasturi in the scene, with bounded movement (x -18..18, z 20..52) and 1.15 world-unit movement per key press/repeat. Arrow keys remain for camera travel; +/- remain zoom controls. Desktop hint now explains WASD movement.
 - This is a first-pass keyboard implementation; it has not yet been tested by the user on the live site. Physical keyboard is required; mobile touch movement controls are not added in this change.
+
+
+## GTA-style free-roam character controls (2026-12-30)
+- User requested Kasturi behave like a freely movable GTA-style game character, while remaining in a magical floating pose with a floating animation.
+- Updated `index.html` on `main`:
+  - Uses the GLB `Idle_Float` clip as the preferred animation (falls back to `KneeRaise_Right` only if the idle clip is unavailable), so the hover animation remains active during movement.
+  - Replaced one-step WASD movement with frame-rate-aware, smoothed movement and acceleration/deceleration; Kasturi turns toward her movement direction.
+  - Added a third-person follow camera that smoothly follows behind her and can orbit with mouse/touch drag.
+  - Desktop: WASD movement, drag to orbit camera, mouse wheel to zoom, +/- zoom.
+  - Mobile: on-screen virtual joystick, drag to orbit camera, pinch to zoom.
+  - Added subtle model lean while moving; no new bobbing was added so it does not fight the GLB floating animation.
+  - Free-roam movement is bounded within a large area (x/z approximately -145 to +145).
+- Commits: initial controls `e1767b7783082e2d1b3e7fec762c2c68e2be3937`; third-person camera orbit correction `1b7a600341c13f82a73752a1a0c45d5c92f94f3e`.
+- This is a first playable control pass, not a verified finished GTA-quality controller. The live GitHub Pages build still needs testing on Android and desktop. Check joystick, character facing, camera follow/orbit, floating idle, and planet selection. Do not claim tested until the user confirms.
