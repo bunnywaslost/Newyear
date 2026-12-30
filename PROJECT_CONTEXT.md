@@ -285,3 +285,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Free-roam movement is bounded within a large area (x/z approximately -145 to +145).
 - Commits: initial controls `e1767b7783082e2d1b3e7fec762c2c68e2be3937`; third-person camera orbit correction `1b7a600341c13f82a73752a1a0c45d5c92f94f3e`.
 - This is a first playable control pass, not a verified finished GTA-quality controller. The live GitHub Pages build still needs testing on Android and desktop. Check joystick, character facing, camera follow/orbit, floating idle, and planet selection. Do not claim tested until the user confirms.
+
+- Follow-up polish commit `7054f3cf99592a6975c088427d96204b85e1af7a`: moved the mobile character visibility button above the joystick to avoid overlap, and made pinch zoom calculate from the gesture's starting distance (preventing compounded zoom on every touchmove).
