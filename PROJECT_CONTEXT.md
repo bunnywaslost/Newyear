@@ -801,3 +801,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - If a remote texture fails, that preview body uses a procedural colour fallback and the map status reports the fallback. This fallback is only for preview resilience, not the intended final realism.
 - Important quality caveat: these are mapped spheres with lighting and atmospheric treatment, not downloadable NASA GLB planet meshes. Several gas-giant maps are representative/composite atmospheric maps; do not describe every map as a literal current photograph or scientific-grade global survey. JPL notes some global maps are stitched, enhanced, or representative of changing atmospheres.
 - Main site remains unchanged. Next: user reviews the separate preview; then tune texture quality/lighting/planet details based on feedback before porting selected renderer changes into the main experience.
+
+
+## Realistic surface maps integrated into the main solar-system scene (2026-12-31)
+- User approved transferring the realistic mapped surfaces from the separate preview into the main experience for all eight planets, the Sun, Moon and Pluto.
+- Updated `index.html` to load the corresponding NASA 3D Resources surface maps where available and Solar System Scope maps for the Sun, Mercury and Uranus. Maps are applied as equirectangular textures inside the existing custom planet shaders; the current procedural shading/detail remains blended in and remains the fallback if a remote map fails.
+- Preserved the existing scene-light objects and intensities, Sun corona/glow/shafts, nebula and starfield, Saturn ring treatment, planet scale/orbits, camera and movement, proximity-gated click/hover interaction, HUD, captions and narration. The separate `planet-preview.html` remains unchanged.
+- Main-site source commit: ca56d63d70c66dfbb157e9ae6823278c56eba30e. Texture loading and shader wiring were checked in source; no live browser/WebGL test or deployed Pages verification has been performed. Verify map loading/CORS and visual brightness after GitHub Pages publishes.
