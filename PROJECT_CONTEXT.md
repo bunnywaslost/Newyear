@@ -1038,3 +1038,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The main solar-system page and all movement/mouse-look code remain unchanged apart from the Earth-selection handoff. The finale is a one-way ending in this implementation; returning to the universe/reset behaviour has not been added.
 - The existing preview caption remains the personal Romanized line `Hey Kastu, kay kartes, kashi ahes? Jevlis ka?`; no Earth voice recording or synced audio is present, so this integration does not add spoken narration or claim audio synchronization.
 - Main source commit: 1f2bbfa145e6bd40685e346cf01d176810bcbef4. Preview source commit: 425ba1eb6745c545c1f14f64329ba6c6f8c5f8a2. Source-level insertion checks passed; no live browser, iframe autoplay, shader, or GPU test has been performed.
+
+
+## Expand exploration bounds and outer universe (2026-12-31)
+- Expanded laptop flight/exploration bounds: horizontal X/Z range from ±350 to ±1200 units; vertical Y range from -1.8..28 to -500..500 units. Both camera-forward WASD flight and the look-pad vertical input use the expanded vertical limits.
+- Expanded the enclosing nebula shell from radius 285 to 900 so the outer planets, including Pluto at its 220 × 1.42 orbit radius, remain inside the visible universe backdrop. Expanded star-field spread and vertical distribution, and camera far clipping from 1200 to 5000 so the enlarged environment remains visible.
+- Preserved orbit radii, planet positions, camera look/mouse sensitivity, movement speeds, focus animation, and Earth finale integration. This is a bounds/background expansion, not a change to planetary spacing.
+- Source-level replacement checks passed. No live browser or visual rendering test has been performed.
