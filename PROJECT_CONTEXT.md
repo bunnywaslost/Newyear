@@ -716,3 +716,7 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User requested that the post-descent night sky occupy roughly the upper half of the screen, leaving a clear area for the personal message text.
 - Updated `earth-preview.html`: moved the finale caption overlay from the bottom to the upper sky (28vh desktop, 25vh mobile), widened it slightly and improved text shadow for readability. Raised the reveal/finale camera look target from y=0.35 to y=4.5 so the framing favours open sky while retaining the mountain landscape in the lower portion. The transition, reveal and finale camera look targets were all updated consistently.
 - Source commit: `57e7bdc76eb4d15aa3bd7b8c450ad540d9b4cb9a`. Source-level edit only; visual framing still needs confirmation in the deployed browser preview.
+
+
+## Assets fonts directory (2026-12-31)
+- Created the `assets/fonts/` directory in the GitHub repository using an empty `.gitkeep` placeholder so Git tracks the otherwise-empty folder. Commit: `9b8357ee25f4e980f5ca084b4d43f9b039415eca`.
