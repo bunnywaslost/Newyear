@@ -832,3 +832,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 
 - Follow-up verification found a second literal `\\n` separator in the same inserted initialization block; corrected it as well in the subsequent commit. The entire camera-sensitivity setup is now separated by real JavaScript line breaks.
 - Final source commit: a050c7cb26e6be00cb53c79f1371e97e9c455ded.
+
+
+## Uploaded night scene integrated after Earth crash in preview (2026-12-31)
+- Found the user's uploaded file at `assets/images/above_the_clouds_night.html` (40,006 bytes). It is a standalone 2D canvas animation showing an above-the-clouds night landscape, with subtle mouse/touch parallax, optional snowfall, and pause/play controls.
+- Updated only `earth-preview.html`: the existing Earth approach/descent and impact sequence remains first. After the landing fade and 2.2-second reveal hold, the preview loads the uploaded HTML in a full-screen iframe and fades it in. The previous Three.js mountain scene/HUD is hidden once the iframe finishes loading.
+- The uploaded HTML asset itself is not modified. Main `index.html` is untouched. The iframe uses the relative GitHub Pages path `./assets/images/above_the_clouds_night.html`.
+- Preview source commit: bbc06fa403e454be4a001ac546f19ce7f384a44b. Source wiring checked; actual visual transition and GitHub Pages deployment not independently browser-tested.
