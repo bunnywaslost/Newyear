@@ -814,3 +814,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Adjusted only the Moon's material response: its mapped surface is gently lifted with a Moon-only gamma/brightness correction and a slightly higher material ambient floor. No scene light objects or light intensities were changed; other bodies keep their previous material response.
 - Added keyboard sprint: holding Shift while pressing W/A/S/D raises movement speed from 8.5 to 13.5 units/second (about 1.6×). Releasing Shift returns to normal speed. Existing movement smoothing, direction, collision handling and mobile controls are unchanged.
 - Source commit: d9dc7f549ae10ba744c4b8df815a721567a864d7. Changes checked in source; live browser/WebGL behaviour not independently tested.
+
+
+## Camera sensitivity controls and sprint speed update (2026-12-31)
+- Added a compact Camera settings control to the main `index.html` HUD. Its sensitivity slider ranges from 0.5× to 2.5× (default 1.0×) and updates live.
+- The setting applies to desktop pointer-lock mouse look, mobile touch-drag look, and the mobile look-stick yaw. The selected value is saved in local storage on the current device and restored on the next visit.
+- Increased Shift + W/A/S/D sprint speed from 13.5 to 20 world units/second. Normal movement remains 8.5 units/second; releasing Shift returns to normal.
+- Main source commit: 7a686be0321cfd90b71aa56f977c4b9e639008d4. Source checks confirm the setting is wired to all three camera-look paths, persistence is present, and sprint is set to 20. No live browser or mobile-device test has been performed.
