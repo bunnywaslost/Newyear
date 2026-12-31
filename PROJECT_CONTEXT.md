@@ -923,3 +923,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported the opening camera still faced exactly away from the Sun. Reworked only the initial camera setup in `index.html`: place the camera radially outside the explorer on Saturn's orbit, aim it at the explorer/Sun line, then derive the follow rig's yaw and pitch from the camera's actual world-forward vector. This avoids relying on a separately guessed yaw sign and keeps the first follow-camera update consistent with the visible opening orientation.
 - Saturn-orbit spawn, planetary positions/orbits, scene lighting, movement, sensitivity, proximity gating, planet interactions, narration, inventory, and preview pages are unchanged.
 - Main source commit: c0e1a2c5e7b826c96f212cd5e4b486b9f89dc5ae. Source-level replacement checked; no live browser framing test or GitHub Pages deployment confirmation has been performed.
+
+
+## Flip opening camera to opposite side (2026-12-31)
+- User reported the opening still looked opposite and suggested the camera was behind the explorer rather than at the intended viewing side. Flipped the initial follow-camera yaw by 180 degrees and recalculated its initial position on the opposite side of the explorer, while keeping the camera aimed at the explorer. This is a deliberate opposite-side camera test; it changes the opening viewpoint, not the Saturn-orbit spawn or Sun position.
+- Movement, camera sensitivity, scene lighting, planet positions/orbits, proximity gating, planet interactions, narration, inventory and preview pages are unchanged.
+- Main source commit: a64f89f12e99d637bb97d2f390434578621ec9f6. Source-level change verified; live browser camera framing and GitHub Pages deployment have not been tested.
