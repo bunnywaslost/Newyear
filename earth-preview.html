@@ -213,41 +213,63 @@ if(finaleParams.get('aftercrash')==='1'){
       if(!AudioContextClass){audio.volume=.9;return null}
       const context=new AudioContextClass();
       const source=context.createMediaElementSource(audio);
-      const voice=context.createGain();
+      const voiceGain=context.createGain();
+      const proximityCut=context.createBiquadFilter();
+      const presenceCut=context.createBiquadFilter();
+      const airCut=context.createBiquadFilter();
       const delay=context.createDelay(.3);
       const feedback=context.createGain();
-      const reverbReturn=context.createGain();
+      const roomReturn=context.createGain();
       const musicFilter=context.createBiquadFilter();
       const musicGain=context.createGain();
-      voice.gain.value=.9;
-      delay.delayTime.value=.115;
-      feedback.gain.value=.13;
-      reverbReturn.gain.value=.105;
-      source.connect(voice);
-      voice.connect(context.destination);
-      source.connect(delay);
+      voiceGain.gain.value=.9;
+      proximityCut.type='lowshelf';
+      proximityCut.frequency.value=190;
+      proximityCut.gain.value=-3.8;
+      presenceCut.type='peaking';
+      presenceCut.frequency.value=3100;
+      presenceCut.Q.value=.85;
+      presenceCut.gain.value=-2.2;
+      airCut.type='highshelf';
+      airCut.frequency.value=7600;
+      airCut.gain.value=-2.8;
+      source.connect(proximityCut);
+      proximityCut.connect(presenceCut);
+      presenceCut.connect(airCut);
+      airCut.connect(voiceGain);
+      voiceGain.connect(context.destination);
+      delay.delayTime.value=.145;
+      feedback.gain.value=.11;
+      roomReturn.gain.value=.13;
+      airCut.connect(delay);
       delay.connect(feedback);
       feedback.connect(delay);
-      delay.connect(reverbReturn);
-      reverbReturn.connect(context.destination);
+      delay.connect(roomReturn);
+      roomReturn.connect(context.destination);
       musicFilter.type='lowpass';
-      musicFilter.frequency.value=720;
-      musicFilter.Q.value=.35;
+      musicFilter.frequency.value=950;
+      musicFilter.Q.value=.45;
       musicGain.gain.setValueAtTime(.0001,context.currentTime);
-      musicGain.gain.linearRampToValueAtTime(.024,context.currentTime+2.8);
       musicFilter.connect(musicGain);
       musicGain.connect(context.destination);
       [130.81,196,261.63,329.63].forEach((frequency,index)=>{
         const oscillator=context.createOscillator();
         const noteGain=context.createGain();
-        oscillator.type='sine';
+        oscillator.type='triangle';
         oscillator.frequency.value=frequency;
         oscillator.detune.value=index===1?-3:index===3?3:0;
-        noteGain.gain.value=.24;
+        noteGain.gain.value=.28;
         oscillator.connect(noteGain);
         noteGain.connect(musicFilter);
         oscillator.start();
       });
+      const fadeMusicIn=()=>{
+        context.resume().then(()=>{
+          musicGain.gain.cancelScheduledValues(context.currentTime);
+          musicGain.gain.setTargetAtTime(.095,context.currentTime,.8);
+        }).catch(()=>{});
+      };
+      audio.addEventListener('playing',fadeMusicIn,{once:true});
       audio.addEventListener('ended',()=>{
         musicGain.gain.setTargetAtTime(.0001,context.currentTime,.65);
         setTimeout(()=>context.close().catch(()=>{}),3500);
@@ -255,7 +277,7 @@ if(finaleParams.get('aftercrash')==='1'){
       context.resume().catch(()=>{});
       return context;
     }catch(error){
-      console.warn('Earth voice effects unavailable; using reduced dry voice.',error);
+      console.warn('Earth voice processing unavailable; using reduced dry voice.',error);
       audio.volume=.9;
       return null;
     }
