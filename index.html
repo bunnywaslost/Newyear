@@ -296,10 +296,16 @@ const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Move closer to a planet to interact · Right: look / fly · Pinch: zoom':'Move close to a planet to interact · Hover for a white glow · WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
-let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=Math.atan2(-explorer.position.x,explorer.position.z),cameraPitch=.08,cameraDistance=52;
+let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.08,cameraDistance=52;
 const initialCameraTarget=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
-camera.position.set(explorer.position.x-Math.sin(cameraYaw)*cameraDistance*Math.cos(cameraPitch),initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*cameraDistance*Math.cos(cameraPitch));
+// Place the opening camera on the outside of Saturn's orbit, then aim it at the Sun-facing explorer line.
+const openingOutward=new THREE.Vector3(explorer.position.x,0,explorer.position.z).normalize();
+camera.position.set(explorer.position.x+openingOutward.x*cameraDistance,initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+openingOutward.z*cameraDistance);
 camera.lookAt(initialCameraTarget);
+// Read yaw/pitch from the camera's actual forward vector so the follow rig uses the same direction.
+const openingForward=new THREE.Vector3();camera.getWorldDirection(openingForward);
+cameraYaw=Math.atan2(openingForward.x,-openingForward.z);
+cameraPitch=Math.atan2(openingForward.y,Math.hypot(openingForward.x,openingForward.z));
 cameraAim.position.copy(camera.position);cameraAim.lookAt(initialCameraTarget);
 let cameraSensitivity=1;try{const savedSensitivity=Number(localStorage.getItem('kasturi-camera-sensitivity'));if(Number.isFinite(savedSensitivity)&&savedSensitivity>=.5&&savedSensitivity<=2.5)cameraSensitivity=savedSensitivity}catch(e){}
 const sensitivitySlider=document.querySelector('#cameraSensitivity'),sensitivityValue=document.querySelector('#cameraSensitivityValue'),settingsPanel=document.querySelector('#cameraSettings'),settingsToggle=document.querySelector('#cameraSettingsToggle');sensitivitySlider.value=String(cameraSensitivity);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';sensitivitySlider.addEventListener('input',()=>{cameraSensitivity=Number(sensitivitySlider.value);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';try{localStorage.setItem('kasturi-camera-sensitivity',String(cameraSensitivity))}catch(e){}});function setCameraSettings(open){settingsPanel.classList.toggle('show',open);settingsToggle.setAttribute('aria-expanded',String(open))}settingsToggle.addEventListener('click',()=>setCameraSettings(!settingsPanel.classList.contains('show')));document.querySelector('#cameraSettingsClose').addEventListener('click',()=>setCameraSettings(false));
