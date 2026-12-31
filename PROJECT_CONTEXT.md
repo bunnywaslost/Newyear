@@ -1006,3 +1006,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Removed the dependency on `camera.getWorldDirection()` for WASD movement because it reads the camera's interpolated quaternion and can lag behind the current mouse yaw/pitch. The movement forward vector is now calculated directly from the same `cameraYaw` and `cameraPitch` used to aim the camera. That shared vector drives both the camera aim and W/S movement, including its vertical Y component. A/D remain horizontal strafing.
 - Mouse input remains pointer-lock relative motion; `movementY` is subtracted from pitch so upward mouse movement raises the view. The centre dot remains fixed.
 - Main source commit: a2fdb4447e8a0ea57d482a03f38a092d14a602ff. Source-level replacement verified; live browser behaviour and deployment have not been independently tested.
+
+
+## Revert experimental movement-direction calculation (2026-12-31)
+- User reported that all movement directions became incorrect after the experimental change that calculated WASD direction directly from yaw/pitch. Reverted that experimental movement vector to the prior `camera.getWorldDirection(movementForward)` implementation while retaining the vertical Y velocity calculation and fixed-centre dot / mouse pitch input.
+- Main source commit: d906a44398708e6a23edd17d36412f8256f612ed. Source-level rollback verified; live browser behaviour not independently tested. Further diagnosis should isolate mouse-look orientation from movement axes rather than change both together.
