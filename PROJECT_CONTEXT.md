@@ -640,3 +640,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Earth finale environment choice (2026-12-31)
 - User selected option B for the post-landing mountain scene: a high rocky mountain above the clouds, with a night sky.
 - Preserve the agreed first-person seated eye-level viewpoint; do not show a character body. The sky should clearly read as nighttime and be filled with stars. This is a design decision only; no code or assets have been implemented.
+
+## Earth finale animation production approach (2026-12-31)
+- User asked whether they need to supply the animated scene or whether it will be created. Decision: build the finale directly in the existing Three.js website using procedural scene elements and animation; no user-supplied pre-rendered animation is required.
+- Planned procedural sequence remains: cinematic descent toward Earth with atmospheric/cloud pass and sound design; controlled landing with camera shake and dust; first-person seated viewpoint on a rocky mountain above clouds beneath a clearly nighttime, star-filled sky; then the user's personal voice with two caption lines at a time.
+- No implementation has started. Sound assets and the user's Earth voice recording may still need to be supplied or selected later; the visual animation itself can be authored in the site.
