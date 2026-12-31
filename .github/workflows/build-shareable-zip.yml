@@ -2,12 +2,10 @@ name: Build shareable website ZIP
 on:
   push:
     branches: [main]
-    paths:
-      - ".github/workflows/build-shareable-zip.yml"
   workflow_dispatch:
 permissions:
   contents: read
-actions: read
+  actions: read
 jobs:
   package:
     runs-on: ubuntu-latest
