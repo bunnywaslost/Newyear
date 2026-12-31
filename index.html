@@ -228,8 +228,9 @@ document.querySelector('#viewStatus').textContent='Third-person view';
 
 const MOON_ORBIT_RADIUS=9.9;const moonOrbitPoints=[];for(let k=0;k<=100;k++){const a=k/100*Math.PI*2;moonOrbitPoints.push(new THREE.Vector3(Math.cos(a)*MOON_ORBIT_RADIUS,Math.sin(a)*1.1,Math.sin(a)*MOON_ORBIT_RADIUS))}const moonOrbit=new THREE.Line(new THREE.BufferGeometry().setFromPoints(moonOrbitPoints),new THREE.LineBasicMaterial({color:0xc4c8d8,transparent:true,opacity:.28}));scene.add(moonOrbit);
 function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2))}addEventListener('resize',resize);
-const accessRange=o=>Math.max(18,o.bodyRadius+(o.data[0]==='Saturn'?20:12));
-function isPlanetAccessible(o){return explorer.position.distanceTo(o.group.position)<=accessRange(o)}
+const accessRange=o=>Math.max(34,o.bodyRadius+(o.data[0]==='Saturn'?30:26));
+function planetInteractionDistance(o){return Math.min(explorer.position.distanceTo(o.group.position),camera.position.distanceTo(o.group.position))}
+function isPlanetAccessible(o){return planetInteractionDistance(o)<=accessRange(o)}
 function raycastPlanetAt(e,accessibleOnly=true){const rect=canvas.getBoundingClientRect();pointer.x=(e.clientX-rect.left)/rect.width*2-1;pointer.y=-(e.clientY-rect.top)/rect.height*2+1;raycaster.setFromCamera(pointer,camera);const candidates=accessibleOnly?objects.filter(isPlanetAccessible):objects;const hits=raycaster.intersectObjects(candidates.map(o=>o.mesh));return hits.length?candidates.find(o=>o.mesh===hits[0].object):null}
 let hoveredPlanet=null,hoverPointer=null;
 function updatePlanetHover(e){if(window.matchMedia('(pointer:coarse)').matches)return;if(e)hoverPointer={clientX:e.clientX,clientY:e.clientY};if(!hoverPointer)return;const next=raycastPlanetAt(hoverPointer,true);if(next===hoveredPlanet)return;if(hoveredPlanet)hoveredPlanet.hoverGlow.visible=false;hoveredPlanet=next;if(hoveredPlanet)hoveredPlanet.hoverGlow.visible=true;canvas.style.cursor=hoveredPlanet?'pointer':'default'}
