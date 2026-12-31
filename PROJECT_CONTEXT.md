@@ -654,3 +654,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Important limitations: cloud layers are procedural volumetric-style approximations rather than a full ray-marched volumetric renderer; Earth map is a procedural stylised texture, not a satellite-derived high-resolution map; external HDRI loading depends on network/CORS availability. This is a first visual prototype, not yet browser-tested. Do not claim the animation or effects are verified until the user opens it on their device.
 - Preview URL after GitHub Pages deploys: `https://bunnywaslost.github.io/Newyear/earth-preview.html`.
 - Next: user should open the standalone preview, tap Earth, and report visual/animation issues. Refine this separate page before integrating any agreed finale elements into the main site.
+
+- Preview refinement: fixed reversed GLSL vignette smoothstep edges and added a brief controlled camera-impact vibration near the end of the descent. Commit: `4e2b498be5f7d9acf7a802e2bc9d266b4e73daa9`.
