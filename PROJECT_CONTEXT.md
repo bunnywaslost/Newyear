@@ -1099,3 +1099,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Connected a Web Audio analyser to the active planet narration track. The wave responds to the live audio waveform, and each caption-chunk change triggers a brief visual beat accent. It returns to a low resting line when narration ends.
 - Kept existing caption wording/timing, narration audio/reverb, gift cue, card layout controls, planet visuals, camera and movement logic unchanged.
 - Main source commit: 79693cf49fa0626eccc43b4c6b3915e6eafe3011. Source-level replacements verified; live browser playback and visual rendering have not been independently tested.
+
+
+## Diagnose persistent main-site loading overlay (2026-12-31)
+- User reported that the updated loading-screen design is visible, but the site never proceeds to the interactive universe. This indicates the page HTML/CSS is arriving, while the module startup is likely failing before the existing loading-overlay dismissal.
+- Added early, non-module global handlers for JavaScript errors and unhandled promise rejections. If startup fails, the loading overlay now displays the error label and a truncated stack/message, plus a Refresh button, rather than remaining indefinitely on the decorative loading message.
+- Main source commit: 863464ee276cad44029898d40092bab3e36eafd9.
+- This is a diagnostic step, not yet the underlying startup fix. The next required evidence is the error text displayed on the loading screen after deployment.
