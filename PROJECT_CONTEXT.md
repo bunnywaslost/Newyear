@@ -866,3 +866,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Converted all 10 planet caption dialogue arrays in `assets/captions/planet-messages.json` to Roman/Latin script. Main `index.html` already loads this shared JSON and renders its animated 2–3-word caption chunks using `KasturiCaptions`; no main-site layout or font changes were needed.
 - Updated only the caption test area in `earth-preview.html`: added an automatically looping experimental Roman-Marathi sample caption before the crash, retained the same `KasturiCaptions` font, increased preview text size to 27–40px on desktop and 25–31px on mobile, and added a small experimental label. The sample is hidden when the final uploaded night-scene iframe takes over.
 - Caption JSON commit: b21c393b89d3bd951c02278629af33ae7488aaeb. Preview commit: 20e98402668d0e69adac96ee5d0e941dfd5ca076. Source changes checked; visual rendering and live deployment not independently tested.
+
+
+## Personal message caption in Earth preview (2026-12-31)
+- Replaced the experimental placeholder caption in `earth-preview.html` with the user's exact message, displayed in the existing animated 2–3-word caption style and Pixel Game font: “Hey Kastu, kay kartes, kashi ahes? Jevlis ka?”
+- The change is limited to the standalone Earth preview; the main `index.html`, planet dialogue captions, font styling, and post-crash scene are unchanged.
+- Preview source commit: 4776560b4fab45d416e323f3d698c951f9aad6c7. Source replacement checked; live visual rendering and GitHub Pages deployment have not been independently verified.
