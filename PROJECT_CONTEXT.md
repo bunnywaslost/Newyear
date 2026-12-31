@@ -629,3 +629,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The captions are sourced from `assets/captions/planet-messages.json`, containing only the exact user-provided dialogue lines.
 - Source commits are complete, but no live browser/audio playback test has been performed. After GitHub Pages deploys, test one short and one long narration on mobile and desktop; report missing audio, captions, or timing drift. Do not describe timing as exact until reviewed.
 
+## Earth finale concept discussion (2026-12-31; proposed, not yet implemented)
+- User clarified the intended Earth finale: after visiting all other planets, selecting/reaching Earth triggers a cinematic crash/descent towards Earth with sound effects; after landing, the camera settles into a first-person view of sitting on a mountain and gazing at a sky full of stars; then the user's personal voice message plays while captions appear two lines at a time.
+- Proposed sequence for discussion: Earth unlock → fast atmospheric descent with growing wind/re-entry audio and camera vibration → controlled landing impact with brief camera shake/dust/debris → settle into a seated eye-level mountain view → short quiet pause → personal voice narration with two-line caption pairs changing in sync.
+- Design guidance discussed: make it a dramatic controlled landing rather than destructive explosion; fade/duck music under the personal voice; use subtle star movement and gentle caption fades; do not reintroduce a visible character.
+- This is a design proposal only. No finale code, terrain, landing animation, sound effects, first-person camera transition, personal voice audio, or two-line caption timing has been implemented. The user is still discussing the animation before implementation.
+- Existing exploration remains third-person-only. The finale may temporarily switch to a first-person seated camera without restoring the character model.
+
