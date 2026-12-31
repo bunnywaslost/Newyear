@@ -67,9 +67,28 @@ html.narration-open,html.narration-open body,html.narration-open canvas,html.nar
 <div class="inventory-slot" data-planet="Mars" style="--gift-color:#f07870" title="Courage Star"><span class="slot-icon">✦</span></div><div class="inventory-slot" data-planet="Mercury" style="--gift-color:#f2ce66" title="Sunflower"><span class="slot-icon">✿</span></div><div class="inventory-slot" data-planet="Venus" style="--gift-color:#f18aa9" title="Rose"><span class="slot-icon">❀</span></div><div class="inventory-slot" data-planet="Jupiter" style="--gift-color:#9ebaff" title="Starlight Shield"><span class="slot-icon">⬡</span></div><div class="inventory-slot" data-planet="Neptune" style="--gift-color:#75d9d2" title="Dream Pearl"><span class="slot-icon">◉</span></div><div class="inventory-slot" data-planet="Saturn" style="--gift-color:#e6c77e" title="Ring of Time"><span class="slot-icon">◌</span></div><div class="inventory-slot" data-planet="Pluto" style="--gift-color:#c4a4e8" title="Little Star"><span class="slot-icon">★</span></div><div class="inventory-slot" data-planet="Moon" style="--gift-color:#d4e0ef" title="Moonstone"><span class="slot-icon">◐</span></div><div class="inventory-slot" data-planet="Sun" style="--gift-color:#ffad52" title="Golden Sunbeam"><span class="slot-icon">☀</span></div><div class="inventory-slot" data-planet="Uranus" style="--gift-color:#83d9df" title="Shooting Star"><span class="slot-icon">☄</span></div></div></aside>
 
 <div id="earthCrashFade" aria-hidden="true"></div><div id="earthFinale" aria-label="Earth cinematic finale"><iframe id="earthFinaleFrame" title="Earth cinematic descent and mountain night finale" allow="autoplay; fullscreen" loading="eager"></iframe><button id="returnToSpace" type="button" hidden>Return to Space</button></div>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
-import * as THREE from 'three';
+let THREE;
+try{
+ THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+}catch(primaryError){
+ console.warn('Primary Three.js CDN failed; trying fallback CDN.',primaryError);
+ try{
+  THREE=await import('https://unpkg.com/three@0.160.0/build/three.module.js');
+ }catch(fallbackError){
+  console.error('Three.js could not be loaded from either CDN.',fallbackError);
+  const loading=document.querySelector('#loading');
+  if(loading){
+   const message=loading.querySelector('.loadtext');
+   if(message)message.textContent='The universe could not start. Check your connection and refresh this page.';
+   const retry=document.createElement('button');
+   retry.type='button';retry.textContent='Refresh';retry.style.cssText='margin-top:18px;padding:10px 22px;border:1px solid #e7cb8a;border-radius:24px;background:#111a31;color:#fff0cb;cursor:pointer';
+   retry.addEventListener('click',()=>location.reload());
+   loading.appendChild(retry);
+  }
+  throw fallbackError;
+ }
+}
 const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.00055);
