@@ -808,3 +808,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` to load the corresponding NASA 3D Resources surface maps where available and Solar System Scope maps for the Sun, Mercury and Uranus. Maps are applied as equirectangular textures inside the existing custom planet shaders; the current procedural shading/detail remains blended in and remains the fallback if a remote map fails.
 - Preserved the existing scene-light objects and intensities, Sun corona/glow/shafts, nebula and starfield, Saturn ring treatment, planet scale/orbits, camera and movement, proximity-gated click/hover interaction, HUD, captions and narration. The separate `planet-preview.html` remains unchanged.
 - Main-site source commit: ca56d63d70c66dfbb157e9ae6823278c56eba30e. Texture loading and shader wiring were checked in source; no live browser/WebGL test or deployed Pages verification has been performed. Verify map loading/CORS and visual brightness after GitHub Pages publishes.
+
+
+## Moon brightness and keyboard sprint (2026-12-31)
+- Adjusted only the Moon's material response: its mapped surface is gently lifted with a Moon-only gamma/brightness correction and a slightly higher material ambient floor. No scene light objects or light intensities were changed; other bodies keep their previous material response.
+- Added keyboard sprint: holding Shift while pressing W/A/S/D raises movement speed from 8.5 to 13.5 units/second (about 1.6×). Releasing Shift returns to normal speed. Existing movement smoothing, direction, collision handling and mobile controls are unchanged.
+- Source commit: d9dc7f549ae10ba744c4b8df815a721567a864d7. Changes checked in source; live browser/WebGL behaviour not independently tested.
