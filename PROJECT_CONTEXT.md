@@ -942,3 +942,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Changed only the focus-camera side: the direction vector is now inverted so the camera deliberately moves to the opposite side of the selected planet, while still looking directly at it and tracking its orbital position. This is a diagnostic orientation test, not a final camera redesign. No character model added.
 - Source commit: 447e919033512d2c3ebfafc34ad7b3ee68f84001. Source-level replacement verified; visual behaviour must be checked in browser.
 
+
+
+## Correct planet focus side and keep third-person camera as the only view (2026-12-31)
+- User reported that selecting a planet still sent the camera to the far/opposite side, and returning to exploration pulled/threw the camera around.
+- Corrected the focus direction: the cinematic camera now remains on the same side of the selected planet as the current exploration camera, rather than using the inverted direction that moved it to the opposite side.
+- Added a 0.7-second eased camera return when “Explore the Rest Universe” is clicked. It transitions from the planet conversation framing back to the existing third-person follow-camera position instead of abruptly snapping.
+- Removed the redundant “Third-person view” status label and its styling. There is no view-mode switch; the existing third-person follow camera remains the default and only exploration camera. No character model added.
+- Main source commits: 62468e274816c64ee3525f6b502e3c4b3687a2da and 523b8e33ce37ffd86cbc89c7e3ff08eeb2665494. Source-level changes checked; live camera behaviour and GitHub Pages deployment have not been independently browser-tested.
