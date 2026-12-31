@@ -125,12 +125,12 @@ float snoise(vec3 v){
  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));
 }`;
 const sphereVertexShader=`
-varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;
-void main(){vObj=position;vec4 world=modelMatrix*vec4(position,1.0);vWorld=world.xyz;vNormalW=normalize(mat3(modelMatrix)*normal);vViewW=cameraPosition-world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}
+varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;varying vec2 vUv;
+void main(){vUv=uv;vObj=position;vec4 world=modelMatrix*vec4(position,1.0);vWorld=world.xyz;vNormalW=normalize(mat3(modelMatrix)*normal);vViewW=cameraPosition-world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}
 `;
 const planetFragmentShader=`
-uniform vec3 uBase;uniform float uKind;uniform float uTime;uniform float uRadius;
-varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;
+uniform vec3 uBase;uniform float uKind;uniform float uTime;uniform float uRadius;uniform sampler2D uMap;uniform float uHasMap;
+varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;varying vec2 vUv;
 ${simplexGLSL}
 void main(){
  vec3 p=normalize(vObj)*3.15;float n1=snoise(p*1.35);float n2=snoise(p*3.2+vec3(2.4,0.7,1.8));float n3=snoise(p*8.0+vec3(uTime*.025,0.0,uTime*.018));
@@ -150,6 +150,7 @@ void main(){
  }else{
    float clouds=snoise(p*vec3(4.0,1.5,4.0)+vec3(uTime*.012,0.0,uTime*.008));float wisps=snoise(p*vec3(10.0,2.0,10.0));base*=.88+clouds*.19+wisps*.07;relief=clouds*.1;
  }
+ base=mix(base,texture2D(uMap,vUv).rgb,uHasMap*.96);
  vec3 N=normalize(vNormalW);vec3 V=normalize(vViewW);vec3 L=normalize(-vWorld);float diffuse=max(dot(N,L),0.0);
  vec3 grad=vec3(snoise(p+vec3(.012,0.0,0.0))-snoise(p-vec3(.012,0.0,0.0)),snoise(p+vec3(0.0,.012,0.0))-snoise(p-vec3(0.0,.012,0.0)),snoise(p+vec3(0.0,0.0,.012))-snoise(p-vec3(0.0,0.0,.012)));
  N=normalize(N-grad*(.10+abs(relief)*.16));
@@ -160,7 +161,7 @@ void main(){
 }
 `;
 const sunFragmentShader=`
-uniform float uTime;varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;
+uniform float uTime;uniform sampler2D uMap;uniform float uHasMap;varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;varying vec2 vUv;
 ${simplexGLSL}
 void main(){
  vec3 p=normalize(vObj)*4.0;
@@ -172,7 +173,7 @@ void main(){
  float mu=max(dot(normalize(vNormalW),normalize(vViewW)),0.0);
  float limb=.58+.42*sqrt(mu);
  vec3 hot=vec3(1.0,.69,.28);vec3 bright=vec3(1.0,.88,.52);vec3 dark=vec3(.62,.16,.035);
- vec3 col=mix(hot,bright,.42+gran*.24+cells*.10);col=mix(col,dark,spots*.88);col*=limb;
+ vec3 col=mix(hot,bright,.42+gran*.24+cells*.10);col=mix(col,dark,spots*.88);col=mix(col,texture2D(uMap,vUv).rgb,uHasMap*.78);col*=limb;
  gl_FragColor=vec4(col,1.0);
 }
 `;
@@ -197,9 +198,10 @@ function makePlanetNameTag(name,radius){
  tag.renderOrder=3;return tag;
 }
 
+const neutralMap=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);neutralMap.colorSpace=THREE.SRGBColorSpace;neutralMap.needsUpdate=true;
 function makePlanet(data,i){const [name,type,gift,msg,color,baseRadius]=data;const r=baseRadius*BODY_SCALE;const group=new THREE.Group();
  const kind=['Mercury','Moon','Mars','Pluto'].includes(name)?0:name==='Earth'?1:['Jupiter','Saturn','Uranus','Neptune'].includes(name)?2:3;
- const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
+ const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uMap:{value:neutralMap},uHasMap:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r},uMap:{value:neutralMap},uHasMap:{value:0}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,128,96),mat);group.add(mesh);
  group.add(makePlanetNameTag(name,r));
  if(name==='Sun'){group.add(sunGlowSprite(r));}
@@ -221,6 +223,11 @@ function makePlanet(data,i){const [name,type,gift,msg,color,baseRadius]=data;con
  if(spec)makeOrbit(name,spec[0]);
 }
 bodies.forEach(makePlanet);
+
+// Realistic equirectangular surface maps. Existing scene lights and all light effects remain unchanged.
+const surfaceMaps={Sun:'https://www.solarsystemscope.com/textures/download/2k_sun.jpg',Mercury:'https://www.solarsystemscope.com/textures/download/2k_mercury.jpg',Venus:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Venus/Venus.jpg',Earth:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Earth%20(A)/Earth%20(A).jpg',Moon:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Moon/Moon.jpg',Mars:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Mars/Mars.jpg',Jupiter:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Jupiter/Jupiter.jpg',Saturn:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Saturn/Saturn.jpg',Uranus:'https://www.solarsystemscope.com/textures/download/2k_uranus.jpg',Neptune:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Neptune/Neptune.jpg',Pluto:'https://raw.githubusercontent.com/nasa/NASA-3D-Resources/master/Images%20and%20Textures/Pluto/Pluto.jpg'};
+const surfaceTextureLoader=new THREE.TextureLoader();surfaceTextureLoader.setCrossOrigin('anonymous');
+for(const body of objects){const url=surfaceMaps[body.data[0]];if(!url)continue;surfaceTextureLoader.load(url,texture=>{texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);body.mesh.material.uniforms.uMap.value=texture;body.mesh.material.uniforms.uHasMap.value=1;},undefined,error=>console.warn('Surface map unavailable for '+body.data[0]+'; retaining procedural surface.',error));}
 
 // Invisible exploration target: preserves third-person movement and camera-follow behaviour.
 const explorer=new THREE.Group();
