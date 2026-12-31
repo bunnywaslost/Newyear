@@ -636,3 +636,7 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - This is a design proposal only. No finale code, terrain, landing animation, sound effects, first-person camera transition, personal voice audio, or two-line caption timing has been implemented. The user is still discussing the animation before implementation.
 - Existing exploration remains third-person-only. The finale may temporarily switch to a first-person seated camera without restoring the character model.
 
+
+## Earth finale environment choice (2026-12-31)
+- User selected option B for the post-landing mountain scene: a high rocky mountain above the clouds, with a night sky.
+- Preserve the agreed first-person seated eye-level viewpoint; do not show a character body. The sky should clearly read as nighttime and be filled with stars. This is a design decision only; no code or assets have been implemented.
