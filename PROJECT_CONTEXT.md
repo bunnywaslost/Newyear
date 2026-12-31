@@ -1162,3 +1162,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added two-finger trackpad scroll camera look: vertical scroll tilts the camera and horizontal scroll rotates it. Ctrl + two-finger scroll retains a zoom gesture. Existing mouse pointer-lock look and mobile touch controls remain intact.
 - Desktop tap/click without pointer lock now selects the planet at the centre aim point; no pointer-lock dependency for trackpad-only use.
 - Source-level event-handler checks passed; actual device gesture behaviour still needs testing on Kasturi's laptop/browser. If the touchpad driver emits different gestures, adjust based on her device feedback.
+
+## Restore free mouse-look without click-and-drag (2027-01-01)
+- Removed the recently added desktop click-and-drag camera control, which required holding the left mouse button while moving and changed the earlier interaction.
+- Restored the previous pointer-lock flow: click the canvas once to capture the pointer, then move the mouse normally without holding any button. A click while pointer lock is already active still selects the planet at the centre aim point.
+- Kept the existing pointer-lock mouse sensitivity and vertical direction, keyboard flight, touchpad wheel gestures, planet focus, and other scene behaviour unchanged.
+- Source-level checks only; actual browser pointer-lock behaviour should be confirmed on the target laptop/browser.
