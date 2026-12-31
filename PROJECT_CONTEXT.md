@@ -987,3 +987,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Rotated the first-person camera's initial yaw 180 degrees to the left from its previous starting direction.
 - Fixed the mobile movement pad's vertical axis: pushing the left movement stick upward now moves forward rather than backward. Kept the right look/fly pad's vertical ascent control unchanged.
 - Main source commit: 120814be141d05143fb919a6e20f53ca9928b86b. Source-level replacements checked; live touch-device behaviour has not been independently tested.
+
+
+## Make laptop WASD movement follow full camera direction (2026-12-31)
+- User clarified the site is for laptop use. The previous movement code flattened the camera-forward vector to the horizontal plane, preventing W/S movement from following vertical look direction.
+- Removed that flattening: W/S now move along the full 3D camera forward/back vector, so looking up and pressing W ascends, and looking down and pressing W descends. A/D remain horizontal strafing perpendicular to the view. Desktop mouse vertical-look handling is unchanged: moving the mouse upward raises camera pitch.
+- Main source commit: 901f6056abe70f7e06b31e9f9104849622dc851f. Source-level replacement checked; live browser movement has not been independently tested.
