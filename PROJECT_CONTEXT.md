@@ -969,3 +969,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Keep selected planet visible above narration card (2026-12-31)
 - User reported that with the camera frozen, the selected planet disappeared behind the narration card. Kept camera position and quaternion fixed, but now project the selected planet to the upper-middle screen area at the same camera depth when focus begins, then hold that screen-space position throughout the narration. This keeps the planet visible above the lower-centre card without rotating or translating the camera. The selected planet returns to normal orbital updates after leaving the conversation.
 - Main source commit: 2b3fc1aa311035b59bc1ee275b002713a938871a. Source-level replacement verified; live browser/WebGL rendering and GitHub Pages deployment have not been independently tested.
+
+
+## Restore cinematic planet zoom and immediate narration (2026-12-31)
+- Replaced the artificial screen-space planet relocation with a smooth 0.95-second dolly-in toward the selected planet. The planet remains in its real 3D world position, its orbital movement pauses during the conversation, and its mesh continues rotating behind the card. The camera eases forward and gently aims at the selected body; it does not jump to the opposite side or teleport the planet.
+- Narration now starts directly in the selection click handler while the zoom runs; the card appears when the zoom completes. Caption timing remains tied to audio playback. Locked Earth guidance remains silent.
+- Main source commit: 039839ff0397d5214474c5c17123c0adc8e3166a. Verified the source replacements and control flow only; live browser camera framing, audio autoplay and GPU performance have not been independently tested.
