@@ -349,14 +349,9 @@ function updateExplorer(dt){
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
  cameraYaw+=lookX*2.2*cameraSensitivity*dt;
  const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-1.8,28);
- // Use the exact yaw/pitch that the fixed centre aim point represents.
- // Mouse-up raises cameraPitch, so the same positive Y direction drives W upward.
- const viewDirection=new THREE.Vector3(
-  Math.sin(cameraYaw)*Math.cos(cameraPitch),
-  Math.sin(cameraPitch),
-  -Math.cos(cameraYaw)*Math.cos(cameraPitch)
- ).normalize();
- movementForward.copy(viewDirection);
+ // Read the camera's current forward direction for WASD movement.
+ camera.getWorldDirection(movementForward);
+ movementForward.normalize();
  // Strafe remains perpendicular to the view on the horizontal plane.
  movementRight.set(-movementForward.z,0,movementForward.x).normalize();
  const moveSpeed=heldKeys.has('shift')?35:8.5;const tx=(movementRight.x*ix+movementForward.x*iy)*moveSpeed,tz=(movementRight.z*ix+movementForward.z*iy)*moveSpeed,ty=movementForward.y*iy*moveSpeed,blend=1-Math.exp(-7*dt);
@@ -365,6 +360,7 @@ function updateExplorer(dt){
  const follow=1-Math.exp(-12*dt);
  // Keep the camera lens at the explorer's eye position; yaw and pitch control where those eyes look.
  const eyePosition=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
+ const viewDirection=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch));
  cameraAim.position.copy(eyePosition);cameraAim.lookAt(eyePosition.clone().add(viewDirection));
  if(cameraReturn){cameraReturn.elapsed=Math.min(cameraReturn.duration,cameraReturn.elapsed+dt);const p=cameraReturn.elapsed/cameraReturn.duration,eased=1-Math.pow(1-p,3);camera.position.lerpVectors(cameraReturn.startPosition,eyePosition,eased);camera.quaternion.slerpQuaternions(cameraReturn.startQuaternion,cameraAim.quaternion,eased);if(cameraReturn.elapsed>=cameraReturn.duration)cameraReturn=null;}
  else{camera.position.lerp(eyePosition,follow);camera.quaternion.slerp(cameraAim.quaternion,follow);}
