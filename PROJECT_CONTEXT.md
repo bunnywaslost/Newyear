@@ -668,3 +668,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported that the standalone preview displayed no animation. Inspection of `earth-preview.html` found that the render loop referenced three undefined identifiers (`starLayers`, `shaftUniforms`, and `distantBeamMaterial`) left over from an earlier effect experiment. This caused a JavaScript `ReferenceError` on the first animation frame and stopped all rendering/interaction.
 - Removed those stale references from the animation loop while retaining the active cloud shader time and color-grading updates. Commit: `30a41c44980fc7d4b681c94fa54eb6640bb23150`.
 - This is a source-level fix only; browser execution and the full click-to-descent sequence have not yet been independently verified. User should hard-refresh the standalone preview and test tapping directly on the Earth.
+
+
+## Above the Clouds: Night environment upgrade (2026-12-31)
+- User requested a deeper, more atmospheric procedural mountain-night scene in the standalone `earth-preview.html`, while preserving the existing camera framing, HUD text, and the “TAP EARTH TO BEGIN THE DESCENT” click interaction.
+- Replaced the flat ridge shapes with four dense procedural terrain layers (foreground, near ridge, mid-range and distant peaks), using deterministic seeded fBm/noise, computed vertex normals, vertex-colour rock/snow variation, moonlit directional lighting and exponential distance fog.
+- Rebuilt the bottom-left boulder as a displaced faceted icosphere with procedural rock texture/bump detail and a dark contact-shadow disc.
+- Added a small ridge village of low-poly cabins with warm emissive windows, point lights and gentle breathing flicker; added thin animated procedural valley-mist sheets.
+- Added a vertical indigo-to-near-black sky dome with faint procedural nebula/Milky-Way banding, three star-depth layers with varied colour/size and subtle twinkle, a multi-stop moon halo and faint horizon haze.
+- Added tweakable controls in the `ENV` object inside `earth-preview.html`: `terrainSeed`, `fogDensity`, `villageCount`, `warmGlowIntensity`, and `starCount`.
+- Preserved the existing camera positions/look targets, HUD elements, Earth raycast click-to-start interaction, and descent/reveal phase timings. The changes are isolated to the environment revealed after descent.
+- Commits: environment upgrade `95704feaa8c6a61b475b7d63563ba12e6c7c99af`; follow-up ensuring village-light and star animation continues after reveal `3a8d5589e43122ccaa538a05413d304c0e218f01`.
+- Source-level changes only. No live browser or GPU test has been performed; check the preview after GitHub Pages deploys, especially mobile performance, terrain silhouette, cabin visibility and shader compilation.
