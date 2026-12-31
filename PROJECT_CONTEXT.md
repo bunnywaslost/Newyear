@@ -1030,3 +1030,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Increased the main planet-dialogue caption font from 20–27px to 28–36px, widened the narration panel from 560px to 640px, and increased caption vertical space so the larger animated 2–3-word chunks remain comfortably readable on laptop screens. Preserved the Pixel Game font, caption wording, chunk animation/timing, audio, camera and movement controls.
 - Main source commit: 89585c76d4001adc0bd5502859c748e9c03f78d1.
 - Source CSS replacement verified; no live browser visual test or GitHub Pages deployment confirmation.
+
+
+## Integrate Earth cinematic finale into the main experience (2026-12-31)
+- Connected the unlocked Earth selection in `index.html` to the existing standalone `earth-preview.html` cinematic. Earth remains locked until all ten non-Earth bodies are discovered; the existing Earth focus/dolly and 180-degree camera turn run first, then a full-screen finale overlay loads the Earth scene.
+- Added an `autostart=1` query mode to the preview so it begins its Earth descent automatically when opened inside the overlay, without requiring a second click. The preview then performs its existing atmospheric descent and reveals the above-the-clouds starry mountain night scene.
+- The main solar-system page and all movement/mouse-look code remain unchanged apart from the Earth-selection handoff. The finale is a one-way ending in this implementation; returning to the universe/reset behaviour has not been added.
+- The existing preview caption remains the personal Romanized line `Hey Kastu, kay kartes, kashi ahes? Jevlis ka?`; no Earth voice recording or synced audio is present, so this integration does not add spoken narration or claim audio synchronization.
+- Main source commit: 1f2bbfa145e6bd40685e346cf01d176810bcbef4. Preview source commit: 425ba1eb6745c545c1f14f64329ba6c6f8c5f8a2. Source-level insertion checks passed; no live browser, iframe autoplay, shader, or GPU test has been performed.
