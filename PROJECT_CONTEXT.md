@@ -879,3 +879,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The caption is rendered as a parent-page overlay above the full-screen scene iframe (z-index 31 above iframe z-index 30), using the existing Pixel Game font and animated 2–3-word chunks. The experimental label stays hidden; the message remains visible over the night scene.
 - Only `earth-preview.html` changed; the night-scene asset and main site remain untouched.
 - Preview source commit: 3abc63b21820c87b90dc46cbc738b7cffce14275. Source wiring checked; live browser timing/overlay rendering and GitHub Pages deployment have not been independently verified.
+
+
+## Main-site cinematic planet visits and gift collection (2026-12-31)
+- Reframed the initial explorer spawn far outside the solar-system centre (z=520) with a wide opening camera view intended to show the planetary family at first glance. WASD forward movement now advances toward the system; sprint remains Shift + WASD at 20 units/second, normal speed 8.5.
+- Selecting an accessible planet exits pointer lock, reveals the cursor and runs a 1.15-second camera-focus transition to centre the planet. The narration card appears after the transition; movement is paused while the planet speaks.
+- Simplified the card to the centred planet name, prominent animated caption area, Play Again, Volume On/Off and “Explore the Rest Universe”. The return control stays hidden until the narration completes once (except the locked-Earth guidance message).
+- Captions follow audio progress using weighted 2–3-word chunks and frequent playback-time updates. On audio completion the caption becomes “HAPPY NEW YEAR” and remains until replay. Timing is duration-proportional; no word-level timestamp data exists yet.
+- Added a light Web Audio echo path (85 ms delay, low feedback and quiet wet mix), with a volume mute toggle and dry-audio fallback.
+- Added a persistent 5×2 colour-coded inventory for the ten non-Earth gifts. Each gift animates from the bottom of the screen into its matching slot when the final dialogue line begins; collection is stored locally and replay does not duplicate gifts.
+- Existing planet models, mapped textures, scene lights/intensities, orbit animation, proximity-gated interaction, caption source, camera sensitivity and separate preview pages are retained. Main source commit: da45489f5ec380a608640d19009edb0adf546319. Source wiring and replacement anchors checked; live browser/WebGL/audio testing and GitHub Pages deployment have not been independently verified.
