@@ -821,3 +821,11 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The setting applies to desktop pointer-lock mouse look, mobile touch-drag look, and the mobile look-stick yaw. The selected value is saved in local storage on the current device and restored on the next visit.
 - Increased Shift + W/A/S/D sprint speed from 13.5 to 20 world units/second. Normal movement remains 8.5 units/second; releasing Shift returns to normal.
 - Main source commit: 7a686be0321cfd90b71aa56f977c4b9e639008d4. Source checks confirm the setting is wired to all three camera-look paths, persistence is present, and sprint is set to 20. No live browser or mobile-device test has been performed.
+
+
+## Loading screen startup fix (2026-12-31)
+- User reported the main site was stuck on the loading screen after the camera-sensitivity/sprint update.
+- Root cause found in the latest `index.html`: the sensitivity initialization had been inserted with the two literal characters `\\n` between JavaScript statements instead of an actual line break. This is an invalid JavaScript token and prevents the entire module from parsing, so scene initialization and the loading-screen dismissal never run.
+- Replaced that literal sequence with a real line break. No UI, visuals, sensitivity behaviour, movement speed, or controls were otherwise changed.
+- Remaining literal backslash-n sequences in the HTML source after this correction: 1 (checked; inspect separately if any are intentional string escapes).
+- Fix commit: 1e302a903e275eca0cd4c314e575c3132628f8b9. Source-level correction only; live browser rendering has not been independently tested.
