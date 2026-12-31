@@ -904,3 +904,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Increase sprint travel speed (2026-12-31)
 - Increased Shift + WASD sprint speed from 20 to 35 world units/second (+75%) to make interplanet travel faster. Normal movement remains 8.5 units/second; camera sensitivity and other movement behaviour are unchanged.
 - Main source commit: 1f0fdad5f50d2fd85c724fe341c3a5fc219b88ed. Source speed value verified; actual planet-to-planet travel duration varies with planetary orbital positions and has not been measured in a live browser.
+
+
+## Saturn-orbit opening position and Sun-facing camera (2026-12-31)
+- Replaced the previous fixed opening spawn with a position on Saturn's orbital radius, calculated on the side opposite Saturn's current orbital phase so Saturn begins far from the explorer.
+- Set the initial camera yaw toward the Sun and positioned/oriented the camera immediately at the intended third-person follow offset, avoiding an initial frame pointed in the old direction.
+- Planetary orbits, Saturn's orbit, scene lighting, movement/sprint, sensitivity, collision, proximity gating, planet interactions, narration, inventory and separate preview pages are unchanged.
+- Main source commit: dd2a30cab95dbca588138603a9a622b63275058e. Source coordinates and camera initialization were checked; no live browser framing test or GitHub Pages deployment confirmation has been performed.
