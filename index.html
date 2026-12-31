@@ -250,7 +250,10 @@ for(const body of objects){const url=surfaceMaps[body.data[0]];if(!url)continue;
 // Invisible exploration target: preserves third-person movement and camera-follow behaviour.
 const explorer=new THREE.Group();
 explorer.name='Third-person camera target';
-explorer.position.set(0,-1.8,290);
+const saturnStart=objects.find(o=>o.data[0]==='Saturn');
+const startOrbitAngle=(saturnStart?.phase||5.1)+Math.PI;
+const startOrbitRadius=saturnStart?.radius||128*ORBIT_SCALE;
+explorer.position.set(Math.cos(startOrbitAngle)*startOrbitRadius,Math.sin(startOrbitAngle)*startOrbitRadius*(saturnStart?.tilt||.08),Math.sin(startOrbitAngle)*startOrbitRadius);
 scene.add(explorer);
 const frameClock=new THREE.Clock();
 document.querySelector('#viewStatus').textContent='Third-person view';
@@ -293,7 +296,11 @@ const hint=document.querySelector('#controlHint');
 const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Move closer to a planet to interact · Right: look / fly · Pinch: zoom':'Move close to a planet to interact · Hover for a white glow · WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
-let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.08,cameraDistance=52;
+let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=Math.atan2(-explorer.position.x,explorer.position.z),cameraPitch=.08,cameraDistance=52;
+const initialCameraTarget=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
+camera.position.set(explorer.position.x-Math.sin(cameraYaw)*cameraDistance*Math.cos(cameraPitch),initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*cameraDistance*Math.cos(cameraPitch));
+camera.lookAt(initialCameraTarget);
+cameraAim.position.copy(camera.position);cameraAim.lookAt(initialCameraTarget);
 let cameraSensitivity=1;try{const savedSensitivity=Number(localStorage.getItem('kasturi-camera-sensitivity'));if(Number.isFinite(savedSensitivity)&&savedSensitivity>=.5&&savedSensitivity<=2.5)cameraSensitivity=savedSensitivity}catch(e){}
 const sensitivitySlider=document.querySelector('#cameraSensitivity'),sensitivityValue=document.querySelector('#cameraSensitivityValue'),settingsPanel=document.querySelector('#cameraSettings'),settingsToggle=document.querySelector('#cameraSettingsToggle');sensitivitySlider.value=String(cameraSensitivity);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';sensitivitySlider.addEventListener('input',()=>{cameraSensitivity=Number(sensitivitySlider.value);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';try{localStorage.setItem('kasturi-camera-sensitivity',String(cameraSensitivity))}catch(e){}});function setCameraSettings(open){settingsPanel.classList.toggle('show',open);settingsToggle.setAttribute('aria-expanded',String(open))}settingsToggle.addEventListener('click',()=>setCameraSettings(!settingsPanel.classList.contains('show')));document.querySelector('#cameraSettingsClose').addEventListener('click',()=>setCameraSettings(false));
 const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=20,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
