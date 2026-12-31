@@ -829,3 +829,6 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Replaced that literal sequence with a real line break. No UI, visuals, sensitivity behaviour, movement speed, or controls were otherwise changed.
 - Remaining literal backslash-n sequences in the HTML source after this correction: 1 (checked; inspect separately if any are intentional string escapes).
 - Fix commit: 1e302a903e275eca0cd4c314e575c3132628f8b9. Source-level correction only; live browser rendering has not been independently tested.
+
+- Follow-up verification found a second literal `\\n` separator in the same inserted initialization block; corrected it as well in the subsequent commit. The entire camera-sensitivity setup is now separated by real JavaScript line breaks.
+- Final source commit: a050c7cb26e6be00cb53c79f1371e97e9c455ded.
