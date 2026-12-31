@@ -749,3 +749,14 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Follow-up correction: fixed the Earth preview caption tokenizer to split on whitespace correctly (rather than a literal backslash-s sequence). Commit: `c431a6cb67d8a049a8a832e838b7ce9fd7231ec0`.
 
 - Caption grouping refinement: planet dialogue chunks are now kept to two or three words (when a sentence has a four-word remainder, it is split into 2+2 rather than 3+1). The standalone Earth preview now cycles through all words in its placeholder caption as sequential animated 2–3-word groups rather than showing only the first three. Commits: `4e1cee5e522970b8e8fe132c09c6e1a43b4832ea` and `99d95a416893d64da8df9b3acab3cd0fed5126d9`.
+
+
+## Planet accessibility regression fix (2026-12-31)
+- User reported that no planet was accessible after the proximity gate was introduced.
+- Diagnosis from source: the interaction threshold was only `max(18, bodyRadius + 12)` while the invisible explorer target starts at (0, -1.8, 55), and the visible camera starts at (0, 18, 68). At the initial scene position, even the nearby Venus was outside the original 18-unit threshold. The gate also measured only the invisible explorer target, which can differ substantially from the visible camera position.
+- Fixed `index.html`:
+  - Interaction now uses the nearer of the visible camera and invisible explorer target to calculate distance to each planet.
+  - Base interaction radius increased to 34 world units, with larger bodies receiving additional range (`bodyRadius + 26`; Saturn gets `bodyRadius + 30`).
+  - Click/tap and white hover glow still share the same proximity gate, so distant planets remain inaccessible.
+- Commit: `fe05266f1771884c23c99780b9a92c48f2b83c0c`.
+- Not yet live-browser tested. The initial camera position should now place Venus within interaction range; further planets become available as the user approaches them.
