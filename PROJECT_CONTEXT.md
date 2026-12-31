@@ -720,3 +720,18 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 
 ## Assets fonts directory (2026-12-31)
 - Created the `assets/fonts/` directory in the GitHub repository using an empty `.gitkeep` placeholder so Git tracks the otherwise-empty folder. Commit: `9b8357ee25f4e980f5ca084b4d43f9b039415eca`.
+
+
+## Caption presentation and proximity interaction update (2026-12-31)
+- User requested the uploaded font archive be used for all planet captions and the Earth personal message, captions to reveal in animated 2–3-word groups rather than a whole line at once, and planet selection to require getting close to the planet. Desktop hover should give a white glow only when the planet is within interaction range.
+- Located the uploaded archive in the repository at `assets/fonts/pixel-game.zip` (7,859,409 bytes). Browsers cannot use a ZIP as a font directly. Added `.github/workflows/extract-caption-fonts.yml` to extract supported font files into `assets/fonts/extracted/` and commit them. The workflow was triggered by the workflow-file commit and was still running at the time of this note; extracted font filenames/family have not yet been confirmed, so the actual font-face URL still needs to be wired after extraction.
+- Updated `index.html`:
+  - Caption presentation now creates animated word spans in groups of up to three words, with a short staggered pop/fade-in per word. The existing audio-time progress is used to advance through the groups; exact phoneme/word timing is not claimed.
+  - Added a custom font-family placeholder (`KasturiCaptions`) to the planet caption CSS so the extracted font can be connected once its actual file is known.
+  - Added a white additive outer glow for each planet, hidden by default.
+  - Added a proximity gate based on distance from the invisible explorer target to each planet. Click/tap raycasts now consider only planets inside their access range; Saturn gets a wider allowance for its rings.
+  - Desktop pointer hover checks the same proximity gate and shows the white glow/cursor only for an accessible planet. Mobile interaction remains tap-based, without a hover-only affordance.
+  - Updated control hints to tell the user to move close to a planet before interacting.
+- Updated `earth-preview.html` so the existing post-descent caption also appears in animated 2–3-word groups and uses the same `KasturiCaptions` font-family placeholder.
+- Commits: main interaction/caption update `d95fa7d3fa0bd2c9d1ef0d56c092208d9c646ba0`; Earth caption animation `408d8534bd8af39bb8686390c5ffd82538c980cb`; font extraction workflow `7a84d22cc28fa190267faaf74a9e80f865448e68`; caption word-splitting regex correction `6d9d820856c05ce770470635320a672f6b9c0f53`.
+- Source changes have not been browser-tested. Next: confirm the extraction workflow completes, wire the actual font file(s) to `@font-face` for both pages, then test proximity thresholds and word-group pacing on mobile and desktop.
