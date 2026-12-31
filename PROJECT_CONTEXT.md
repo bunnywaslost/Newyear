@@ -957,3 +957,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Third-person follow-camera and the existing eased return to exploration are retained. No view switch or character model is added.
 - Main source commit: bba58d602a3103a0a2e0c1a2a5da043f10213686.
 - Source-level replacement checked; live browser camera behaviour and GitHub Pages deployment have not been independently tested.
+
+
+## Freeze camera and selected body during planet entry (2026-12-31)
+- User reports the focus movement still appears to swing from the opposite side (now from the left). Removed all focus camera rotation/translation. On click, preserve the exact camera position and quaternion; hold the selected body's orbital position during the 1.15-second focus transition and narration so it stays at the clicked screen position. The focus transition is now a timing gate for the card/audio, not a camera move.
+- Third-person exploration resumes through the existing return transition. No view switch or character model.
+- Main source commit: b8600c36426bcc17a0849e0e9e1f1cbcf5cbe597.
+- Source-level checks only; no live browser/GPU test.
