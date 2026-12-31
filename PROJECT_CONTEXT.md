@@ -1112,3 +1112,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Identified the exact parse failure in `index.html`: a literal backslash-n sequence had been inserted between the Return to Space click handler and the Reset Progress handler, making the module invalid JavaScript.
 - Replaced that literal sequence with a real source newline. No feature logic or interaction behaviour was changed.
 - Main source commit: 9f0009e643f8669a445ab2fdeb1de58a763ffd1f. Source-string checks confirm the malformed sequence is gone; live browser startup still requires user verification.
+
+
+## Remove post-crash text overlay and reposition return control (2026-12-31)
+- Removed the top cinematic label, top-right scene label, and bottom subtitle from `assets/images/above_the_clouds_night (1).html`. The above-clouds night environment and its existing subtle icon controls remain; this does not remove the personal animated caption rendered by `earth-preview.html`.
+- Repositioned the main-site `Return to Space` button from top-centre to top-left (24px desktop inset, 14px small-screen inset).
+- Main source commit: 3439bfdbc5f62ecfa291a9decc3e4b4f42f63fd2. Preview-scene asset commit: e3dd07422211ee91de9698490448391326976918. Caption sync was not altered: current caption timing is based on voice-activity detection plus proportional word counts, not actual word timestamps, so it can still drift. Accurate alignment requires per-phrase/word timestamps from the ten recordings; this needs a forced-alignment/transcription pass rather than another visual timing tweak.
