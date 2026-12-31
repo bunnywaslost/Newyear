@@ -349,8 +349,10 @@ function updateExplorer(dt){
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
  cameraYaw+=lookX*2.2*cameraSensitivity*dt;
  const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-1.8,28);
- camera.getWorldDirection(movementForward);movementForward.y=0;movementForward.normalize();
- movementRight.set(-movementForward.z,0,movementForward.x);
+ // WASD follows the full 3D camera direction: looking up and pressing W ascends.
+ camera.getWorldDirection(movementForward);movementForward.normalize();
+ // Strafe remains perpendicular to the view on the horizontal plane.
+ movementRight.set(-movementForward.z,0,movementForward.x).normalize();
  const moveSpeed=heldKeys.has('shift')?35:8.5;const tx=(movementRight.x*ix+movementForward.x*iy)*moveSpeed,tz=(movementRight.z*ix+movementForward.z*iy)*moveSpeed,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
