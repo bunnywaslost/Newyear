@@ -911,3 +911,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Set the initial camera yaw toward the Sun and positioned/oriented the camera immediately at the intended third-person follow offset, avoiding an initial frame pointed in the old direction.
 - Planetary orbits, Saturn's orbit, scene lighting, movement/sprint, sensitivity, collision, proximity gating, planet interactions, narration, inventory and separate preview pages are unchanged.
 - Main source commit: dd2a30cab95dbca588138603a9a622b63275058e. Source coordinates and camera initialization were checked; no live browser framing test or GitHub Pages deployment confirmation has been performed.
+
+
+## Camera-relative movement direction fix (2026-12-31)
+- Replaced yaw-derived WASD movement vectors with horizontal forward/right vectors derived from the camera's actual world orientation each frame. W follows the visible camera-forward direction, S moves backward, D moves screen-right, and A moves screen-left.
+- The same basis applies to the existing mobile movement pad. Sprint (35 units/sec), normal speed (8.5 units/sec), camera look, spawn position, orbits, lighting, proximity gating, and planet interactions are unchanged.
+- Main source commit: b4a898b0f20674036af02d947149f63da1320a0a. Source change verified; no live browser input test or GitHub Pages deployment confirmation has been performed.
