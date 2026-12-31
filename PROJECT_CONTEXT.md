@@ -1155,3 +1155,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Moved the `Return to Space` and `Play Again` buttons outside the finale iframe container so they are independent top-level controls above the embedded scene. Raised their stacking order and added explicit hidden-state CSS; Play Again remains directly below Return to Space.
 - Replay still restarts the Earth voice recording and timestamped captions, and the fireworks reset so the sequence starts again after the final line.
 - Main and preview source edits were applied together; source-level checks only. Live browser rendering and playback still require user verification.
+
+
+## Add laptop touchpad camera controls (2026-12-31)
+- Added desktop trackpad click-and-drag camera look on the main canvas, so Kasturi can rotate the view without a physical mouse. A drag suppresses the follow-up click so it does not accidentally select a planet.
+- Added two-finger trackpad scroll camera look: vertical scroll tilts the camera and horizontal scroll rotates it. Ctrl + two-finger scroll retains a zoom gesture. Existing mouse pointer-lock look and mobile touch controls remain intact.
+- Desktop tap/click without pointer lock now selects the planet at the centre aim point; no pointer-lock dependency for trackpad-only use.
+- Source-level event-handler checks passed; actual device gesture behaviour still needs testing on Kasturi's laptop/browser. If the touchpad driver emits different gestures, adjust based on her device feedback.
