@@ -839,3 +839,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated only `earth-preview.html`: the existing Earth approach/descent and impact sequence remains first. After the landing fade and 2.2-second reveal hold, the preview loads the uploaded HTML in a full-screen iframe and fades it in. The previous Three.js mountain scene/HUD is hidden once the iframe finishes loading.
 - The uploaded HTML asset itself is not modified. Main `index.html` is untouched. The iframe uses the relative GitHub Pages path `./assets/images/above_the_clouds_night.html`.
 - Preview source commit: bbc06fa403e454be4a001ac546f19ce7f384a44b. Source wiring checked; actual visual transition and GitHub Pages deployment not independently browser-tested.
+
+
+## Updated above-the-clouds scene asset selected for Earth preview (2026-12-31)
+- User asked to use the second file in `assets/images`, `above_the_clouds_night (1).html`, instead of the earlier `above_the_clouds_night.html` asset.
+- Updated only `earth-preview.html` so the post-crash full-screen iframe loads `./assets/images/above_the_clouds_night%20(1).html`. The Earth approach/descent/impact sequence and the rest of the preview remain unchanged. Neither image-folder asset was edited; the main `index.html` remains untouched.
+- Preview source commit: 7afb63282aa6ae1a0b3f3978dcb0aa0c7cf46b58. Source path replacement checked; no live browser visual test or GitHub Pages deployment confirmation has been performed.
