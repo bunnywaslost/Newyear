@@ -760,3 +760,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Click/tap and white hover glow still share the same proximity gate, so distant planets remain inaccessible.
 - Commit: `fe05266f1771884c23c99780b9a92c48f2b83c0c`.
 - Not yet live-browser tested. The initial camera position should now place Venus within interaction range; further planets become available as the user approaches them.
+
+
+## Desktop centre-dot mouse controls (2026-12-31)
+- User requested removing the desktop cursor and replacing it with a fixed white dot at screen centre. They want to aim by moving the mouse freely, without holding the left mouse button and dragging; interaction should happen by placing the centre dot over a nearby/accessibly glowing planet and clicking.
+- Updated `index.html`:
+  - Added a small fixed white centre dot with a subtle glow.
+  - Desktop click on the canvas enters Pointer Lock; while locked, the cursor is hidden and mouse movement freely rotates the camera without holding a button.
+  - Clicking again while pointer-locked raycasts from the screen centre and opens the planet only if it passes the existing proximity gate.
+  - The white planet availability glow now follows the centre aim ray rather than the physical cursor position.
+  - Preserved the existing touch drag/tap and pinch controls on coarse-pointer devices.
+- Commit: `384648706b30f90175610c89148b5b31fbb75e8d`.
+- Source-level edit only; browser testing and live deployment have not been verified. Desktop users may need to click once to enter pointer-lock mode; Escape releases it.
