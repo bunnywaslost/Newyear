@@ -701,3 +701,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Added clamped, smoothed pointer and device-orientation parallax with increasing movement by depth: sky/moon slowest, then far terrain, mid terrain/village, near ridge and foreground rock strongest. Movement is deliberately bounded to protect scene edges.
 - Source commits: visual refinement `c88a199db1f4b94f1e7c6283fd043e3d06980203`; follow-up parallax time-scope fix `00c77e511c9ca6aa65bdf881635f941517672b08`.
 - Source checks confirm the radial mist shader and parallax function are present and the parallax time variable is passed explicitly. No live browser/GPU test has been performed; verify the deployed preview on desktop and mobile after GitHub Pages updates.
+
+
+## Earth preview post-crash landscape visibility fix (2026-12-31)
+- User reported that after the crash/descent, the reveal was only black sky and stars, with the mountain landscape not visible.
+- Updated `earth-preview.html` to make the mountain layers occupy a more visible vertical range and extend across the camera view: raised the far and mid ranges, lifted the near ridge and foreground ledge, and widened/deepened the terrain layers.
+- Reduced reveal-stage exponential fog from 0.0055 to 0.0019 so distant silhouettes are not swallowed by haze, and lowered the camera look target to frame the ridgelines rather than mostly sky.
+- Increased cool moonlight slightly to give terrain readable edge/value separation while retaining the existing night sky, stars, moon and warm village lights.
+- Corrected the finale parallax call to pass its elapsed time argument explicitly (avoids undefined-time values during the finale).
+- Source commit: `694456ac4aea00f7459509a96635f0192de61f2c`. Source-level checks only; no live browser/GPU test performed.
