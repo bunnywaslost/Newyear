@@ -791,3 +791,13 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Reversed both desktop mouse-look axes in `index.html`: horizontal mouse movement now adds to camera yaw, and vertical mouse movement subtracts from camera pitch. WASD movement, centre reticle, pointer-lock selection, proximity gating and mobile touch controls were left unchanged.
 - Source commit: `03d44d744b467350cc629e8cb0ed960acea87c2a`.
 - Source-level change only; no live browser test or Pages deployment confirmation. Verify after GitHub Pages deploys.
+
+
+## Separate photorealistic planet preview — 2026-12-31
+- User approved making every celestial body look realistic and requested a separate preview space. Do not replace or modify the main index.html experience during this visual review.
+- Created standalone planet-preview.html, served at https://bunnywaslost.github.io/Newyear/planet-preview.html. It is an independent Three.js scene with a starfield, lit textured spheres, subtle atmospheric rims, Saturn rings, orbit paths, slow orbital/spin motion, mouse/touch orbit controls, click-to-focus, and a bottom selector for all 11 bodies.
+- Preview uses NASA 3D Resources image textures where available: Venus, Earth, Moon, Mars, Jupiter, Saturn, Neptune, Pluto. NASA source paths are from nasa/NASA-3D-Resources.
+- Mercury, Uranus and Sun use Solar System Scope maps (CC BY 4.0) because the checked NASA texture repository did not expose matching global maps for those bodies. The preview shows per-body source attribution when a body is selected.
+- If a remote texture fails, that preview body uses a procedural colour fallback and the map status reports the fallback. This fallback is only for preview resilience, not the intended final realism.
+- Important quality caveat: these are mapped spheres with lighting and atmospheric treatment, not downloadable NASA GLB planet meshes. Several gas-giant maps are representative/composite atmospheric maps; do not describe every map as a literal current photograph or scientific-grade global survey. JPL notes some global maps are stitched, enhanced, or representative of changing atmospheres.
+- Main site remains unchanged. Next: user reviews the separate preview; then tune texture quality/lighting/planet details based on feedback before porting selected renderer changes into the main experience.
