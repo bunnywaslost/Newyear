@@ -1011,3 +1011,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Revert experimental movement-direction calculation (2026-12-31)
 - User reported that all movement directions became incorrect after the experimental change that calculated WASD direction directly from yaw/pitch. Reverted that experimental movement vector to the prior `camera.getWorldDirection(movementForward)` implementation while retaining the vertical Y velocity calculation and fixed-centre dot / mouse pitch input.
 - Main source commit: d906a44398708e6a23edd17d36412f8256f612ed. Source-level rollback verified; live browser behaviour not independently tested. Further diagnosis should isolate mouse-look orientation from movement axes rather than change both together.
+
+
+## Invert vertical mouse-look input for testing (2026-12-31)
+- Swapped only the vertical mouse delta sign in the pointer-lock mousemove handler: camera pitch now adds `e.movementY * 0.0028 * cameraSensitivity` instead of subtracting it. Thus mouse-up should look down and mouse-down should look up, the exact inverse of the previous behaviour.
+- Horizontal mouse yaw, fixed centre aiming dot, WASD movement vectors/integration, sprint, camera follow, and all planet interactions are unchanged. This is an isolated mouse-look sign test.
+- Main source commit: 7ed1dc7555fc289b366095275e727985387a7828. Source expression replacement verified; live browser behaviour and GitHub Pages deployment have not been independently tested.
