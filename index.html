@@ -303,7 +303,7 @@ let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.08
 // First-person camera: place the lens at the explorer's eye height and face toward the Sun.
 const initialCameraTarget=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
 const openingDirection=new THREE.Vector3(-explorer.position.x,0,-explorer.position.z).normalize();
-cameraYaw=Math.atan2(openingDirection.x,-openingDirection.z);
+cameraYaw=Math.atan2(openingDirection.x,-openingDirection.z)-Math.PI; // Turn the initial view 180 degrees to the left.
 camera.position.copy(initialCameraTarget);
 const openingView=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch));
 cameraAim.position.copy(initialCameraTarget);cameraAim.lookAt(initialCameraTarget.clone().add(openingView));camera.quaternion.copy(cameraAim.quaternion);
@@ -315,7 +315,7 @@ function pointerDistance(){const p=[...activePointers.values()];return p.length<
 const movePad=document.querySelector('#movePad'),moveStick=document.querySelector('#moveStick');
 function setStick(pad,stick,e,onChange){const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),len=Math.hypot(dx,dy),scale=len>43?43/len:1,sx=dx*scale,sy=dy*scale;stick.style.left='calc(50% + '+sx+'px)';stick.style.top='calc(50% + '+sy+'px)';onChange(sx/43,-sy/43)}
 function resetStick(stick,onChange){stick.style.left='50%';stick.style.top='50%';onChange(0,0)}
-function updateMovePad(e){setStick(movePad,moveStick,e,(x,y)=>{moveX=x;moveY=-y})}
+function updateMovePad(e){setStick(movePad,moveStick,e,(x,y)=>{moveX=x;moveY=y})}
 function resetPad(){resetStick(moveStick,(x,y)=>{moveX=x;moveY=y})}
 movePad.addEventListener('pointerdown',e=>{e.preventDefault();movePad.setPointerCapture(e.pointerId);updateMovePad(e)});
 movePad.addEventListener('pointermove',e=>{if(movePad.hasPointerCapture(e.pointerId))updateMovePad(e)});
