@@ -656,3 +656,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Next: user should open the standalone preview, tap Earth, and report visual/animation issues. Refine this separate page before integrating any agreed finale elements into the main site.
 
 - Preview refinement: fixed reversed GLSL vignette smoothstep edges and added a brief controlled camera-impact vibration near the end of the descent. Commit: `4e2b498be5f7d9acf7a802e2bc9d266b4e73daa9`.
+
+
+## Standalone preview link troubleshooting (2026-12-31)
+- User reported a 404 when opening the standalone Earth preview URL. Verified that `earth-preview.html` exists at the repository root on `main` and is readable through the GitHub connector (current blob SHA at verification: `3d7ae9eb16f58475f202bace667653dfbcbf4ecc`).
+- The expected GitHub Pages URL remains `https://bunnywaslost.github.io/Newyear/earth-preview.html`. The 404 is therefore not caused by a missing source file; likely causes include Pages deployment not yet publishing the latest commit or a Pages publishing-source/configuration issue. Live deployment could not be independently verified from this environment.
+- Next: user should retry the exact URL after a hard refresh / a short wait. If it still returns 404, inspect GitHub repository Settings → Pages and the latest Pages deployment status before changing the site code. Do not recreate or rename the preview file without evidence that the Pages configuration requires it.
