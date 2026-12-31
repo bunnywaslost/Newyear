@@ -1,0 +1,50 @@
+name: Build shareable website ZIP
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/build-shareable-zip.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+actions: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add Windows launcher
+        run: |
+          cat > "START WEBSITE.bat" <<'EOF'
+          @echo off
+          setlocal
+          cd /d "%~dp0"
+          where py >nul 2>nul
+          if %errorlevel%==0 (
+            start "Kasturi Website Server" /min cmd /c "py -m http.server 8000"
+          ) else (
+            where python >nul 2>nul
+            if errorlevel 1 (
+              echo Python is required to run this local copy.
+              echo Install Python from https://www.python.org/downloads/
+              echo During installation, enable "Add Python to PATH".
+              pause
+              exit /b 1
+            )
+            start "Kasturi Website Server" /min cmd /c "python -m http.server 8000"
+          )
+          timeout /t 2 /nobreak >nul
+          start "" http://localhost:8000/
+          echo.
+          echo Keep the server window open while using the website.
+          echo Close the server window to stop it.
+          pause
+          EOF
+      - name: Package project
+        run: |
+          zip -r Kasturi-New-Year-Website.zip . -x ".git/*" ".github/*"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Kasturi-New-Year-Website
+          path: Kasturi-New-Year-Website.zip
+          retention-days: 7
