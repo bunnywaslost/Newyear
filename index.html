@@ -72,7 +72,7 @@ import * as THREE from 'three';
 const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.00055);
-const initialFov=window.matchMedia('(pointer:coarse)').matches?112:78;const camera=new THREE.PerspectiveCamera(initialFov,innerWidth/innerHeight,.1,1200);camera.position.set(0,18,342);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
+const initialFov=window.matchMedia('(pointer:coarse)').matches?112:78;const camera=new THREE.PerspectiveCamera(initialFov,innerWidth/innerHeight,.1,5000);camera.position.set(0,18,342);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
 scene.add(new THREE.AmbientLight(0x9eabc9,.62));
 const skyFill=new THREE.HemisphereLight(0xc9dcff,0x3d2930,1.05);scene.add(skyFill);
@@ -80,10 +80,10 @@ const broadFill=new THREE.DirectionalLight(0xffd18a,2.7);broadFill.position.set(
 const softFill=new THREE.DirectionalLight(0x9bbcff,.72);softFill.position.set(-85,18,-70);scene.add(softFill);
 const key=new THREE.PointLight(0xffc879,7.2,560);key.position.set(0,0,0);scene.add(key);
 const starLayers=[];
-for(const layer of [{count:1700,size:.095,opacity:.62,spread:600,color:0xb9c9ff,speed:.000055},{count:760,size:.19,opacity:.78,spread:470,color:0xffdfb0,speed:-.00009},{count:260,size:.32,opacity:.7,spread:360,color:0xffffff,speed:.00016}]){const geo=new THREE.BufferGeometry(),p=new Float32Array(layer.count*3);for(let i=0;i<layer.count;i++){p[i*3]=(Math.random()-.5)*layer.spread;p[i*3+1]=(Math.random()-.5)*260;p[i*3+2]=(Math.random()-.5)*layer.spread-35}geo.setAttribute('position',new THREE.BufferAttribute(p,3));const points=new THREE.Points(geo,new THREE.PointsMaterial({color:layer.color,size:layer.size,transparent:true,opacity:layer.opacity,depthWrite:false}));scene.add(points);starLayers.push({points,speed:layer.speed})}
+for(const layer of [{count:1700,size:.095,opacity:.62,spread:1800,color:0xb9c9ff,speed:.000055},{count:760,size:.19,opacity:.78,spread:1500,color:0xffdfb0,speed:-.00009},{count:260,size:.32,opacity:.7,spread:1200,color:0xffffff,speed:.00016}]){const geo=new THREE.BufferGeometry(),p=new Float32Array(layer.count*3);for(let i=0;i<layer.count;i++){p[i*3]=(Math.random()-.5)*layer.spread;p[i*3+1]=(Math.random()-.5)*1000;p[i*3+2]=(Math.random()-.5)*layer.spread-35}geo.setAttribute('position',new THREE.BufferAttribute(p,3));const points=new THREE.Points(geo,new THREE.PointsMaterial({color:layer.color,size:layer.size,transparent:true,opacity:layer.opacity,depthWrite:false}));scene.add(points);starLayers.push({points,speed:layer.speed})}
 const stars=starLayers[0].points;
 const nebulaMaterial=new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,uniforms:{uTime:{value:0}},vertexShader:'varying vec3 vDir;void main(){vDir=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',fragmentShader:'varying vec3 vDir;uniform float uTime;float hash(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.0-2.0);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 p=normalize(vDir)*4.2+vec3(uTime*.012,0.0,uTime*.006);float n=noise(p)+.48*noise(p*2.1)+.2*noise(p*4.4);float cloud=smoothstep(.48,1.22,n);float wisps=smoothstep(.35,.9,noise(p*1.7+3.4));vec3 col=mix(vec3(.025,.035,.095),vec3(.32,.105,.045),cloud);col=mix(col,vec3(.62,.31,.105),cloud*wisps*.68);float glow=pow(max(0.0,1.0-abs(vDir.y+.08)),3.0)*.18;col+=vec3(1.0,.43,.15)*glow;gl_FragColor=vec4(col,.94);}' });
-const nebula=new THREE.Mesh(new THREE.SphereGeometry(285,64,48),nebulaMaterial);scene.add(nebula);
+const nebula=new THREE.Mesh(new THREE.SphereGeometry(900,96,64),nebulaMaterial);scene.add(nebula);
 // Procedural light field: animated sun corona, soft volumetric shafts and sparse drifting light motes.
 const sunLight=new THREE.PointLight(0xffc879,12,520,1.1);sunLight.position.set(0,0,0);scene.add(sunLight);
 const shaftUniforms={uTime:{value:0},uColor:{value:new THREE.Color(0xffc477)},uOpacity:{value:.34}};
@@ -354,7 +354,7 @@ function updateExplorer(dt){
  const n=Math.hypot(ix,iy);if(n>1){ix/=n;iy/=n}
  // Right-stick horizontal input is deliberately inverted: pushing right yaws the view right.
  cameraYaw+=lookX*2.2*cameraSensitivity*dt;
- const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-1.8,28);
+ const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-500,500);
  // Read the camera's current forward direction for WASD movement.
  camera.getWorldDirection(movementForward);
  movementForward.normalize();
@@ -362,7 +362,7 @@ function updateExplorer(dt){
  movementRight.set(-movementForward.z,0,movementForward.x).normalize();
  const moveSpeed=heldKeys.has('shift')?35:8.5;const tx=(movementRight.x*ix+movementForward.x*iy)*moveSpeed,tz=(movementRight.z*ix+movementForward.z*iy)*moveSpeed,ty=movementForward.y*iy*moveSpeed,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);moveVerticalVelocity=THREE.MathUtils.lerp(moveVerticalVelocity,ty,blend);
- const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.y=THREE.MathUtils.clamp(nextExplorer.y+moveVerticalVelocity*dt,-1.8,28);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
+ const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-1200,1200);nextExplorer.y=THREE.MathUtils.clamp(nextExplorer.y+moveVerticalVelocity*dt,-500,500);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-1200,1200);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
  const follow=1-Math.exp(-12*dt);
  // Keep the camera lens at the explorer's eye position; yaw and pitch control where those eyes look.
  const eyePosition=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
