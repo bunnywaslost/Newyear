@@ -1063,3 +1063,7 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Earth-only focus now preserves the camera's exact starting quaternion for the entire focus move; it does not use the normal planet look-at rotation or the 180-degree turn.
 - Earth crash movement follows the camera's forward direction toward the Earth, while the camera orientation stays fixed through the dive. Other planets retain their existing focus and 180-degree turn behaviour.
 - Main source commit: 3d62ffbb30a7bdaf1133a9e26854e9b8d2d2eeec. Source-level checks passed; no live browser test performed.
+## Earth surface stop and immediate finale scene (2026-12-31)
+- Corrected the Earth crash path to aim directly at Earth's centre and stop the camera 1.25 world units outside the body's collision radius; the camera no longer flies through Earth to the far side. Camera orientation and all non-Earth movement/focus behaviour remain unchanged.
+- Preloads the post-crash preview while the crash animation is running. The above-clouds night scene is revealed as soon as its embedded scene finishes loading after impact; the personal caption is separately triggered by the parent page and begins 2 seconds after the scene is visible. The 2-second delay no longer holds back the scene.
+- Main source and preview source updated; source-level checks only, not live browser/WebGL testing.
