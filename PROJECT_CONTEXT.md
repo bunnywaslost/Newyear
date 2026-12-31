@@ -1149,3 +1149,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added a celebratory fireworks canvas over the above-clouds night scene. Fireworks launch when the recording playback clock reaches 81.56 seconds, immediately after the supplied final `I love you.` caption interval ends; replay resets the fireworks so they launch again at the same moment.
 - The existing voice processing, ambient music level, caption timing data, return-to-space behaviour, and planet interactions are otherwise unchanged.
 - Preview source commit: 8507d4693870a6bfea3d51d0560c17a6d93921b6. Main source commit: 9f937917bc15962c634a0c0eeb03249ab472e331. Source edits applied; browser rendering, playback and fireworks timing still require user verification.
+
+## Make Earth finale fireworks continuous and surface replay control (2026-12-31)
+- Changed the post-`I love you.` fireworks from a single finite burst sequence to a continuous loop: new bursts are emitted throughout the finale scene until replay resets the effect or the user returns to space.
+- Moved the `Return to Space` and `Play Again` buttons outside the finale iframe container so they are independent top-level controls above the embedded scene. Raised their stacking order and added explicit hidden-state CSS; Play Again remains directly below Return to Space.
+- Replay still restarts the Earth voice recording and timestamped captions, and the fireworks reset so the sequence starts again after the final line.
+- Main and preview source edits were applied together; source-level checks only. Live browser rendering and playback still require user verification.
