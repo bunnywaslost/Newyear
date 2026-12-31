@@ -129,7 +129,7 @@ varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;
 void main(){vUv=uv;vObj=position;vec4 world=modelMatrix*vec4(position,1.0);vWorld=world.xyz;vNormalW=normalize(mat3(modelMatrix)*normal);vViewW=cameraPosition-world.xyz;gl_Position=projectionMatrix*viewMatrix*world;}
 `;
 const planetFragmentShader=`
-uniform vec3 uBase;uniform float uKind;uniform float uTime;uniform float uRadius;uniform sampler2D uMap;uniform float uHasMap;
+uniform vec3 uBase;uniform float uKind;uniform float uTime;uniform float uRadius;uniform sampler2D uMap;uniform float uHasMap;uniform float uMoon;
 varying vec3 vObj;varying vec3 vWorld;varying vec3 vNormalW;varying vec3 vViewW;varying vec2 vUv;
 ${simplexGLSL}
 void main(){
@@ -151,12 +151,13 @@ void main(){
    float clouds=snoise(p*vec3(4.0,1.5,4.0)+vec3(uTime*.012,0.0,uTime*.008));float wisps=snoise(p*vec3(10.0,2.0,10.0));base*=.88+clouds*.19+wisps*.07;relief=clouds*.1;
  }
  base=mix(base,texture2D(uMap,vUv).rgb,uHasMap*.96);
+ if(uMoon>.5)base=pow(max(base,vec3(.001)),vec3(.84))*1.24;
  vec3 N=normalize(vNormalW);vec3 V=normalize(vViewW);vec3 L=normalize(-vWorld);float diffuse=max(dot(N,L),0.0);
  vec3 grad=vec3(snoise(p+vec3(.012,0.0,0.0))-snoise(p-vec3(.012,0.0,0.0)),snoise(p+vec3(0.0,.012,0.0))-snoise(p-vec3(0.0,.012,0.0)),snoise(p+vec3(0.0,0.0,.012))-snoise(p-vec3(0.0,0.0,.012)));
  N=normalize(N-grad*(.10+abs(relief)*.16));
  diffuse=max(dot(N,L),0.0);
  float shade=.075+.925*smoothstep(-.12,.72,diffuse);float limb=pow(1.0-max(dot(N,V),0.0),3.2)*smoothstep(.0,.35,diffuse);
- vec3 color=base*(.24+.92*shade);color+=uBase*limb*.22;
+ float ambientLift=mix(.24,.34,uMoon);vec3 color=base*(ambientLift+.92*shade);color+=uBase*limb*.22;
  gl_FragColor=vec4(color,1.0);
 }
 `;
@@ -201,7 +202,7 @@ function makePlanetNameTag(name,radius){
 const neutralMap=new THREE.DataTexture(new Uint8Array([255,255,255,255]),1,1);neutralMap.colorSpace=THREE.SRGBColorSpace;neutralMap.needsUpdate=true;
 function makePlanet(data,i){const [name,type,gift,msg,color,baseRadius]=data;const r=baseRadius*BODY_SCALE;const group=new THREE.Group();
  const kind=['Mercury','Moon','Mars','Pluto'].includes(name)?0:name==='Earth'?1:['Jupiter','Saturn','Uranus','Neptune'].includes(name)?2:3;
- const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uMap:{value:neutralMap},uHasMap:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r},uMap:{value:neutralMap},uHasMap:{value:0}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
+ const mat=name==='Sun'?new THREE.ShaderMaterial({uniforms:{uTime:{value:0},uMap:{value:neutralMap},uHasMap:{value:0}},vertexShader:sphereVertexShader,fragmentShader:sunFragmentShader,toneMapped:false}):new THREE.ShaderMaterial({uniforms:{uBase:{value:new THREE.Color(color)},uKind:{value:kind},uTime:{value:0},uRadius:{value:r},uMap:{value:neutralMap},uHasMap:{value:0},uMoon:{value:name==='Moon'?1:0}},vertexShader:sphereVertexShader,fragmentShader:planetFragmentShader,toneMapped:false});
  const mesh=new THREE.Mesh(new THREE.SphereGeometry(r,128,96),mat);group.add(mesh);
  group.add(makePlanetNameTag(name,r));
  if(name==='Sun'){group.add(sunGlowSprite(r));}
@@ -282,7 +283,7 @@ function resetLookPad(){resetStick(lookStick,(x,y)=>{lookX=0;flyY=0})}
 lookPad.addEventListener('pointerdown',e=>{e.preventDefault();lookPad.setPointerCapture(e.pointerId);updateLookPad(e)});
 lookPad.addEventListener('pointermove',e=>{if(lookPad.hasPointerCapture(e.pointerId))updateLookPad(e)});
 lookPad.addEventListener('pointerup',resetLookPad);lookPad.addEventListener('pointercancel',resetLookPad);
-addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(moveKeys.has(k)){heldKeys.add(k);e.preventDefault()}else if(e.key==='+'||e.key==='=')zoomBy(-2);else if(e.key==='-'||e.key==='_')zoomBy(2)});
+addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(moveKeys.has(k)){heldKeys.add(k);e.preventDefault()}else if(k==='shift'){heldKeys.add('shift')}else if(e.key==='+'||e.key==='=')zoomBy(-2);else if(e.key==='-'||e.key==='_')zoomBy(2)});
 addEventListener('keyup',e=>heldKeys.delete(e.key.toLowerCase()));addEventListener('blur',()=>heldKeys.clear());
 canvas.addEventListener('pointerdown',e=>{if(!coarsePointer)return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId);if(activePointers.size===1){lookPointer=e.pointerId;lookLastX=e.clientX;lookLastY=e.clientY;downX=e.clientX;downY=e.clientY;dragMoved=false}else if(activePointers.size===2){lookPointer=null;pinchStart=pointerDistance();pinchFov=camera.fov;pinchDistanceBase=cameraDistance;pinchCameraBase=cameraDistance}});
 canvas.addEventListener('pointermove',e=>{if(!coarsePointer||!activePointers.has(e.pointerId))return;activePointers.set(e.pointerId,{x:e.clientX,y:e.clientY});if(activePointers.size>=2){const d=pointerDistance();if(pinchStart>0&&d>0){const ratio=pinchStart/d;camera.fov=THREE.MathUtils.clamp(pinchFov*ratio,34,76);cameraDistance=THREE.MathUtils.clamp(pinchCameraBase*ratio,18,100);camera.updateProjectionMatrix()}return}if(lookPointer!==e.pointerId)return;const dx=e.clientX-lookLastX,dy=e.clientY-lookLastY;if(Math.hypot(e.clientX-downX,e.clientY-downY)>7)dragMoved=true;cameraYaw-=dx*.006;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.004,-1.48,1.48);lookLastX=e.clientX;lookLastY=e.clientY});
@@ -305,7 +306,7 @@ function updateExplorer(dt){
  cameraYaw+=lookX*2.2*dt;
  const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
- const tx=-(rx*ix+fx*iy)*8.5,tz=-(rz*ix+fz*iy)*8.5,blend=1-Math.exp(-7*dt);
+ const moveSpeed=heldKeys.has('shift')?13.5:8.5;const tx=-(rx*ix+fx*iy)*moveSpeed,tz=-(rz*ix+fz*iy)*moveSpeed,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
  const follow=1-Math.exp(-5.5*dt);
