@@ -65,7 +65,7 @@ import * as THREE from 'three';
 const ORBIT_SCALE=1.42;const BODY_SCALE=1.45;
 const canvas=document.querySelector('#space');
 const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x050713,.00055);
-const initialFov=window.matchMedia('(pointer:coarse)').matches?112:78;const camera=new THREE.PerspectiveCamera(initialFov,innerWidth/innerHeight,.1,1200);camera.position.set(0,18,572);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
+const initialFov=window.matchMedia('(pointer:coarse)').matches?112:78;const camera=new THREE.PerspectiveCamera(initialFov,innerWidth/innerHeight,.1,1200);camera.position.set(0,18,342);const cameraTarget=new THREE.Vector3(0,0,0);camera.lookAt(cameraTarget);const cameraAim=new THREE.Object3D();
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
 scene.add(new THREE.AmbientLight(0x9eabc9,.62));
 const skyFill=new THREE.HemisphereLight(0xc9dcff,0x3d2930,1.05);scene.add(skyFill);
@@ -250,7 +250,7 @@ for(const body of objects){const url=surfaceMaps[body.data[0]];if(!url)continue;
 // Invisible exploration target: preserves third-person movement and camera-follow behaviour.
 const explorer=new THREE.Group();
 explorer.name='Third-person camera target';
-explorer.position.set(0,-1.8,520);
+explorer.position.set(0,-1.8,290);
 scene.add(explorer);
 const frameClock=new THREE.Clock();
 document.querySelector('#viewStatus').textContent='Third-person view';
