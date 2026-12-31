@@ -1124,3 +1124,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added `assets/captions/earth-message-timestamps.json` from the user's `My_VOICE.json`: 46 timestamped chunks. The post-crash Earth finale now loads the user's actual recording after the existing 2-second caption delay and synchronizes each caption chunk to the audio playback clock.
 - Converted the uploaded `My_VOICE.wav` file, which was AAC audio in a misleading .wav container, into mono 48 kHz PCM WAV named `Earth.wav`. The user subsequently uploaded the converted file to `assets/audio/Earth.wav`; verified the repository blob SHA against the local file's Git blob SHA (`0d3f636ba3c2fa18d5a3e6bebb2a90fe9a720de2`), confirming the exact binary is present.
 - JSON syntax, timestamp bounds/order, and source-level code replacements checked. Timestamp values are used as supplied and have not been independently re-aligned by listening to each source recording. Live browser/audio playback and deployed GitHub Pages behaviour have not been tested.
+
+## Add subtle effects and ambient music to personal Earth message (2026-12-31)
+- Applied audio processing only to the user's personal Earth finale voice recording in `earth-preview.html`; the ten planet narrations are unchanged.
+- Set the voice path to 90% gain and added a subtle short delay/reverb return (115 ms delay, 13% feedback, 10.5% wet return) to add a little depth without a pronounced echo.
+- Added a quiet, low-pass-filtered, sustained C-major ambient pad generated with Web Audio (no external music file required). It fades in gently and fades out when the voice recording ends; the voice remains the foreground element.
+- Applied the same voice level/effects to the retry playback path. Browser playback and subjective mix balance still need user verification; source-level checks only.
+- Preview source commit: 52941815931a37fa43d35b599a3263f2d097114c.
