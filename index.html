@@ -336,7 +336,7 @@ function updateExplorer(dt){
  cameraYaw+=lookX*2.2*cameraSensitivity*dt;
  const verticalInput=flyY;explorer.position.y=THREE.MathUtils.clamp(explorer.position.y+verticalInput*7*dt,-1.8,28);
  const fx=Math.sin(cameraYaw),fz=-Math.cos(cameraYaw),rx=Math.cos(cameraYaw),rz=Math.sin(cameraYaw);
- const moveSpeed=heldKeys.has('shift')?20:8.5;const tx=(rx*ix+fx*iy)*moveSpeed,tz=(rz*ix+fz*iy)*moveSpeed,blend=1-Math.exp(-7*dt);
+ const moveSpeed=heldKeys.has('shift')?35:8.5;const tx=(rx*ix+fx*iy)*moveSpeed,tz=(rz*ix+fz*iy)*moveSpeed,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
  const follow=1-Math.exp(-5.5*dt);
