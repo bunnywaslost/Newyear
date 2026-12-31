@@ -1092,3 +1092,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Replaced the previous loading copy with the exact three-part message: “Whole Universe Wants to Say Something”, an animated loading bar, and “To YOU”.
 - Raised the loading overlay above all page controls so the gift inventory, camera settings, header and other interface elements remain covered during startup and appear only after the loading overlay fades away. No planet, movement, narration, or finale behaviour changed.
 - Main source commit: b84dadb7d296ee27de7fd20dbfa7080a3fb67be6. Source-level markup/CSS change only; live visual deployment has not been independently tested.
+
+
+## Add audio-reactive sound wave below planet captions (2026-12-31)
+- Added a horizontal, mirrored sound-wave visualizer directly beneath the planet caption text in each narration card. Its bars are symmetric around the centre and extend visually toward both ends.
+- Connected a Web Audio analyser to the active planet narration track. The wave responds to the live audio waveform, and each caption-chunk change triggers a brief visual beat accent. It returns to a low resting line when narration ends.
+- Kept existing caption wording/timing, narration audio/reverb, gift cue, card layout controls, planet visuals, camera and movement logic unchanged.
+- Main source commit: 79693cf49fa0626eccc43b4c6b3915e6eafe3011. Source-level replacements verified; live browser playback and visual rendering have not been independently tested.
