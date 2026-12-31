@@ -1106,3 +1106,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added early, non-module global handlers for JavaScript errors and unhandled promise rejections. If startup fails, the loading overlay now displays the error label and a truncated stack/message, plus a Refresh button, rather than remaining indefinitely on the decorative loading message.
 - Main source commit: 863464ee276cad44029898d40092bab3e36eafd9.
 - This is a diagnostic step, not yet the underlying startup fix. The next required evidence is the error text displayed on the loading screen after deployment.
+
+
+## Fix startup syntax error (2026-12-31)
+- Identified the exact parse failure in `index.html`: a literal backslash-n sequence had been inserted between the Return to Space click handler and the Reset Progress handler, making the module invalid JavaScript.
+- Replaced that literal sequence with a real source newline. No feature logic or interaction behaviour was changed.
+- Main source commit: 9f0009e643f8669a445ab2fdeb1de58a763ffd1f. Source-string checks confirm the malformed sequence is gone; live browser startup still requires user verification.
