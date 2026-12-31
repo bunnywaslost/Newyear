@@ -207,6 +207,59 @@ if(finaleParams.get('aftercrash')==='1'){
     });
     target.style.opacity='1';
   };
+  const prepareEarthAudio=(audio)=>{
+    try{
+      const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContextClass){audio.volume=.9;return null}
+      const context=new AudioContextClass();
+      const source=context.createMediaElementSource(audio);
+      const voice=context.createGain();
+      const delay=context.createDelay(.3);
+      const feedback=context.createGain();
+      const reverbReturn=context.createGain();
+      const musicFilter=context.createBiquadFilter();
+      const musicGain=context.createGain();
+      voice.gain.value=.9;
+      delay.delayTime.value=.115;
+      feedback.gain.value=.13;
+      reverbReturn.gain.value=.105;
+      source.connect(voice);
+      voice.connect(context.destination);
+      source.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(reverbReturn);
+      reverbReturn.connect(context.destination);
+      musicFilter.type='lowpass';
+      musicFilter.frequency.value=720;
+      musicFilter.Q.value=.35;
+      musicGain.gain.setValueAtTime(.0001,context.currentTime);
+      musicGain.gain.linearRampToValueAtTime(.024,context.currentTime+2.8);
+      musicFilter.connect(musicGain);
+      musicGain.connect(context.destination);
+      [130.81,196,261.63,329.63].forEach((frequency,index)=>{
+        const oscillator=context.createOscillator();
+        const noteGain=context.createGain();
+        oscillator.type='sine';
+        oscillator.frequency.value=frequency;
+        oscillator.detune.value=index===1?-3:index===3?3:0;
+        noteGain.gain.value=.24;
+        oscillator.connect(noteGain);
+        noteGain.connect(musicFilter);
+        oscillator.start();
+      });
+      audio.addEventListener('ended',()=>{
+        musicGain.gain.setTargetAtTime(.0001,context.currentTime,.65);
+        setTimeout(()=>context.close().catch(()=>{}),3500);
+      },{once:true});
+      context.resume().catch(()=>{});
+      return context;
+    }catch(error){
+      console.warn('Earth voice effects unavailable; using reduced dry voice.',error);
+      audio.volume=.9;
+      return null;
+    }
+  };
   const startFinaleCaption=()=>{
     if(!postSceneShown||!captionRequested||captionStarted)return;
     captionStarted=true;
@@ -217,6 +270,7 @@ if(finaleParams.get('aftercrash')==='1'){
         const timing=await response.json(),captions=timing.captions||[];
         const messageAudio=new Audio('./assets/audio/Earth.wav');
         messageAudio.preload='auto';
+        const earthAudioContext=prepareEarthAudio(messageAudio);
         let lastCaption=-2,frameId=0;
         const updateEarthCaption=()=>{
           const index=captions.findIndex(item=>messageAudio.currentTime>=item.start&&messageAudio.currentTime<item.end);
@@ -238,6 +292,8 @@ if(finaleParams.get('aftercrash')==='1'){
         target.addEventListener('click',()=>{
           target.style.pointerEvents='none';
           const retry=new Audio('./assets/audio/Earth.wav');
+          retry.volume=.9;
+          prepareEarthAudio(retry);
           retry.play().catch(err=>console.warn('Earth voice playback blocked:',err));
         },{once:true});
       }
