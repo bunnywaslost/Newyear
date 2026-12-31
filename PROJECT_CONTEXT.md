@@ -917,3 +917,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Replaced yaw-derived WASD movement vectors with horizontal forward/right vectors derived from the camera's actual world orientation each frame. W follows the visible camera-forward direction, S moves backward, D moves screen-right, and A moves screen-left.
 - The same basis applies to the existing mobile movement pad. Sprint (35 units/sec), normal speed (8.5 units/sec), camera look, spawn position, orbits, lighting, proximity gating, and planet interactions are unchanged.
 - Main source commit: b4a898b0f20674036af02d947149f63da1320a0a. Source change verified; no live browser input test or GitHub Pages deployment confirmation has been performed.
+
+
+## Opening camera direction correction (2026-12-31)
+- User reported the opening camera still faced exactly away from the Sun. Reworked only the initial camera setup in `index.html`: place the camera radially outside the explorer on Saturn's orbit, aim it at the explorer/Sun line, then derive the follow rig's yaw and pitch from the camera's actual world-forward vector. This avoids relying on a separately guessed yaw sign and keeps the first follow-camera update consistent with the visible opening orientation.
+- Saturn-orbit spawn, planetary positions/orbits, scene lighting, movement, sensitivity, proximity gating, planet interactions, narration, inventory, and preview pages are unchanged.
+- Main source commit: c0e1a2c5e7b826c96f212cd5e4b486b9f89dc5ae. Source-level replacement checked; no live browser framing test or GitHub Pages deployment confirmation has been performed.
