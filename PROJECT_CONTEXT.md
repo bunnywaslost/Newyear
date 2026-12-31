@@ -891,3 +891,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Existing planet models, mapped textures, scene lights/intensities, orbit animation, proximity-gated interaction, caption source, camera sensitivity and separate preview pages are retained. Main source commit: da45489f5ec380a608640d19009edb0adf546319. Source wiring and replacement anchors checked; live browser/WebGL/audio testing and GitHub Pages deployment have not been independently verified.
 
 - Follow-up source fix: gift-flight timing now keys off the relevant spoken gift phrase where that phrase appears in the dialogue. For Earth, which has no current WAV or caption-array entry, the fallback message exposes replay/return controls instead of leaving the card stuck. Follow-up source commit: b33405ec87677bbbcdac0d63ef066435d5f71b65.
+
+- Gift cue fallback hardening: if a caption array does not contain the expected gift name, the animation now uses the start of the final dialogue line rather than triggering at the beginning. Source commit: 0fd869269612c5d179846c5aae0fc8f197fd7cba.
