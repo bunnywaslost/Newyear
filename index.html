@@ -306,6 +306,9 @@ camera.lookAt(initialCameraTarget);
 const openingForward=new THREE.Vector3();camera.getWorldDirection(openingForward);
 cameraYaw=Math.atan2(openingForward.x,-openingForward.z);
 cameraPitch=Math.atan2(openingForward.y,Math.hypot(openingForward.x,openingForward.z));
+// Flip the follow-camera to the opposite side of the explorer (front-side view).
+cameraYaw+=Math.PI;
+camera.position.set(explorer.position.x-Math.sin(cameraYaw)*cameraDistance*Math.cos(cameraPitch),initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*cameraDistance*Math.cos(cameraPitch));
 cameraAim.position.copy(camera.position);cameraAim.lookAt(initialCameraTarget);
 let cameraSensitivity=1;try{const savedSensitivity=Number(localStorage.getItem('kasturi-camera-sensitivity'));if(Number.isFinite(savedSensitivity)&&savedSensitivity>=.5&&savedSensitivity<=2.5)cameraSensitivity=savedSensitivity}catch(e){}
 const sensitivitySlider=document.querySelector('#cameraSensitivity'),sensitivityValue=document.querySelector('#cameraSensitivityValue'),settingsPanel=document.querySelector('#cameraSettings'),settingsToggle=document.querySelector('#cameraSettingsToggle');sensitivitySlider.value=String(cameraSensitivity);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';sensitivitySlider.addEventListener('input',()=>{cameraSensitivity=Number(sensitivitySlider.value);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';try{localStorage.setItem('kasturi-camera-sensitivity',String(cameraSensitivity))}catch(e){}});function setCameraSettings(open){settingsPanel.classList.toggle('show',open);settingsToggle.setAttribute('aria-expanded',String(open))}settingsToggle.addEventListener('click',()=>setCameraSettings(!settingsPanel.classList.contains('show')));document.querySelector('#cameraSettingsClose').addEventListener('click',()=>setCameraSettings(false));
