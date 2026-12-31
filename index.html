@@ -245,7 +245,7 @@ function pick(e){const obj=raycastPlanetAt(e,true);if(obj)show(obj)}
 function pickAtCenter(){pick(centerAimPoint())}
 canvas.addEventListener('click',()=>{if(coarsePointer)return;if(document.pointerLockElement!==canvas){const request=canvas.requestPointerLock?.();if(request&&typeof request.catch==='function')request.catch(err=>console.warn('Mouse lock was not granted:',err));return}pickAtCenter()});
 document.addEventListener('pointerlockchange',()=>{document.body.classList.toggle('aim-locked',document.pointerLockElement===canvas)});
-document.addEventListener('mousemove',e=>{if(coarsePointer||document.pointerLockElement!==canvas)return;cameraYaw-=e.movementX*.0035;cameraPitch=THREE.MathUtils.clamp(cameraPitch+e.movementY*.0028,-1.48,1.48)});
+document.addEventListener('mousemove',e=>{if(coarsePointer||document.pointerLockElement!==canvas)return;cameraYaw+=e.movementX*.0035;cameraPitch=THREE.MathUtils.clamp(cameraPitch-e.movementY*.0028,-1.48,1.48)});
 let captionMessages={};fetch('./assets/captions/planet-messages.json').then(r=>{if(!r.ok)throw new Error('Caption file unavailable');return r.json()}).then(data=>{captionMessages=data.planets||{}}).catch(err=>console.warn('Planet captions could not be loaded:',err));
 let activeNarration=null;
 function stopNarration(){if(activeNarration){activeNarration.pause();activeNarration.currentTime=0;activeNarration=null}}
