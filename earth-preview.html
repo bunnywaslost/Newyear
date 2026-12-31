@@ -266,7 +266,7 @@ if(finaleParams.get('aftercrash')==='1'){
       const fadeMusicIn=()=>{
         context.resume().then(()=>{
           musicGain.gain.cancelScheduledValues(context.currentTime);
-          musicGain.gain.setTargetAtTime(.095,context.currentTime,.8);
+          musicGain.gain.setTargetAtTime(.5,context.currentTime,.8);
         }).catch(()=>{});
       };
       audio.addEventListener('playing',fadeMusicIn,{once:true});
