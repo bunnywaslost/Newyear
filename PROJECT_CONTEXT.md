@@ -710,3 +710,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Increased cool moonlight slightly to give terrain readable edge/value separation while retaining the existing night sky, stars, moon and warm village lights.
 - Corrected the finale parallax call to pass its elapsed time argument explicitly (avoids undefined-time values during the finale).
 - Source commit: `694456ac4aea00f7459509a96635f0192de61f2c`. Source-level checks only; no live browser/GPU test performed.
+
+
+## Earth preview sky framing and caption placement (2026-12-31)
+- User requested that the post-descent night sky occupy roughly the upper half of the screen, leaving a clear area for the personal message text.
+- Updated `earth-preview.html`: moved the finale caption overlay from the bottom to the upper sky (28vh desktop, 25vh mobile), widened it slightly and improved text shadow for readability. Raised the reveal/finale camera look target from y=0.35 to y=4.5 so the framing favours open sky while retaining the mountain landscape in the lower portion. The transition, reveal and finale camera look targets were all updated consistently.
+- Source commit: `57e7bdc76eb4d15aa3bd7b8c450ad540d9b4cb9a`. Source-level edit only; visual framing still needs confirmation in the deployed browser preview.
