@@ -747,3 +747,5 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - No live browser interaction test has been performed. Next: user should test movement toward/away from planets and the caption appearance on mobile/desktop. Confirm whether the Pixel Game style remains readable at the caption size; if not, reduce its size or switch to a legible Devanagari-capable display font for Marathi text.
 
 - Follow-up correction: fixed the Earth preview caption tokenizer to split on whitespace correctly (rather than a literal backslash-s sequence). Commit: `c431a6cb67d8a049a8a832e838b7ce9fd7231ec0`.
+
+- Caption grouping refinement: planet dialogue chunks are now kept to two or three words (when a sentence has a four-word remainder, it is split into 2+2 rather than 3+1). The standalone Earth preview now cycles through all words in its placeholder caption as sequential animated 2–3-word groups rather than showing only the first three. Commits: `4e1cee5e522970b8e8fe132c09c6e1a43b4832ea` and `99d95a416893d64da8df9b3acab3cd0fed5126d9`.
