@@ -1045,3 +1045,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Expanded the enclosing nebula shell from radius 285 to 900 so the outer planets, including Pluto at its 220 × 1.42 orbit radius, remain inside the visible universe backdrop. Expanded star-field spread and vertical distribution, and camera far clipping from 1200 to 5000 so the enlarged environment remains visible.
 - Preserved orbit radii, planet positions, camera look/mouse sensitivity, movement speeds, focus animation, and Earth finale integration. This is a bounds/background expansion, not a change to planetary spacing.
 - Source-level replacement checks passed. No live browser or visual rendering test has been performed.
+
+## Keep the existing solar-system Earth through the crash transition (2026-12-31)
+- Earth selection now runs the same close-in focus animation but skips the post-focus 180-degree camera turn, so the camera remains facing the original Earth from the main solar-system scene.
+- The Earth overlay is transparent during the crash approach. It loads earth-preview.html?aftercrash=1 in a mode that hides its duplicate 3D Earth and renderer; the original main-scene Earth remains visible and spinning underneath.
+- After the existing 5.85-second crash-transition interval, the existing above-the-clouds night scene is revealed and the Romanized personal caption begins. The post-crash environment itself is unchanged.
+- Other planets retain their existing 180-degree camera turn and focus behaviour. Movement, planet geometry, orbit spacing, and normal planet narration are unchanged.
+- Main source commit: pending. Preview source commit: pending. Source-level replacements verified; no live browser visual test performed.
