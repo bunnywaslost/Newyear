@@ -73,6 +73,22 @@ html.narration-open,html.narration-open body,html.narration-open canvas,html.nar
 <div class="inventory-slot" data-planet="Mars" style="--gift-color:#f07870" title="Courage Star"><span class="slot-icon">✦</span></div><div class="inventory-slot" data-planet="Mercury" style="--gift-color:#f2ce66" title="Sunflower"><span class="slot-icon">✿</span></div><div class="inventory-slot" data-planet="Venus" style="--gift-color:#f18aa9" title="Rose"><span class="slot-icon">❀</span></div><div class="inventory-slot" data-planet="Jupiter" style="--gift-color:#9ebaff" title="Starlight Shield"><span class="slot-icon">⬡</span></div><div class="inventory-slot" data-planet="Neptune" style="--gift-color:#75d9d2" title="Dream Pearl"><span class="slot-icon">◉</span></div><div class="inventory-slot" data-planet="Saturn" style="--gift-color:#e6c77e" title="Ring of Time"><span class="slot-icon">◌</span></div><div class="inventory-slot" data-planet="Pluto" style="--gift-color:#c4a4e8" title="Little Star"><span class="slot-icon">★</span></div><div class="inventory-slot" data-planet="Moon" style="--gift-color:#d4e0ef" title="Moonstone"><span class="slot-icon">◐</span></div><div class="inventory-slot" data-planet="Sun" style="--gift-color:#ffad52" title="Golden Sunbeam"><span class="slot-icon">☀</span></div><div class="inventory-slot" data-planet="Uranus" style="--gift-color:#83d9df" title="Shooting Star"><span class="slot-icon">☄</span></div></div></aside>
 
 <div id="earthCrashFade" aria-hidden="true"></div><div id="earthFinale" aria-label="Earth cinematic finale"><iframe id="earthFinaleFrame" title="Earth cinematic descent and mountain night finale" allow="autoplay; fullscreen" loading="eager"></iframe><button id="returnToSpace" type="button" hidden>Return to Space</button></div>
+<script>
+(function(){
+ const showStartupError=(label,error)=>{
+  const overlay=document.querySelector('#loading');if(!overlay)return;
+  const box=overlay.querySelector('.loadtext')||overlay;
+  let detail=error&&(error.stack||error.message||String(error));detail=String(detail||'Unknown startup error').slice(0,900);
+  box.innerHTML='';
+  const heading=document.createElement('span');heading.textContent='The universe hit a startup error';heading.style.cssText='font-size:clamp(17px,2.4vw,24px);letter-spacing:.08em';
+  const info=document.createElement('pre');info.textContent=label+': '+detail;info.style.cssText='max-width:min(88vw,760px);max-height:42vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;margin:20px 0;color:#d7dced;font:12px/1.5 ui-monospace,monospace;letter-spacing:0;text-transform:none';
+  const retry=document.createElement('button');retry.textContent='Refresh';retry.style.cssText='padding:10px 22px;border:1px solid #e7cb8a;border-radius:24px;background:#111a31;color:#fff0cb;cursor:pointer';retry.onclick=()=>location.reload();
+  box.append(heading,info,retry);
+ };
+ window.addEventListener('error',e=>showStartupError('JavaScript error',e.error||e.message));
+ window.addEventListener('unhandledrejection',e=>showStartupError('Startup promise rejected',e.reason));
+})();
+</script>
 <script type="module">
 let THREE;
 try{
