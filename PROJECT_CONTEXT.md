@@ -999,3 +999,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported vertical movement remained unchanged after the prior camera-forward movement update. Source inspection found the actual omission: `camera.getWorldDirection()` produced a 3D forward vector, but movement integration applied only its X and Z components; explorer Y was never updated by WASD.
 - Added a smoothed vertical movement velocity derived from the camera-forward Y component and W/S input, and applied it to explorer Y with the existing vertical bounds. Looking upward + W now changes altitude upward; looking downward + W changes altitude downward. A/D remain horizontal strafe; Shift sprint and separate fly input remain intact.
 - Main source commit: fce9bf943d7ba81818d41113b9848309c7d10cd9. Source-level checks confirm the Y velocity is calculated and integrated. Live browser movement and GitHub Pages deployment are not independently tested.
+
+
+## Align WASD movement with fixed-centre mouse aim (2026-12-31)
+- User confirmed the white aiming dot must remain fixed at screen centre; mouse movement rotates the camera around that centre point. Mouse-up increases camera pitch (looks up), mouse-down decreases it (looks down).
+- Removed the dependency on `camera.getWorldDirection()` for WASD movement because it reads the camera's interpolated quaternion and can lag behind the current mouse yaw/pitch. The movement forward vector is now calculated directly from the same `cameraYaw` and `cameraPitch` used to aim the camera. That shared vector drives both the camera aim and W/S movement, including its vertical Y component. A/D remain horizontal strafing.
+- Mouse input remains pointer-lock relative motion; `movementY` is subtracted from pitch so upward mouse movement raises the view. The centre dot remains fixed.
+- Main source commit: a2fdb4447e8a0ea57d482a03f38a092d14a602ff. Source-level replacement verified; live browser behaviour and deployment have not been independently tested.
