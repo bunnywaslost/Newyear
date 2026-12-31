@@ -845,3 +845,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User asked to use the second file in `assets/images`, `above_the_clouds_night (1).html`, instead of the earlier `above_the_clouds_night.html` asset.
 - Updated only `earth-preview.html` so the post-crash full-screen iframe loads `./assets/images/above_the_clouds_night%20(1).html`. The Earth approach/descent/impact sequence and the rest of the preview remain unchanged. Neither image-folder asset was edited; the main `index.html` remains untouched.
 - Preview source commit: 7afb63282aa6ae1a0b3f3978dcb0aa0c7cf46b58. Source path replacement checked; no live browser visual test or GitHub Pages deployment confirmation has been performed.
+
+
+## After-crash scene visibility fix (2026-12-31)
+- User reported that the post-crash night scene disappeared. Inspection found literal backslash-n characters in the CSS immediately before the `#afterCrashScene` rules, preventing the iframe's full-screen and visible-state styling from being parsed as intended.
+- Replaced those malformed separators with real CSS line breaks. Hardened the iframe load transition to explicitly reveal the full-screen iframe and hide the Three.js renderer after the selected `above_the_clouds_night (1).html` asset loads. The scene remains the final phase; no automatic return to the previous preview scene is added.
+- Only `earth-preview.html` changed; the image asset and main `index.html` remain untouched.
+- Preview source commit: a6cfaf156d3f40566d662c646c6aa176324961d2. CSS and transition source checks passed. Live browser rendering and GitHub Pages deployment are not independently verified.
