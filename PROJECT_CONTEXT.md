@@ -964,3 +964,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Third-person exploration resumes through the existing return transition. No view switch or character model.
 - Main source commit: b8600c36426bcc17a0849e0e9e1f1cbcf5cbe597.
 - Source-level checks only; no live browser/GPU test.
+
+
+## Keep selected planet visible above narration card (2026-12-31)
+- User reported that with the camera frozen, the selected planet disappeared behind the narration card. Kept camera position and quaternion fixed, but now project the selected planet to the upper-middle screen area at the same camera depth when focus begins, then hold that screen-space position throughout the narration. This keeps the planet visible above the lower-centre card without rotating or translating the camera. The selected planet returns to normal orbital updates after leaving the conversation.
+- Main source commit: 2b3fc1aa311035b59bc1ee275b002713a938871a. Source-level replacement verified; live browser/WebGL rendering and GitHub Pages deployment have not been independently tested.
