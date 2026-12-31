@@ -1080,3 +1080,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Updated `index.html` so each narration track is analysed from its actual decoded waveform. Caption progress now follows detected voiced/speech-active intervals rather than advancing uniformly through total file duration; pauses hold the current caption instead of consuming its timing. Existing 2–3-word caption chunks, audio playback, gift cue and fallback behaviour are retained.
 - This is pause-aware, waveform-derived synchronisation, not forced word-level speech alignment. The runtime has no available speech-recognition/forced-alignment model, so exact phoneme/word timestamps cannot honestly be claimed; residual timing drift within continuous spoken phrases may remain.
 - Main source commit: 7e6293ffaf77eeac022558a83a6ad614e882975d. Source-level checks passed; live browser playback still needs user verification.
+
+
+## Fix main-site loading failure fallback (2026-12-31)
+- The main loading overlay was only removed at the end of the Three.js startup module. The module depended on a single jsDelivr import, so if that CDN failed the page could remain on the loading screen indefinitely.
+- Replaced the single import-map dependency with a direct Three.js module import that falls back from jsDelivr to unpkg. If both CDNs fail, the loading screen now displays a clear connection/retry message rather than appearing to load forever.
+- Main source commit: 8cd13156f2331a6028e0332f4e74cb8038fc2573. This is a source-level resilience fix; live GitHub Pages loading and browser/network behaviour have not been independently verified in this environment.
