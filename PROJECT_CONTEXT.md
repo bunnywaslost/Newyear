@@ -899,3 +899,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User said the previous opening position at z=520 was too far away. Moved the invisible explorer spawn to z=290, between Neptune's 267-unit and Pluto's 312-unit scaled orbital radii, and moved the initial camera from z=572 to z=342 to preserve its 52-unit follow offset.
 - No planet positions, orbit paths, lighting, movement speeds, camera controls, proximity rules, narration, inventory or card behaviour changed.
 - Main source commit: f1c846db28ec79f3290bfc7b5ed3f8874e910322. Source coordinate replacement verified; no live browser framing test or GitHub Pages deployment confirmation.
+
+
+## Increase sprint travel speed (2026-12-31)
+- Increased Shift + WASD sprint speed from 20 to 35 world units/second (+75%) to make interplanet travel faster. Normal movement remains 8.5 units/second; camera sensitivity and other movement behaviour are unchanged.
+- Main source commit: 1f0fdad5f50d2fd85c724fe341c3a5fc219b88ed. Source speed value verified; actual planet-to-planet travel duration varies with planetary orbital positions and has not been measured in a live browser.
