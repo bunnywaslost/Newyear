@@ -689,3 +689,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Reduced renderer pixel-ratio cap from 1.7 to 1.25 and shadow-map resolution from 2048 to 1024 to reduce preview GPU load.
 - Updated `earth-preview.html` in commit `0201116c93cf46b0dd50161cf6d32e3053121c9a`.
 - Source inspection confirms no remaining `nightStars` references and no Earth atmosphere-shell mesh. This is not a live browser test; confirm the transition and performance after deployment.
+
+
+## Earth preview mountain, rock and parallax refinement (2026-12-31)
+- User requested visual fixes to the standalone Earth preview while preserving the night sky, stars, moon and warm village lights.
+- Updated `earth-preview.html`:
+  - Reworked the four terrain depth layers (far range, mid range, near ridge and foreground ledge) with higher, more separated silhouettes, stronger cool value contrast and wider coverage to keep peaks readable through reduced distance fog.
+  - Repositioned the village cabins to sit at varied depths and terrain-derived elevations on the near/mid ridge shelf instead of a straight floating row. Kept the warm emissive windows and point-light flicker.
+  - Replaced the valley mist's hard-edged rectangular appearance with a procedural radial/vertical alpha falloff and softer, smaller mist sheets.
+  - Darkened the foreground boulder, reduced its metal/emissive response, increased procedural bump detail, moved it inward/up, and adjusted its contact shadow. Reduced broad blue fill/rim lighting and moonlight intensity to avoid cyan/white washout.
+  - Added clamped, smoothed pointer and device-orientation parallax with increasing movement by depth: sky/moon slowest, then far terrain, mid terrain/village, near ridge and foreground rock strongest. Movement is deliberately bounded to protect scene edges.
+- Source commits: visual refinement `c88a199db1f4b94f1e7c6283fd043e3d06980203`; follow-up parallax time-scope fix `00c77e511c9ca6aa65bdf881635f941517672b08`.
+- Source checks confirm the radial mist shader and parallax function are present and the parallax time variable is passed explicitly. No live browser/GPU test has been performed; verify the deployed preview on desktop and mobile after GitHub Pages updates.
