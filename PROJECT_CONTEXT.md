@@ -1138,3 +1138,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Raised the generated soft ambient pad level and made its fade-in explicitly resume the audio context on the voice playback event, addressing the likely suspended-context/inaudible-mix issue. The ambient pad is a gentle sustained chord, not a sourced music recording.
 - Source-level checks passed. Actual sound and balance still need user listening; EQ can soften the close-mic impression but cannot fully recreate a naturally distant microphone recording.
 - Preview source commit: 9e19810811daaefbd8e8a4fa996933437b8051af.
+
+## Raise Earth finale background music to 50% (2026-12-31)
+- Increased the generated ambient background pad's target Web Audio gain from 0.095 to 0.5 (50% linear gain) in `earth-preview.html`. The voice remains at 90% gain and its EQ/reverb chain is unchanged.
+- Music fade-in timing and fade-out behaviour are unchanged. This is a source-level change; listen in the browser to confirm the subjective balance, since 50% gain may make the pad more prominent than the previous mix.
+- Preview source commit: b8a7cebec1a8aa6b6c267f8ac13427d7fb0ea621.
