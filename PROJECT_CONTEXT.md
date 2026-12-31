@@ -852,3 +852,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Replaced those malformed separators with real CSS line breaks. Hardened the iframe load transition to explicitly reveal the full-screen iframe and hide the Three.js renderer after the selected `above_the_clouds_night (1).html` asset loads. The scene remains the final phase; no automatic return to the previous preview scene is added.
 - Only `earth-preview.html` changed; the image asset and main `index.html` remain untouched.
 - Preview source commit: a6cfaf156d3f40566d662c646c6aa176324961d2. CSS and transition source checks passed. Live browser rendering and GitHub Pages deployment are not independently verified.
+
+
+## Remove the intermediate Earth-preview scene after crash (2026-12-31)
+- User reported that the old Three.js mountain scene appeared briefly after the crash before the uploaded night-scene HTML replaced it.
+- Root cause: the iframe was assigned its source only after a 2.2-second intermediate reveal phase, so the old Three.js finale rendered while the new HTML document loaded.
+- Changed only `earth-preview.html`: preload `assets/images/above_the_clouds_night (1).html` in the hidden iframe from page startup; at the end of the crash/descent sequence, immediately show that iframe, hide the Three.js canvas and preview UI, and stop the Three.js render loop. Removed the intermediate reveal phase and delayed iframe load. The selected asset and main `index.html` remain unchanged.
+- Preview source commit: 956a6b3ece3c850ceff9a1bd29e14cedcf8a2253. Source checks confirm preloading, direct scene switch, removal of delayed reveal, and stopped Three.js rendering. Live browser transition and GitHub Pages deployment have not been independently tested.
