@@ -197,10 +197,51 @@ if(finaleParams.get('aftercrash')==='1'){
   caption.style.display='block';
   fade.style.opacity='1';
   let postSceneShown=false,captionRequested=false,captionStarted=false;
+  const renderEarthCaption=(value)=>{
+    const target=document.querySelector('#captions');
+    target.replaceChildren();
+    if(!value){target.style.opacity='0';return}
+    value.trim().split(/\s+/).filter(Boolean).forEach((word,index)=>{
+      const span=document.createElement('span');span.className='caption-word';span.textContent=word;
+      span.style.animationDelay=(index*.055)+'s';target.appendChild(span);
+    });
+    target.style.opacity='1';
+  };
   const startFinaleCaption=()=>{
     if(!postSceneShown||!captionRequested||captionStarted)return;
     captionStarted=true;
-    setTimeout(()=>paintCaptionWords('Hey Kastu, kay kartes, kashi ahes? Jevlis ka?'),2000);
+    setTimeout(async()=>{
+      try{
+        const response=await fetch('./assets/captions/earth-message-timestamps.json');
+        if(!response.ok)throw new Error('Earth caption timing file unavailable');
+        const timing=await response.json(),captions=timing.captions||[];
+        const messageAudio=new Audio('./assets/audio/Earth.wav');
+        messageAudio.preload='auto';
+        let lastCaption=-2,frameId=0;
+        const updateEarthCaption=()=>{
+          const index=captions.findIndex(item=>messageAudio.currentTime>=item.start&&messageAudio.currentTime<item.end);
+          if(index!==lastCaption){lastCaption=index;renderEarthCaption(index<0?'':captions[index].text)}
+        };
+        const syncEarthCaption=()=>{
+          if(messageAudio.paused||messageAudio.ended)return;
+          updateEarthCaption();frameId=requestAnimationFrame(syncEarthCaption);
+        };
+        messageAudio.addEventListener('playing',()=>{cancelAnimationFrame(frameId);frameId=requestAnimationFrame(syncEarthCaption)});
+        messageAudio.addEventListener('ended',()=>{cancelAnimationFrame(frameId);renderEarthCaption('')});
+        await messageAudio.play();
+        updateEarthCaption();
+      }catch(error){
+        console.warn('Earth voice message could not start:',error);
+        renderEarthCaption('Tap to hear my message');
+        const target=document.querySelector('#captions');
+        target.style.pointerEvents='auto';
+        target.addEventListener('click',()=>{
+          target.style.pointerEvents='none';
+          const retry=new Audio('./assets/audio/Earth.wav');
+          retry.play().catch(err=>console.warn('Earth voice playback blocked:',err));
+        },{once:true});
+      }
+    },2000);
   };
   addEventListener('message',event=>{
     if(event.source===parent&&event.data==='start-earth-caption'){
