@@ -28,5 +28,6 @@ jobs:
           git add assets/fonts/extracted
           if ! git diff --cached --quiet; then
             git commit -m "Extract caption font assets"
+            git pull --rebase origin main
             git push
           fi
