@@ -1131,3 +1131,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added a quiet, low-pass-filtered, sustained C-major ambient pad generated with Web Audio (no external music file required). It fades in gently and fades out when the voice recording ends; the voice remains the foreground element.
 - Applied the same voice level/effects to the retry playback path. Browser playback and subjective mix balance still need user verification; source-level checks only.
 - Preview source commit: 52941815931a37fa43d35b599a3263f2d097114c.
+
+## Refine Earth voice tone and make ambient bed audible (2026-12-31)
+- User reported that the prior ambient music was inaudible and the personal voice recording sounded too close to the microphone.
+- Updated only the Earth finale voice chain in `earth-preview.html`: voice gain remains 90%; reduced low-frequency proximity buildup (190 Hz low shelf -3.8 dB), softened upper-mid presence (3.1 kHz -2.2 dB) and high-frequency edge (7.6 kHz -2.8 dB), and slightly increased the short room-like delay return.
+- Raised the generated soft ambient pad level and made its fade-in explicitly resume the audio context on the voice playback event, addressing the likely suspended-context/inaudible-mix issue. The ambient pad is a gentle sustained chord, not a sourced music recording.
+- Source-level checks passed. Actual sound and balance still need user listening; EQ can soften the close-mic impression but cannot fully recreate a naturally distant microphone recording.
+- Preview source commit: 9e19810811daaefbd8e8a4fa996933437b8051af.
