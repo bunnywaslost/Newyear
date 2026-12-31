@@ -784,3 +784,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Touch controls remain unchanged.
 - Commit: `fc4c3fe96c9b3e280643d19ae45f9704e564cb6f`.
 - Not browser-tested; live Pages deployment not verified.
+
+
+## Desktop mouse-look direction correction (2026-12-31)
+- User reported that moving the mouse left made the view/aim response feel reversed, with the same issue on the other directions.
+- Reversed both desktop mouse-look axes in `index.html`: horizontal mouse movement now adds to camera yaw, and vertical mouse movement subtracts from camera pitch. WASD movement, centre reticle, pointer-lock selection, proximity gating and mobile touch controls were left unchanged.
+- Source commit: `03d44d744b467350cc629e8cb0ed960acea87c2a`.
+- Source-level change only; no live browser test or Pages deployment confirmation. Verify after GitHub Pages deploys.
