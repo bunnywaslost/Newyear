@@ -196,7 +196,18 @@ if(finaleParams.get('aftercrash')==='1'){
   const caption=document.querySelector('#captions'),fade=document.querySelector('#fade'),afterCrashScene=document.querySelector('#afterCrashScene');
   caption.style.display='block';
   fade.style.opacity='1';
-  let postSceneShown=false;
+  let postSceneShown=false,captionRequested=false,captionStarted=false;
+  const startFinaleCaption=()=>{
+    if(!postSceneShown||!captionRequested||captionStarted)return;
+    captionStarted=true;
+    setTimeout(()=>paintCaptionWords('Hey Kastu, kay kartes, kashi ahes? Jevlis ka?'),2000);
+  };
+  addEventListener('message',event=>{
+    if(event.source===parent&&event.data==='start-earth-caption'){
+      captionRequested=true;
+      startFinaleCaption();
+    }
+  });
   const revealPostScene=()=>{
     if(postSceneShown)return;
     postSceneShown=true;
@@ -204,7 +215,7 @@ if(finaleParams.get('aftercrash')==='1'){
     afterCrashScene.style.opacity='1';
     afterCrashScene.style.pointerEvents='auto';
     requestAnimationFrame(()=>{fade.style.opacity='0'});
-    setTimeout(()=>paintCaptionWords('Hey Kastu, kay kartes, kashi ahes? Jevlis ka?'),2000);
+    startFinaleCaption();
   };
   afterCrashScene.addEventListener('load',revealPostScene,{once:true});
   if(afterCrashScene.contentDocument?.readyState==='complete')revealPostScene();
