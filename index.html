@@ -320,12 +320,14 @@ function centerAimPoint(){const r=canvas.getBoundingClientRect();return {clientX
 function updateAimHover(){if(coarsePointer)return;const next=raycastPlanetAt(centerAimPoint(),true);if(next===hoveredPlanet)return;if(hoveredPlanet)hoveredPlanet.hoverGlow.visible=false;hoveredPlanet=next;if(hoveredPlanet)hoveredPlanet.hoverGlow.visible=true}
 function pick(e){if(cinematicFocus)return;const obj=raycastPlanetAt(e,true);if(obj)show(obj)}
 function pickAtCenter(){pick(centerAimPoint())}
-let trackpadDragging=false,trackpadMoved=false,trackpadLastX=0,trackpadLastY=0,suppressTrackpadClick=false;
-canvas.addEventListener('pointerdown',e=>{if(coarsePointer||document.pointerLockElement===canvas||e.button!==0)return;trackpadDragging=true;trackpadMoved=false;trackpadLastX=e.clientX;trackpadLastY=e.clientY;canvas.setPointerCapture?.(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(coarsePointer||!trackpadDragging||document.pointerLockElement===canvas)return;const dx=e.clientX-trackpadLastX,dy=e.clientY-trackpadLastY;trackpadLastX=e.clientX;trackpadLastY=e.clientY;if(Math.hypot(dx,dy)>1.5)trackpadMoved=true;if(trackpadMoved){cameraYaw+=dx*.0035*cameraSensitivity;cameraPitch=THREE.MathUtils.clamp(cameraPitch+dy*.0028*cameraSensitivity,-1.48,1.48)}});
-function finishTrackpadDrag(){if(!trackpadDragging)return;suppressTrackpadClick=trackpadMoved;trackpadDragging=false;setTimeout(()=>{suppressTrackpadClick=false},0)}
-canvas.addEventListener('pointerup',finishTrackpadDrag);canvas.addEventListener('pointercancel',finishTrackpadDrag);
-canvas.addEventListener('click',()=>{if(coarsePointer)return;if(suppressTrackpadClick)return;if(document.pointerLockElement!==canvas){pickAtCenter();return}pickAtCenter()});
+canvas.addEventListener('click',()=>{
+ if(coarsePointer)return;
+ if(document.pointerLockElement!==canvas){
+  if(canvas.requestPointerLock)canvas.requestPointerLock();
+  return;
+ }
+ pickAtCenter();
+});
 document.addEventListener('pointerlockchange',()=>{document.body.classList.toggle('aim-locked',document.pointerLockElement===canvas)});
 document.addEventListener('mousemove',e=>{if(coarsePointer||document.pointerLockElement!==canvas)return;cameraYaw+=e.movementX*.0035*cameraSensitivity;cameraPitch=THREE.MathUtils.clamp(cameraPitch+e.movementY*.0028*cameraSensitivity,-1.48,1.48)});
 let captionMessages={};fetch('./assets/captions/planet-messages.json').then(r=>{if(!r.ok)throw new Error('Caption file unavailable');return r.json()}).then(data=>{captionMessages=data.planets||{}}).catch(err=>console.warn('Planet captions could not be loaded:',err));
