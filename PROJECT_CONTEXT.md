@@ -950,3 +950,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Added a 0.7-second eased camera return when “Explore the Rest Universe” is clicked. It transitions from the planet conversation framing back to the existing third-person follow-camera position instead of abruptly snapping.
 - Removed the redundant “Third-person view” status label and its styling. There is no view-mode switch; the existing third-person follow camera remains the default and only exploration camera. No character model added.
 - Main source commits: 62468e274816c64ee3525f6b502e3c4b3687a2da and 523b8e33ce37ffd86cbc89c7e3ff08eeb2665494. Source-level changes checked; live camera behaviour and GitHub Pages deployment have not been independently browser-tested.
+
+
+## Keep planet conversation camera on its current side (2026-12-31)
+- User reported that the camera still swung to the opposite side when selecting a planet. Removed the focus-camera orbit/offset calculation entirely. The selected planet is already under the centre aiming dot, so the cinematic now keeps the camera at its exact current world position and only eases its orientation toward the planet, then tracks the planet's orbit from that fixed camera position. This prevents a camera-side flip or a move around the planet during the conversation.
+- Third-person follow-camera and the existing eased return to exploration are retained. No view switch or character model is added.
+- Main source commit: bba58d602a3103a0a2e0c1a2a5da043f10213686.
+- Source-level replacement checked; live browser camera behaviour and GitHub Pages deployment have not been independently tested.
