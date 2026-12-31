@@ -1017,3 +1017,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Swapped only the vertical mouse delta sign in the pointer-lock mousemove handler: camera pitch now adds `e.movementY * 0.0028 * cameraSensitivity` instead of subtracting it. Thus mouse-up should look down and mouse-down should look up, the exact inverse of the previous behaviour.
 - Horizontal mouse yaw, fixed centre aiming dot, WASD movement vectors/integration, sprint, camera follow, and all planet interactions are unchanged. This is an isolated mouse-look sign test.
 - Main source commit: 7ed1dc7555fc289b366095275e727985387a7828. Source expression replacement verified; live browser behaviour and GitHub Pages deployment have not been independently tested.
+
+
+## Add left camera turn after planet focus (2026-12-31)
+- Preserved the existing 0.95-second planet dolly/focus animation and all movement/mouse-look code unchanged.
+- After the dolly finishes, camera smoothly rotates 180 degrees left around world-up over 0.65 seconds. The audio card reveal callback runs only after this turn finishes, so the card appears facing the reversed view. Existing narration still starts at click as before.
+- Applies to the planet focus callback, including the locked-Earth guidance state. No WASD, vertical movement, sprint, mouse delta, or camera sensitivity logic was changed.
+- Main source commit: 6ca1658dc19f942fb710ac521792e313f7c920be. Source-level edit verified; live camera framing, audio timing, and Pages deployment have not been independently tested.
