@@ -1086,3 +1086,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The main loading overlay was only removed at the end of the Three.js startup module. The module depended on a single jsDelivr import, so if that CDN failed the page could remain on the loading screen indefinitely.
 - Replaced the single import-map dependency with a direct Three.js module import that falls back from jsDelivr to unpkg. If both CDNs fail, the loading screen now displays a clear connection/retry message rather than appearing to load forever.
 - Main source commit: 8cd13156f2331a6028e0332f4e74cb8038fc2573. This is a source-level resilience fix; live GitHub Pages loading and browser/network behaviour have not been independently verified in this environment.
+
+
+## Main loading screen presentation (2026-12-31)
+- Replaced the previous loading copy with the exact three-part message: “Whole Universe Wants to Say Something”, an animated loading bar, and “To YOU”.
+- Raised the loading overlay above all page controls so the gift inventory, camera settings, header and other interface elements remain covered during startup and appear only after the loading overlay fades away. No planet, movement, narration, or finale behaviour changed.
+- Main source commit: b84dadb7d296ee27de7fd20dbfa7080a3fb67be6. Source-level markup/CSS change only; live visual deployment has not been independently tested.
