@@ -975,3 +975,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Replaced the artificial screen-space planet relocation with a smooth 0.95-second dolly-in toward the selected planet. The planet remains in its real 3D world position, its orbital movement pauses during the conversation, and its mesh continues rotating behind the card. The camera eases forward and gently aims at the selected body; it does not jump to the opposite side or teleport the planet.
 - Narration now starts directly in the selection click handler while the zoom runs; the card appears when the zoom completes. Caption timing remains tied to audio playback. Locked Earth guidance remains silent.
 - Main source commit: 039839ff0397d5214474c5c17123c0adc8e3166a. Verified the source replacements and control flow only; live browser camera framing, audio autoplay and GPU performance have not been independently tested.
+
+
+## Switch exploration camera to first-person eye view (2026-12-31)
+- User clarified that the exploration camera must look from the explorer's own eyes, not from behind or in front of a character. Replaced the third-person orbit offset with a first-person camera positioned at the explorer's eye height (1.6 units above its position).
+- Initial view now faces inward toward the Sun from the explorer's spawn point. Mouse/touch yaw and pitch drive the camera's gaze; WASD movement continues to use the camera's actual forward/right direction. Removed the third-person camera collision push so the lens stays at eye position. The existing cinematic planet dolly and return-to-exploration transition remain.
+- Main source commit: af76e709f4c579d29c2132e28c1879089a160e90. Source-level replacements checked; live browser/WebGL framing and deployed behaviour have not been independently tested.
