@@ -859,3 +859,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Root cause: the iframe was assigned its source only after a 2.2-second intermediate reveal phase, so the old Three.js finale rendered while the new HTML document loaded.
 - Changed only `earth-preview.html`: preload `assets/images/above_the_clouds_night (1).html` in the hidden iframe from page startup; at the end of the crash/descent sequence, immediately show that iframe, hide the Three.js canvas and preview UI, and stop the Three.js render loop. Removed the intermediate reveal phase and delayed iframe load. The selected asset and main `index.html` remain unchanged.
 - Preview source commit: 956a6b3ece3c850ceff9a1bd29e14cedcf8a2253. Source checks confirm preloading, direct scene switch, removal of delayed reveal, and stopped Three.js rendering. Live browser transition and GitHub Pages deployment have not been independently tested.
+
+
+## Roman Marathi captions and experimental preview animation (2026-12-31)
+- User requested Romanized Marathi (Latin script only; no Devanagari) captions across the main site and the Earth preview, retaining the existing Pixel Game / `KasturiCaptions` font.
+- Converted all 10 planet caption dialogue arrays in `assets/captions/planet-messages.json` to Roman/Latin script. Main `index.html` already loads this shared JSON and renders its animated 2–3-word caption chunks using `KasturiCaptions`; no main-site layout or font changes were needed.
+- Updated only the caption test area in `earth-preview.html`: added an automatically looping experimental Roman-Marathi sample caption before the crash, retained the same `KasturiCaptions` font, increased preview text size to 27–40px on desktop and 25–31px on mobile, and added a small experimental label. The sample is hidden when the final uploaded night-scene iframe takes over.
+- Caption JSON commit: b21c393b89d3bd951c02278629af33ae7488aaeb. Preview commit: 20e98402668d0e69adac96ee5d0e941dfd5ca076. Source changes checked; visual rendering and live deployment not independently tested.
