@@ -981,3 +981,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User clarified that the exploration camera must look from the explorer's own eyes, not from behind or in front of a character. Replaced the third-person orbit offset with a first-person camera positioned at the explorer's eye height (1.6 units above its position).
 - Initial view now faces inward toward the Sun from the explorer's spawn point. Mouse/touch yaw and pitch drive the camera's gaze; WASD movement continues to use the camera's actual forward/right direction. Removed the third-person camera collision push so the lens stays at eye position. The existing cinematic planet dolly and return-to-exploration transition remain.
 - Main source commit: af76e709f4c579d29c2132e28c1879089a160e90. Source-level replacements checked; live browser/WebGL framing and deployed behaviour have not been independently tested.
+
+
+## Rotate initial view and correct vertical movement stick (2026-12-31)
+- Rotated the first-person camera's initial yaw 180 degrees to the left from its previous starting direction.
+- Fixed the mobile movement pad's vertical axis: pushing the left movement stick upward now moves forward rather than backward. Kept the right look/fly pad's vertical ascent control unchanged.
+- Main source commit: 120814be141d05143fb919a6e20f53ca9928b86b. Source-level replacements checked; live touch-device behaviour has not been independently tested.
