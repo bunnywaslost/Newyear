@@ -937,3 +937,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Changed the return-button rule: on a planet's first visit, “Explore the Rest Universe” remains hidden while its narration plays and appears when narration ends. On later visits, it is available immediately during narration. Play Again also treats the planet as already discovered. Audio fallback/error states retain an available return control.
 - Main source commits: c17ab1f650d2511b43fdd84e06582592cc05176e and 32af185ea35ea50f95080a198887a79c96b1bf6c. Source-level replacements and control wiring checked; no live browser, orbital camera or audio playback test has been performed.
 
+## Planet conversation camera — opposite-side diagnostic (2026-12-31)
+- User reported the selected planet still appears to move behind the camera during the conversation and suspects the rear-view orientation.
+- Changed only the focus-camera side: the direction vector is now inverted so the camera deliberately moves to the opposite side of the selected planet, while still looking directly at it and tracking its orbital position. This is a diagnostic orientation test, not a final camera redesign. No character model added.
+- Source commit: 447e919033512d2c3ebfafc34ad7b3ee68f84001. Source-level replacement verified; visual behaviour must be checked in browser.
+
