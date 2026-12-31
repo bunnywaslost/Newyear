@@ -680,3 +680,12 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Preserved the existing camera positions/look targets, HUD elements, Earth raycast click-to-start interaction, and descent/reveal phase timings. The changes are isolated to the environment revealed after descent.
 - Commits: environment upgrade `95704feaa8c6a61b475b7d63563ba12e6c7c99af`; follow-up ensuring village-light and star animation continues after reveal `3a8d5589e43122ccaa538a05413d304c0e218f01`.
 - Source-level changes only. No live browser or GPU test has been performed; check the preview after GitHub Pages deploys, especially mobile performance, terrain silhouette, cabin visibility and shader compilation.
+
+
+## Earth preview transition and performance follow-up (2026-12-31)
+- User reported the standalone preview froze after the descent/crash and asked to remove the bright light around Earth to reduce lag.
+- Root cause found in the reveal/finale animation: it referenced `nightStars`, but that variable no longer existed after the starfield was rebuilt as `starLayers`. The resulting ReferenceError stopped the render loop at the transition. Replaced the stale reference with `starLayers[0]`.
+- Removed the blue additive atmospheric shell around Earth (the visible glow layer) entirely.
+- Reduced renderer pixel-ratio cap from 1.7 to 1.25 and shadow-map resolution from 2048 to 1024 to reduce preview GPU load.
+- Updated `earth-preview.html` in commit `0201116c93cf46b0dd50161cf6d32e3053121c9a`.
+- Source inspection confirms no remaining `nightStars` references and no Earth atmosphere-shell mesh. This is not a live browser test; confirm the transition and performance after deployment.
