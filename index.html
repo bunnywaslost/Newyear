@@ -300,19 +300,13 @@ const isTouchDevice=window.matchMedia('(pointer:coarse)').matches;
 hint.textContent=isTouchDevice?'Move closer to a planet to interact · Right: look / fly · Pinch: zoom':'Move close to a planet to interact · Hover for a white glow · WASD: move · Drag: look · Scroll: zoom';
 const moveKeys=new Set(['w','a','s','d']),heldKeys=new Set();
 let moveX=0,moveY=0,moveVelocity=new THREE.Vector2(),cameraYaw=0,cameraPitch=.08,cameraDistance=52;
+// First-person camera: place the lens at the explorer's eye height and face toward the Sun.
 const initialCameraTarget=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
-// Place the opening camera on the outside of Saturn's orbit, then aim it at the Sun-facing explorer line.
-const openingOutward=new THREE.Vector3(explorer.position.x,0,explorer.position.z).normalize();
-camera.position.set(explorer.position.x+openingOutward.x*cameraDistance,initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+openingOutward.z*cameraDistance);
-camera.lookAt(initialCameraTarget);
-// Read yaw/pitch from the camera's actual forward vector so the follow rig uses the same direction.
-const openingForward=new THREE.Vector3();camera.getWorldDirection(openingForward);
-cameraYaw=Math.atan2(openingForward.x,-openingForward.z);
-cameraPitch=Math.atan2(openingForward.y,Math.hypot(openingForward.x,openingForward.z));
-// Flip the follow-camera to the opposite side of the explorer (front-side view).
-cameraYaw+=Math.PI;
-camera.position.set(explorer.position.x-Math.sin(cameraYaw)*cameraDistance*Math.cos(cameraPitch),initialCameraTarget.y+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*cameraDistance*Math.cos(cameraPitch));
-cameraAim.position.copy(camera.position);cameraAim.lookAt(initialCameraTarget);
+const openingDirection=new THREE.Vector3(-explorer.position.x,0,-explorer.position.z).normalize();
+cameraYaw=Math.atan2(openingDirection.x,-openingDirection.z);
+camera.position.copy(initialCameraTarget);
+const openingView=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch));
+cameraAim.position.copy(initialCameraTarget);cameraAim.lookAt(initialCameraTarget.clone().add(openingView));camera.quaternion.copy(cameraAim.quaternion);
 let cameraSensitivity=1;try{const savedSensitivity=Number(localStorage.getItem('kasturi-camera-sensitivity'));if(Number.isFinite(savedSensitivity)&&savedSensitivity>=.5&&savedSensitivity<=2.5)cameraSensitivity=savedSensitivity}catch(e){}
 const sensitivitySlider=document.querySelector('#cameraSensitivity'),sensitivityValue=document.querySelector('#cameraSensitivityValue'),settingsPanel=document.querySelector('#cameraSettings'),settingsToggle=document.querySelector('#cameraSettingsToggle');sensitivitySlider.value=String(cameraSensitivity);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';sensitivitySlider.addEventListener('input',()=>{cameraSensitivity=Number(sensitivitySlider.value);sensitivityValue.textContent=cameraSensitivity.toFixed(1)+'×';try{localStorage.setItem('kasturi-camera-sensitivity',String(cameraSensitivity))}catch(e){}});function setCameraSettings(open){settingsPanel.classList.toggle('show',open);settingsToggle.setAttribute('aria-expanded',String(open))}settingsToggle.addEventListener('click',()=>setCameraSettings(!settingsPanel.classList.contains('show')));document.querySelector('#cameraSettingsClose').addEventListener('click',()=>setCameraSettings(false));
 const activePointers=new Map();let pinchStart=0,pinchFov=camera.fov,pinchDistanceBase=14,pinchCameraBase=20,lookPointer=null,lookLastX=0,lookLastY=0,downX=0,downY=0,dragMoved=false;
@@ -360,13 +354,13 @@ function updateExplorer(dt){
  const moveSpeed=heldKeys.has('shift')?35:8.5;const tx=(movementRight.x*ix+movementForward.x*iy)*moveSpeed,tz=(movementRight.z*ix+movementForward.z*iy)*moveSpeed,blend=1-Math.exp(-7*dt);
  moveVelocity.x=THREE.MathUtils.lerp(moveVelocity.x,tx,blend);moveVelocity.y=THREE.MathUtils.lerp(moveVelocity.y,tz,blend);
  const nextExplorer=explorer.position.clone();nextExplorer.x=THREE.MathUtils.clamp(nextExplorer.x+moveVelocity.x*dt,-350,350);nextExplorer.z=THREE.MathUtils.clamp(nextExplorer.z+moveVelocity.y*dt,-350,350);keepOutsideCelestialBodies(nextExplorer);explorer.position.copy(nextExplorer);
- const follow=1-Math.exp(-5.5*dt);
- const orbitTargetY=explorer.position.y+1.6;
- const horizontalDistance=cameraDistance*Math.cos(cameraPitch);
- const desired=new THREE.Vector3(explorer.position.x-Math.sin(cameraYaw)*horizontalDistance,orbitTargetY+Math.sin(cameraPitch)*cameraDistance,explorer.position.z+Math.cos(cameraYaw)*horizontalDistance);
- cameraAim.position.copy(desired);cameraAim.lookAt(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
- if(cameraReturn){cameraReturn.elapsed=Math.min(cameraReturn.duration,cameraReturn.elapsed+dt);const p=cameraReturn.elapsed/cameraReturn.duration,eased=1-Math.pow(1-p,3);camera.position.lerpVectors(cameraReturn.startPosition,desired,eased);camera.quaternion.slerpQuaternions(cameraReturn.startQuaternion,cameraAim.quaternion,eased);if(cameraReturn.elapsed>=cameraReturn.duration)cameraReturn=null;}
- else{camera.position.lerp(desired,follow);keepOutsideCelestialBodies(camera.position);cameraAim.position.copy(camera.position);cameraAim.lookAt(explorer.position.x,explorer.position.y+1.6,explorer.position.z);camera.quaternion.slerp(cameraAim.quaternion,follow);}
+ const follow=1-Math.exp(-12*dt);
+ // Keep the camera lens at the explorer's eye position; yaw and pitch control where those eyes look.
+ const eyePosition=new THREE.Vector3(explorer.position.x,explorer.position.y+1.6,explorer.position.z);
+ const viewDirection=new THREE.Vector3(Math.sin(cameraYaw)*Math.cos(cameraPitch),Math.sin(cameraPitch),-Math.cos(cameraYaw)*Math.cos(cameraPitch));
+ cameraAim.position.copy(eyePosition);cameraAim.lookAt(eyePosition.clone().add(viewDirection));
+ if(cameraReturn){cameraReturn.elapsed=Math.min(cameraReturn.duration,cameraReturn.elapsed+dt);const p=cameraReturn.elapsed/cameraReturn.duration,eased=1-Math.pow(1-p,3);camera.position.lerpVectors(cameraReturn.startPosition,eyePosition,eased);camera.quaternion.slerpQuaternions(cameraReturn.startQuaternion,cameraAim.quaternion,eased);if(cameraReturn.elapsed>=cameraReturn.duration)cameraReturn=null;}
+ else{camera.position.lerp(eyePosition,follow);camera.quaternion.slerp(cameraAim.quaternion,follow);}
 }
 let t=0;function animate(){requestAnimationFrame(animate);t+=1;const dt=Math.min(frameClock.getDelta(),.05);updateExplorer(dt);starLayers.forEach(layer=>{layer.points.rotation.y+=layer.speed;layer.points.rotation.x=Math.sin(t*.0015+layer.speed*1000)*.0005});nebulaMaterial.uniforms.uTime.value=t*.008;distantBeamMaterial.uniforms.uTime.value=t*.012;distantBeams.rotation.y=Math.sin(t*.0007)*.018;shaftUniforms.uTime.value=t*.016;sunLight.intensity=11.5+Math.sin(t*.018)*.8+Math.sin(t*.047)*.25;lightShafts.rotation.z=Math.sin(t*.0018)*.025;const mp=moteGeo.attributes.position;for(let j=0;j<moteCount;j++){const q=j*3;mp.array[q+1]+=moteSpeeds[j];if(mp.array[q+1]>36)mp.array[q+1]=-36}mp.needsUpdate=true;asteroidBelt.rotation.y+=.00012;const earthPos=new THREE.Vector3();objects.forEach((o,i)=>{if(o.hoverGlow?.visible)o.hoverGlow.material.opacity=.20+.07*Math.sin(t*.075);const isFocused=cinematicFocus&&cinematicFocus.planet===o;if(!isFocused&&o.data[0]!=='Moon'){if(o.data[0]==='Sun'){o.group.position.set(0,0,0)}else{const a=o.phase+t*o.speed;const x=Math.cos(a)*o.radius,z=Math.sin(a)*o.radius,y=Math.sin(a)*o.radius*o.tilt;o.group.position.set(x,y,z);if(o.data[0]==='Earth')earthPos.set(x,y,z)}}o.mesh.rotation.y+=o.data[0]==='Sun'?.001:.0025+(i%3)*.0007;if(o.mesh.material.uniforms?.uTime)o.mesh.material.uniforms.uTime.value=t*.018;if(o.group.userData.cloudLayer)o.group.userData.cloudLayer.rotation.y+=.0008});const moon=objects.find(o=>o.data[0]==='Moon');if(moon){if(!(cinematicFocus&&cinematicFocus.planet===moon)) {const a=t*.0018;moon.group.position.set(earthPos.x+Math.cos(a)*MOON_ORBIT_RADIUS,earthPos.y+Math.sin(a)*1.1,earthPos.z+Math.sin(a)*MOON_ORBIT_RADIUS)}moon.mesh.rotation.y+=.003}moonOrbit.position.copy(earthPos);if(!coarsePointer)updateAimHover();updatePlanetFocus(dt);renderer.render(scene,camera)}animate();
 const done=JSON.parse(localStorage.getItem('kasturi-discovered')||'[]');document.querySelector('#counter').textContent=done.length+' / 11 DISCOVERED';
