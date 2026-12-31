@@ -772,3 +772,15 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
   - Preserved the existing touch drag/tap and pinch controls on coarse-pointer devices.
 - Commit: `384648706b30f90175610c89148b5b31fbb75e8d`.
 - Source-level edit only; browser testing and live deployment have not been verified. Desktop users may need to click once to enter pointer-lock mode; Escape releases it.
+
+
+## Centre reticle and FPS-style mouse control follow-up (2026-12-31)
+- User reported the centre reticle was not visible and the normal cursor remained visible. They want game-like controls: WASD movement, mouse movement rotates the view without holding a button, and a centre white dot is the aiming point for selecting accessible planets.
+- Follow-up source fix in `index.html`:
+  - Made the reticle styling explicit both in CSS and inline styles, with high z-index and forced visibility.
+  - Hide the desktop cursor globally over the page/canvas, not only after pointer lock.
+  - Increased mouse-look sensitivity slightly; mouse movement continues to rotate only while pointer lock is active.
+  - Kept the first click as the browser-required gesture to enter pointer lock; once locked, mouse moves freely and clicks select the object under the centre dot. Browser security does not permit a website to force pointer lock on initial load without a user gesture.
+  - Touch controls remain unchanged.
+- Commit: `fc4c3fe96c9b3e280643d19ae45f9704e564cb6f`.
+- Not browser-tested; live Pages deployment not verified.
