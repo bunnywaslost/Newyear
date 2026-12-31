@@ -1024,3 +1024,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - After the dolly finishes, camera smoothly rotates 180 degrees left around world-up over 0.65 seconds. The audio card reveal callback runs only after this turn finishes, so the card appears facing the reversed view. Existing narration still starts at click as before.
 - Applies to the planet focus callback, including the locked-Earth guidance state. No WASD, vertical movement, sprint, mouse delta, or camera sensitivity logic was changed.
 - Main source commit: 6ca1658dc19f942fb710ac521792e313f7c920be. Source-level edit verified; live camera framing, audio timing, and Pages deployment have not been independently tested.
+
+
+## Increase planet narration caption readability (2026-12-31)
+- Increased the main planet-dialogue caption font from 20–27px to 28–36px, widened the narration panel from 560px to 640px, and increased caption vertical space so the larger animated 2–3-word chunks remain comfortably readable on laptop screens. Preserved the Pixel Game font, caption wording, chunk animation/timing, audio, camera and movement controls.
+- Main source commit: 89585c76d4001adc0bd5502859c748e9c03f78d1.
+- Source CSS replacement verified; no live browser visual test or GitHub Pages deployment confirmation.
