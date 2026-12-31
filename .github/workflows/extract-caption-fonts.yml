@@ -17,9 +17,9 @@ jobs:
         run: |
           mkdir -p assets/fonts/extracted
           unzip -o assets/fonts/pixel-game.zip -d /tmp/pixel-game-fonts
-          find /tmp/pixel-game-fonts -type f \\( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' \\) -exec cp -f {} assets/fonts/extracted/ \\;
+          find /tmp/pixel-game-fonts -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' \) -exec cp -f {} assets/fonts/extracted/ \;
           echo "Extracted font files:"
-          find assets/fonts/extracted -maxdepth 1 -type f -printf '%f (%s bytes)\\n'
+          find assets/fonts/extracted -maxdepth 1 -type f -printf '%f (%s bytes)\n'
           test -n "$(find assets/fonts/extracted -type f)"
       - name: Commit extracted font files
         run: |
