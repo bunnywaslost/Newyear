@@ -933,7 +933,7 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 ## Planet card positioning, planet tracking and revisit controls (2026-12-31)
 - Lowered the narration card from the exact vertical centre to a lower-centre position (42% bottom anchor), retaining responsive sizing and existing caption layout.
 - Fixed the conversation camera framing: at selection, store a stable viewing direction relative to the planet and keep the camera at a safe distance while continuously tracking the planet's current orbital position. This prevents the planet drifting behind/out of the camera during narration; no character model was added.
-- Added a visible Reset progress control in the header. It asks for confirmation, then clears discovered-planet progress and collected gifts, resets the discovery counter and redraws the inventory. Camera sensitivity remains saved.
+- Added a visible, clickable Reset progress control in the header. It asks for confirmation, then clears discovered-planet progress and collected gifts, resets the discovery counter and redraws the inventory. Camera sensitivity remains saved.
 - Changed the return-button rule: on a planet's first visit, “Explore the Rest Universe” remains hidden while its narration plays and appears when narration ends. On later visits, it is available immediately during narration. Play Again also treats the planet as already discovered. Audio fallback/error states retain an available return control.
-- Main source commit: c17ab1f650d2511b43fdd84e06582592cc05176e. Source-level replacements and control wiring checked; no live browser, orbital camera or audio playback test has been performed.
+- Main source commits: c17ab1f650d2511b43fdd84e06582592cc05176e and 32af185ea35ea50f95080a198887a79c96b1bf6c. Source-level replacements and control wiring checked; no live browser, orbital camera or audio playback test has been performed.
 
