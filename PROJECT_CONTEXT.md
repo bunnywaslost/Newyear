@@ -1143,3 +1143,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Increased the generated ambient background pad's target Web Audio gain from 0.095 to 0.5 (50% linear gain) in `earth-preview.html`. The voice remains at 90% gain and its EQ/reverb chain is unchanged.
 - Music fade-in timing and fade-out behaviour are unchanged. This is a source-level change; listen in the browser to confirm the subjective balance, since 50% gain may make the pad more prominent than the previous mix.
 - Preview source commit: b8a7cebec1a8aa6b6c267f8ac13427d7fb0ea621.
+
+## Add Earth finale replay control and post-message fireworks (2026-12-31)
+- Added a `Play Again` button directly below `Return to Space` in the main finale overlay. It asks the embedded Earth preview to replay the personal Earth recording and its timestamp-synced captions without restarting the crash/scene transition. Returning to Space hides both controls.
+- Added a celebratory fireworks canvas over the above-clouds night scene. Fireworks launch when the recording playback clock reaches 81.56 seconds, immediately after the supplied final `I love you.` caption interval ends; replay resets the fireworks so they launch again at the same moment.
+- The existing voice processing, ambient music level, caption timing data, return-to-space behaviour, and planet interactions are otherwise unchanged.
+- Preview source commit: 8507d4693870a6bfea3d51d0560c17a6d93921b6. Main source commit: 9f937917bc15962c634a0c0eeb03249ab472e331. Source edits applied; browser rendering, playback and fireworks timing still require user verification.
