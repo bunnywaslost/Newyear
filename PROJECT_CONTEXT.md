@@ -1067,3 +1067,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Corrected the Earth crash path to aim directly at Earth's centre and stop the camera 1.25 world units outside the body's collision radius; the camera no longer flies through Earth to the far side. Camera orientation and all non-Earth movement/focus behaviour remain unchanged.
 - Preloads the post-crash preview while the crash animation is running. The above-clouds night scene is revealed as soon as its embedded scene finishes loading after impact; the personal caption is separately triggered by the parent page and begins 2 seconds after the scene is visible. The 2-second delay no longer holds back the scene.
 - Main source and preview source updated; source-level checks only, not live browser/WebGL testing.
+
+## Earth finale atmosphere, return control and normal movement speed (2026-12-31)
+- User checked all planets and reported that caption/audio synchronization is the only remaining planet issue. Do not change planet visuals or interactions. Precise sync remains blocked until the ten planet WAV recordings are available for timestamp alignment; current duration-weighted chunk timing is only approximate. Request the ten WAVs together in a ZIP for alignment.
+- Changed normal WASD movement speed from 8.5 to 12 world units/second. Shift sprint remains 35 units/second; camera look, movement direction, smoothing, bounds and other controls are unchanged.
+- Removed the Earth preview's introductory/status overlay text (brand, Earth headline/subtitle, tap hint, status and experimental label). Kept the actual animated sample caption content and the above-the-clouds night scene intact.
+- Added a “Return to Space” control over the post-crash Earth finale. It hides the finale overlay and transitions the camera back to the existing solar-system explorer position; it does not erase discovered planets or collected gifts.
+- Source edits: `index.html` and `earth-preview.html`. Source-level replacements checked; live browser behaviour and GitHub Pages deployment still need user verification.
