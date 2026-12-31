@@ -993,3 +993,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User clarified the site is for laptop use. The previous movement code flattened the camera-forward vector to the horizontal plane, preventing W/S movement from following vertical look direction.
 - Removed that flattening: W/S now move along the full 3D camera forward/back vector, so looking up and pressing W ascends, and looking down and pressing W descends. A/D remain horizontal strafing perpendicular to the view. Desktop mouse vertical-look handling is unchanged: moving the mouse upward raises camera pitch.
 - Main source commit: 901f6056abe70f7e06b31e9f9104849622dc851f. Source-level replacement checked; live browser movement has not been independently tested.
+
+
+## Apply vertical camera-forward movement to explorer position (2026-12-31)
+- User reported vertical movement remained unchanged after the prior camera-forward movement update. Source inspection found the actual omission: `camera.getWorldDirection()` produced a 3D forward vector, but movement integration applied only its X and Z components; explorer Y was never updated by WASD.
+- Added a smoothed vertical movement velocity derived from the camera-forward Y component and W/S input, and applied it to explorer Y with the existing vertical bounds. Looking upward + W now changes altitude upward; looking downward + W changes altitude downward. A/D remain horizontal strafe; Shift sprint and separate fly input remain intact.
+- Main source commit: fce9bf943d7ba81818d41113b9848309c7d10cd9. Source-level checks confirm the Y velocity is calculated and integrated. Live browser movement and GitHub Pages deployment are not independently tested.
