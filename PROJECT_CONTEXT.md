@@ -1074,3 +1074,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Removed the Earth preview's introductory/status overlay text (brand, Earth headline/subtitle, tap hint, status and experimental label). Kept the actual animated sample caption content and the above-the-clouds night scene intact.
 - Added a “Return to Space” control over the post-crash Earth finale. It hides the finale overlay and transitions the camera back to the existing solar-system explorer position; it does not erase discovered planets or collected gifts.
 - Source edits: `index.html` and `earth-preview.html`. Source-level replacements checked; live browser behaviour and GitHub Pages deployment still need user verification.
+
+## Planet caption timing update using supplied recordings (2026-12-31)
+- Received and inspected the user's ZIP containing all ten planet WAV recordings: Jupiter, Mars, Mercury, Moon, Neptune, Pluto, Saturn, Sun, Uranus and Venus. All are mono 24 kHz recordings, approximately 42–63 seconds each.
+- Updated `index.html` so each narration track is analysed from its actual decoded waveform. Caption progress now follows detected voiced/speech-active intervals rather than advancing uniformly through total file duration; pauses hold the current caption instead of consuming its timing. Existing 2–3-word caption chunks, audio playback, gift cue and fallback behaviour are retained.
+- This is pause-aware, waveform-derived synchronisation, not forced word-level speech alignment. The runtime has no available speech-recognition/forced-alignment model, so exact phoneme/word timestamps cannot honestly be claimed; residual timing drift within continuous spoken phrases may remain.
+- Main source commit: 7e6293ffaf77eeac022558a83a6ad614e882975d. Source-level checks passed; live browser playback still needs user verification.
