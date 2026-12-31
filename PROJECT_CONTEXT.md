@@ -662,3 +662,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - User reported a 404 when opening the standalone Earth preview URL. Verified that `earth-preview.html` exists at the repository root on `main` and is readable through the GitHub connector (current blob SHA at verification: `3d7ae9eb16f58475f202bace667653dfbcbf4ecc`).
 - The expected GitHub Pages URL remains `https://bunnywaslost.github.io/Newyear/earth-preview.html`. The 404 is therefore not caused by a missing source file; likely causes include Pages deployment not yet publishing the latest commit or a Pages publishing-source/configuration issue. Live deployment could not be independently verified from this environment.
 - Next: user should retry the exact URL after a hard refresh / a short wait. If it still returns 404, inspect GitHub repository Settings → Pages and the latest Pages deployment status before changing the site code. Do not recreate or rename the preview file without evidence that the Pages configuration requires it.
+
+
+## Earth preview animation runtime bug fixed (2026-12-31)
+- User reported that the standalone preview displayed no animation. Inspection of `earth-preview.html` found that the render loop referenced three undefined identifiers (`starLayers`, `shaftUniforms`, and `distantBeamMaterial`) left over from an earlier effect experiment. This caused a JavaScript `ReferenceError` on the first animation frame and stopped all rendering/interaction.
+- Removed those stale references from the animation loop while retaining the active cloud shader time and color-grading updates. Commit: `30a41c44980fc7d4b681c94fa54eb6640bb23150`.
+- This is a source-level fix only; browser execution and the full click-to-descent sequence have not yet been independently verified. User should hard-refresh the standalone preview and test tapping directly on the Earth.
