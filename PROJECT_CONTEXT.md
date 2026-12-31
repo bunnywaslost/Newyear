@@ -893,3 +893,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Follow-up source fix: gift-flight timing now keys off the relevant spoken gift phrase where that phrase appears in the dialogue. For Earth, which has no current WAV or caption-array entry, the fallback message exposes replay/return controls instead of leaving the card stuck. Follow-up source commit: b33405ec87677bbbcdac0d63ef066435d5f71b65.
 
 - Gift cue fallback hardening: if a caption array does not contain the expected gift name, the animation now uses the start of the final dialogue line rather than triggering at the beginning. Source commit: 0fd869269612c5d179846c5aae0fc8f197fd7cba.
+
+
+## Adjust starting distance between Neptune and Pluto (2026-12-31)
+- User said the previous opening position at z=520 was too far away. Moved the invisible explorer spawn to z=290, between Neptune's 267-unit and Pluto's 312-unit scaled orbital radii, and moved the initial camera from z=572 to z=342 to preserve its 52-unit follow offset.
+- No planet positions, orbit paths, lighting, movement speeds, camera controls, proximity rules, narration, inventory or card behaviour changed.
+- Main source commit: f1c846db28ec79f3290bfc7b5ed3f8874e910322. Source coordinate replacement verified; no live browser framing test or GitHub Pages deployment confirmation.
