@@ -184,8 +184,8 @@ composer.render()}
 animate();
 const finaleParams=new URLSearchParams(location.search);
 if(finaleParams.get('aftercrash')==='1'){
-  // The parent solar-system Earth remains visible during the crash approach.
-  // This page contributes only the existing post-crash night scene.
+  // The parent page performs the complete crash dive using the original solar-system Earth.
+  // This page reveals only the existing above-the-clouds night scene after that impact.
   phase='finale';
   renderer.domElement.style.display='none';
   document.documentElement.style.background='transparent';
@@ -193,17 +193,21 @@ if(finaleParams.get('aftercrash')==='1'){
   document.querySelector('#ui').style.display='none';
   document.querySelector('#status').style.display='none';
   document.querySelector('#captionTestLabel').style.display='none';
-  document.querySelector('#captions').style.display='block';
-  document.querySelector('#fade').style.opacity='0';
-  setTimeout(()=>{document.querySelector('#fade').style.opacity='1'},5100);
-  setTimeout(()=>{
-    const afterCrashScene=document.querySelector('#afterCrashScene');
+  const caption=document.querySelector('#captions'),fade=document.querySelector('#fade'),afterCrashScene=document.querySelector('#afterCrashScene');
+  caption.style.display='block';
+  fade.style.opacity='1';
+  let postSceneShown=false;
+  const revealPostScene=()=>{
+    if(postSceneShown)return;
+    postSceneShown=true;
     afterCrashScene.classList.add('show');
     afterCrashScene.style.opacity='1';
     afterCrashScene.style.pointerEvents='auto';
-    paintCaptionWords('Hey Kastu, kay kartes, kashi ahes? Jevlis ka?');
-    document.querySelector('#fade').style.display='none';
-  },5850);
+    requestAnimationFrame(()=>{fade.style.opacity='0'});
+    setTimeout(()=>paintCaptionWords('Hey Kastu, kay kartes, kashi ahes? Jevlis ka?'),2000);
+  };
+  afterCrashScene.addEventListener('load',revealPostScene,{once:true});
+  if(afterCrashScene.contentDocument?.readyState==='complete')revealPostScene();
 }else if(finaleParams.get('autostart')==='1')begin();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
 </script>
