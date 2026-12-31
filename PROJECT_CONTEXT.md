@@ -1058,3 +1058,8 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Only after the crash completes does the main page load the existing above-the-clouds night scene. The post-crash scene is revealed after its embedded scene finishes loading, then the personal Romanized message starts 2 seconds later.
 - Removed the old 5.85-second transparent-iframe waiting period that left the screen blank while no crash animation was actually running. Other planet focus, camera movement, WASD, mouse-look and narration behaviour are unchanged.
 - Main source commit: 027b32a69948926fc28aa7b71ac48f82ffb99e42. Preview source commit: 14a8a41389af1e85d01c8cc25349c453cc2846ab. Source-level replacement checks passed; no live browser/GPU/iframe test has been performed.
+
+## Earth transition camera orientation correction (2026-12-31)
+- Earth-only focus now preserves the camera's exact starting quaternion for the entire focus move; it does not use the normal planet look-at rotation or the 180-degree turn.
+- Earth crash movement follows the camera's forward direction toward the Earth, while the camera orientation stays fixed through the dive. Other planets retain their existing focus and 180-degree turn behaviour.
+- Main source commit: 3d62ffbb30a7bdaf1133a9e26854e9b8d2d2eeec. Source-level checks passed; no live browser test performed.
