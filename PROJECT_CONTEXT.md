@@ -1051,4 +1051,4 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - The Earth overlay is transparent during the crash approach. It loads earth-preview.html?aftercrash=1 in a mode that hides its duplicate 3D Earth and renderer; the original main-scene Earth remains visible and spinning underneath.
 - After the existing 5.85-second crash-transition interval, the existing above-the-clouds night scene is revealed and the Romanized personal caption begins. The post-crash environment itself is unchanged.
 - Other planets retain their existing 180-degree camera turn and focus behaviour. Movement, planet geometry, orbit spacing, and normal planet narration are unchanged.
-- Main source commit: pending. Preview source commit: pending. Source-level replacements verified; no live browser visual test performed.
+- Main source commit: 70d9c2652929202215b1a67ea4550709e2066e3b. Preview source commit: 54d8614415939d10f7f9177db5cd7a7418c5933a. Source-level replacements verified; no live browser visual test performed.
