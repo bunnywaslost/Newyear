@@ -1,4 +1,4 @@
-name: Extract caption fonts
+name: Extract and embed personal-use caption font
 on:
   push:
     branches: [main]
@@ -9,28 +9,44 @@ on:
 permissions:
   contents: write
 jobs:
-  extract:
+  extract-and-embed:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract font files
+      - name: Extract font and inspect licence
         run: |
           mkdir -p assets/fonts/extracted
           unzip -o assets/fonts/pixel-game.zip -d /tmp/pixel-game-fonts
           find /tmp/pixel-game-fonts -type f \( -iname '*.ttf' -o -iname '*.otf' -o -iname '*.woff' -o -iname '*.woff2' \) -exec cp -f {} assets/fonts/extracted/ \;
           find /tmp/pixel-game-fonts -type f -iname '*eula*' -exec cp -f {} assets/fonts/extracted/ \;
-          echo "Extracted files:"
-          find assets/fonts/extracted -maxdepth 1 -type f -printf '%f (%s bytes)\n'
-          echo "Font license:"
+          sudo apt-get update -qq && sudo apt-get install -y -qq fontconfig
+          echo "Font metadata and supported character ranges:"
+          fc-query --format='%{family} | %{charset}\n' "assets/fonts/extracted/Pixel Game.otf"
+          echo "Font licence:"
           cat assets/fonts/extracted/*eula*
-          test -n "$(find assets/fonts/extracted -type f -iname '*.otf' -o -iname '*.ttf' -o -iname '*.woff' -o -iname '*.woff2')"
-      - name: Commit extracted font files
+      - name: Embed the regular font in both pages
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          font = Path("assets/fonts/extracted/Pixel Game.otf").read_bytes()
+          encoded = base64.b64encode(font).decode("ascii")
+          rule = "@font-face{font-family:'KasturiCaptions';src:url(data:font/otf;base64," + encoded + ") format('opentype');font-style:normal;font-weight:400;font-display:swap;}"
+          for name in ("index.html", "earth-preview.html"):
+              path = Path(name)
+              source = path.read_text(encoding="utf-8")
+              if "font-family:'KasturiCaptions'" not in source or "data:font/otf;base64," not in source:
+                  source = source.replace("<style>", "<style>\\n" + rule, 1)
+              path.write_text(source, encoding="utf-8")
+          PY
+          rm -f assets/fonts/extracted/*.otf assets/fonts/extracted/*.woff assets/fonts/extracted/*.woff2 assets/fonts/extracted/*.ttf
+      - name: Commit embedded font
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/fonts/extracted
+          git add index.html earth-preview.html assets/fonts/extracted
           if ! git diff --cached --quiet; then
-            git commit -m "Extract caption font assets"
+            git commit -m "Embed Pixel Game font in captions"
             git pull --rebase origin main
             git push
           fi
