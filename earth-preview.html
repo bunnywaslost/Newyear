@@ -182,6 +182,7 @@ function updateParallax(dt,t){parallaxInput.x=THREE.MathUtils.damp(parallaxInput
 if(phase==='finale')return;
 composer.render()}
 animate();
+if(new URLSearchParams(location.search).get('autostart')==='1')begin();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);bloom.setSize(innerWidth,innerHeight)});
 </script>
 </body>
