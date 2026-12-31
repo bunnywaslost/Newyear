@@ -1052,3 +1052,9 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - After the existing 5.85-second crash-transition interval, the existing above-the-clouds night scene is revealed and the Romanized personal caption begins. The post-crash environment itself is unchanged.
 - Other planets retain their existing 180-degree camera turn and focus behaviour. Movement, planet geometry, orbit spacing, and normal planet narration are unchanged.
 - Main source commit: 70d9c2652929202215b1a67ea4550709e2066e3b. Preview source commit: 54d8614415939d10f7f9177db5cd7a7418c5933a. Source-level replacements verified; no live browser visual test performed.
+
+## Replace Earth white-screen handoff with continuous crash dive (2026-12-31)
+- Earth selection now transitions from the original solar-system Earth directly into a camera crash dive. The existing 0.95-second Earth focus is followed by a 4.25-second eased camera flight through the same Earth, with subtle impact shake and a fade to dark; no duplicate replacement Earth is used during the crash.
+- Only after the crash completes does the main page load the existing above-the-clouds night scene. The post-crash scene is revealed after its embedded scene finishes loading, then the personal Romanized message starts 2 seconds later.
+- Removed the old 5.85-second transparent-iframe waiting period that left the screen blank while no crash animation was actually running. Other planet focus, camera movement, WASD, mouse-look and narration behaviour are unchanged.
+- Main source commit: 027b32a69948926fc28aa7b71ac48f82ffb99e42. Preview source commit: 14a8a41389af1e85d01c8cc25349c453cc2846ab. Source-level replacement checks passed; no live browser/GPU/iframe test has been performed.
