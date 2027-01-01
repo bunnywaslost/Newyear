@@ -1168,3 +1168,10 @@ These folders already exist in the repository with `.gitkeep` placeholders. Audi
 - Restored the previous pointer-lock flow: click the canvas once to capture the pointer, then move the mouse normally without holding any button. A click while pointer lock is already active still selects the planet at the centre aim point.
 - Kept the existing pointer-lock mouse sensitivity and vertical direction, keyboard flight, touchpad wheel gestures, planet focus, and other scene behaviour unchanged.
 - Source-level checks only; actual browser pointer-lock behaviour should be confirmed on the target laptop/browser.
+
+
+## Add soft ambient music and a separate space-volume control (2027-01-01)
+- Added original, procedurally generated soft space ambience to the main solar-system exploration scene using the Web Audio API: a low, sustained harmonic pad with sparse, gentle high notes. No external music file or third-party song is used.
+- Added a small fixed “Space Music: On/Off” button near the upper-right controls. It independently controls the space ambience; the existing planet narration volume button and narration audio graph are unchanged.
+- Because browsers block autoplay, the ambient track begins after the first user interaction (mouse/touch/keyboard). The music fades out when the Earth crash/finale begins and fades back in when the user returns to the solar system.
+- No planet geometry, orbit, captions, voice recordings, camera movement, controls, gifts, or Earth finale visuals were intentionally changed. Source-level checks only; actual sound balance and device playback still require browser listening.
